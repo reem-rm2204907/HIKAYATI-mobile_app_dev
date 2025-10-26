@@ -1,69 +1,38 @@
+import 'package:hikayati/core/data/databases/daos/story_dao.dart';
 import 'package:hikayati/features/stories/domain/contracts/story_repository.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 
-class StoryRepoLocalDb implements StoryRepository{
-  @override
-  Future<void> addStory(Story story) {
-    // TODO: implement addStory
-    throw UnimplementedError();
-  }
+class StoryRepoLocalDb implements StoryRepository {
+  final StoryDao _storyDao;
+
+  StoryRepoLocalDb(this._storyDao);
 
   @override
-  Future<void> deleteStory(Story story) {
-    // TODO: implement deleteStory
-    throw UnimplementedError();
-  }
+  Future<void> addStory(Story story) => _storyDao.addStory(story);
 
   @override
-  Future<void> editStory(Story story) {
-    // TODO: implement editStory
-    throw UnimplementedError();
-  }
+  Future<void> deleteStory(Story story) => _storyDao.deleteStory(story);
 
   @override
-  Future<List<Story>> getAllStories() {
-    // TODO: implement getAllStories
-    throw UnimplementedError();
-  }
+  Future<void> editStory(Story story) => _storyDao.editStory(story);
 
   @override
-  Future<List<Story>> getPublishedStories() {
-    // TODO: implement getPublishedStories
-    throw UnimplementedError();
-  }
+  Future<List<Story>> getPublishedStories() => _storyDao.getPublishedStories();
 
   @override
-  Future<List<Story>> getStoriesByAuthor(String authorId) {
-    // TODO: implement getStoriesByAuthor
-    throw UnimplementedError();
-  }
+  Stream<List<Story>> getStories() => _storyDao.getStories();
 
   @override
-  Future<List<Story>> getStoriesByLevel(String level) {
-    // TODO: implement getStoriesByLevel
-    throw UnimplementedError();
-  }
+  Future<List<Story>> getStoriesByAuthor(String authorId) =>
+      _storyDao.getStoriesByAuthor(authorId);
 
   @override
-  Future<Story> getStoryById(int id) {
-    // TODO: implement getStoryById
-    throw UnimplementedError();
-  }
+  Future<List<Story>> getStoriesByLevel(String level) =>
+      _storyDao.getStoriesByLevel(level);
 
   @override
-  Future<void> saveStory(Story story) {
-    // TODO: implement saveStory
-    throw UnimplementedError();
-  }
+  Future<Story> getStoryById(int id) => _storyDao.getStoryById(id);
 
   @override
-  Future<List<Story>> searchStories(String query, String language, String level) {
-    // TODO: implement searchStories
-    throw UnimplementedError();
-  }
-
-
-
- 
-
+  Future<void> saveStory(Story story) => _storyDao.saveStory(story);
 }
