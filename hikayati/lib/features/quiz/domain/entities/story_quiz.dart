@@ -9,7 +9,12 @@ class StoryQuiz {
   String quizId;
   String title;
   String storyId;
-  final List<Map<String,dynamic>>questions;
+  
+  
+
+
+
+  
 
   // { 
   // "choices": ["Blue", "Red", "Green"], 
