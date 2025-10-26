@@ -1,5 +1,11 @@
-class StoryQuiz {
+import 'package:floor/floor.dart';
 
+@Entity(
+  tableName: "StoryQuiz",
+)
+
+class StoryQuiz {
+  @PrimaryKey(autoGenerate: true)
   String quizId;
   String title;
   String storyId;
