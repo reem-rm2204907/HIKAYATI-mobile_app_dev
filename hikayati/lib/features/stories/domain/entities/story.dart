@@ -1,5 +1,6 @@
+import 'package:floor/floor.dart';
 
-
+@Entity(tableName: "stories", )
 class Story {
   final String title;
   final String author; //list of teachers
