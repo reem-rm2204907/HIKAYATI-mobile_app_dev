@@ -31,7 +31,7 @@ class StoryRepoLocalDb implements StoryRepository {
       _storyDao.getStoriesByLevel(level);
 
   @override
-  Future<Story> getStoryById(int id) => _storyDao.getStoryById(id);
+  Future<Story?> getStoryById(int id) => _storyDao.getStoryById(id);
 
   @override
   Future<void> saveStory(Story story) => _storyDao.saveStory(story);
