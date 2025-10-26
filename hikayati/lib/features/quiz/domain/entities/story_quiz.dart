@@ -9,12 +9,7 @@ class StoryQuiz {
   String quizId;
   String title;
   String storyId;
-  
-  
 
-
-
-  
 
   // { 
   // "choices": ["Blue", "Red", "Green"], 
@@ -22,7 +17,7 @@ class StoryQuiz {
   // }
 
   StoryQuiz({
-    required this.questions, 
+  
     required this.quizId,
     required this.storyId,
     required this.title });
