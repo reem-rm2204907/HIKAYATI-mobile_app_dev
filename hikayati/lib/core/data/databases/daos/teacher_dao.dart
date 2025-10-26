@@ -1,9 +1,20 @@
+import 'package:floor_annotation/floor_annotation.dart';
 import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 
-abstract class TeacherRepo {
+@dao
+abstract class TeacherDao {
+  @Query("SELECT * FROM teachers")
   Stream<List<Teacher>> getTeachers();
+
+  @Query("SELECT * FROM teachers WHERE id=:id")
   Future<Teacher?> getTeacherById(int id);
+
+  @insert
   Future<void> addTeacher(Teacher teacher);
+
+  @update
   Future<void> updateTeacher(Teacher teacher);
+
+  @delete
   Future<void> deleteTeacher(Teacher teacher);
 }
