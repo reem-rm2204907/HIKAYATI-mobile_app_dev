@@ -3,6 +3,7 @@ import 'package:hikayati/features/teacher/domain/contracts/teacher_repo.dart';
 import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 
 class TeacherLocalDb implements TeacherRepo {
+  
   final Teacher _teacherDao;
 
   TeacherLocalDb(this._teacherDao);
