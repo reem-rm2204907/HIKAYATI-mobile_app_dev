@@ -1,6 +1,6 @@
 import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 
-abstract class TeacherRepo {
+abstract class TeacherDao {
   Stream<List<Teacher>> getTeachers();
   Future<Teacher?> getTeacherById(int id);
   Future<void> addTeacher(Teacher teacher);
