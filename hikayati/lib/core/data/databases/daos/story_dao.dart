@@ -27,6 +27,9 @@ abstract class StoryDao {
   @Query("SELECT * FROM stories WHERE isPublised=1")
   Future<List<Story>> getPublishedStories();
 
-  @Query("SELECT * FROM stories WHERE authorId=:authorId")
-  Future<List<Story>> getStoriesByAuthor(String authorId);
+  @Query("SELECT * FROM stories WHERE language=:language")
+  Future<List<Story>> getStoriesByLanguage(String language);
+
+  @Query("SELECT * FROM stories WHERE title=:title")
+  Future<List<Story>> getStoriesByTitle(String title);
 }

@@ -23,8 +23,8 @@ class StoryRepoLocalDb implements StoryRepository {
   Stream<List<Story>> getStories() => _storyDao.getStories();
 
   @override
-  Future<List<Story>> getStoriesByAuthor(String authorId) =>
-      _storyDao.getStoriesByAuthor(authorId);
+  Future<List<Story>> getStoriesByLanguage(String language) =>
+      _storyDao.getStoriesByLanguage(language);
 
   @override
   Future<List<Story>> getStoriesByLevel(String level) =>
@@ -35,4 +35,8 @@ class StoryRepoLocalDb implements StoryRepository {
 
   @override
   Future<void> saveStory(Story story) => _storyDao.saveStory(story);
+
+  @override
+  Future<List<Story>> getStoriesByTitle(String title) =>
+      _storyDao.getStoriesByTitle(title);
 }

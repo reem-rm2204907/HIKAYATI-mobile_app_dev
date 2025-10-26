@@ -8,6 +8,8 @@ abstract class StoryRepository {
   Future<void> addStory(Story story);
   Stream<List<Story>> getStories();
   Future<List<Story>> getStoriesByLevel(String level);
+  Future<List<Story>> getStoriesByTitle(String title);
   Future<List<Story>> getPublishedStories();
-  Future<List<Story>> getStoriesByAuthor(String authorId);
+  Future<List<Story>> getStoriesByLanguage(String language);
+
 }

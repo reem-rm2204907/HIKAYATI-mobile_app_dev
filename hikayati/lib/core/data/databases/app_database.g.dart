@@ -347,8 +347,8 @@ class _$StoryDao extends StoryDao {
   }
 
   @override
-  Future<List<Story>> getStoriesByAuthor(String authorId) async {
-    return _queryAdapter.queryList('SELECT * FROM stories WHERE authorId=?1',
+  Future<List<Story>> getStoriesByLanguage(String language) async {
+    return _queryAdapter.queryList('SELECT * FROM stories WHERE language=?1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
             isPublished: (row['isPublished'] as int) != 0,
@@ -359,7 +359,23 @@ class _$StoryDao extends StoryDao {
             language: row['language'] as String,
             level: row['level'] as String,
             keywords: row['keywords'] as String),
-        arguments: [authorId]);
+        arguments: [language]);
+  }
+
+  @override
+  Future<List<Story>> getStoriesByTitle(String title) async {
+    return _queryAdapter.queryList('SELECT * FROM stories WHERE title=?1',
+        mapper: (Map<String, Object?> row) => Story(
+            storyId: row['storyId'] as int?,
+            isPublished: (row['isPublished'] as int) != 0,
+            numberOfPages: row['numberOfPages'] as int,
+            publishedYear: row['publishedYear'] as int,
+            title: row['title'] as String,
+            author: row['author'] as String,
+            language: row['language'] as String,
+            level: row['level'] as String,
+            keywords: row['keywords'] as String),
+        arguments: [title]);
   }
 
   @override
