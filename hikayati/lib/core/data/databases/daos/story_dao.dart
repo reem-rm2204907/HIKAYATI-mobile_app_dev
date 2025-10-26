@@ -12,7 +12,7 @@ abstract class StoryDao {
   @delete
   Future<void> deleteStory(Story story);
 
-  @Query("SELECT * FROM stories WHERE storyid =:id")
+  @Query("SELECT * FROM stories WHERE storyId =:id")
   Future<Story> getStoryById(int id);
 
   @update
