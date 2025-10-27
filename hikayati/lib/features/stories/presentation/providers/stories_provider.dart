@@ -1,0 +1,18 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hikayati/core/data/databases/database_provider.dart';
+import 'package:hikayati/features/stories/data/repositories/story_repo_local_db.dart';
+import 'package:hikayati/features/stories/domain/contracts/story_repository.dart';
+import 'package:hikayati/features/stories/domain/entities/story.dart';
+
+class StoryNotifier extends AsyncNotifier<List<Story>>{
+ late StoryRepository storyRepository;
+  @override
+  FutureOr<List<Story>> build() async {
+    final database=await ref.read(databaseProvider.future);
+    storyRepository=StoryRepoLocalDb(database.storyDao);
+    return await storyRepository.getStories();
+  }
+
+}

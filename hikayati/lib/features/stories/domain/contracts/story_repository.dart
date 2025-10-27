@@ -6,7 +6,7 @@ abstract class StoryRepository {
   Future<void> editStory(Story story);
   Future<void> deleteStory(Story story);
   Future<void> addStory(Story story);
-  Stream<List<Story>> getStories();
+  Future<List<Story>> getStories();
   Future<List<Story>> getStoriesByLevel(String level);
   Future<List<Story>> getStoriesByTitle(String title);
   Future<List<Story>> getPublishedStories();
