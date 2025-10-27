@@ -8,35 +8,52 @@ class StoryRepoLocalDb implements StoryRepository {
   StoryRepoLocalDb(this._storyDao);
 
   @override
-  Future<void> addStory(Story story) => _storyDao.addStory(story);
+  Future<void> addStory(Story story) async {
+    return await _storyDao.addStory(story);
+  }
 
   @override
-  Future<void> deleteStory(Story story) => _storyDao.deleteStory(story);
+  Future<void> deleteStory(Story story) async {
+    return await _storyDao.deleteStory(story);
+  }
 
   @override
-  Future<void> editStory(Story story) => _storyDao.editStory(story);
+  Future<void> editStory(Story story) async {
+    return await _storyDao.editStory(story);
+  }
 
   @override
-  Future<List<Story>> getPublishedStories() => _storyDao.getPublishedStories();
+  Future<List<Story>> getPublishedStories() async {
+    return await _storyDao.getPublishedStories();
+  }
 
   @override
-  Stream<List<Story>> getStories() => _storyDao.getStories();
+  Future<List<Story>> getStories() async {
+    return await _storyDao.getStories();
+  }
 
   @override
-  Future<List<Story>> getStoriesByLanguage(String language) =>
-      _storyDao.getStoriesByLanguage(language);
+  Future<List<Story>> getStoriesByLanguage(String language) async {
+    return await _storyDao.getStoriesByLanguage(language);
+  }
 
   @override
-  Future<List<Story>> getStoriesByLevel(String level) =>
-      _storyDao.getStoriesByLevel(level);
+  Future<List<Story>> getStoriesByLevel(String level) async {
+    return await _storyDao.getStoriesByLevel(level);
+  }
 
   @override
-  Future<Story?> getStoryById(int id) => _storyDao.getStoryById(id);
+  Future<Story?> getStoryById(int id) async {
+    return await _storyDao.getStoryById(id);
+  }
 
   @override
-  Future<void> saveStory(Story story) => _storyDao.saveStory(story);
+  Future<void> saveStory(Story story) async {
+    return await _storyDao.saveStory(story);
+  }
 
   @override
-  Future<List<Story>> getStoriesByTitle(String title) =>
-      _storyDao.getStoriesByTitle(title);
+  Future<List<Story>> getStoriesByTitle(String title) async {
+    return await _storyDao.getStoriesByTitle(title);
+  }
 }
