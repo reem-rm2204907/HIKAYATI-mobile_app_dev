@@ -132,7 +132,7 @@ class _$TeacherDao extends TeacherDao {
   _$TeacherDao(
     this.database,
     this.changeListener,
-  )   : _queryAdapter = QueryAdapter(database, changeListener),
+  )   : _queryAdapter = QueryAdapter(database),
         _teacherInsertionAdapter = InsertionAdapter(
             database,
             'teachers',
@@ -141,8 +141,7 @@ class _$TeacherDao extends TeacherDao {
                   'name': item.name,
                   'email': item.email,
                   'department': item.department
-                },
-            changeListener),
+                }),
         _teacherUpdateAdapter = UpdateAdapter(
             database,
             'teachers',
@@ -152,8 +151,7 @@ class _$TeacherDao extends TeacherDao {
                   'name': item.name,
                   'email': item.email,
                   'department': item.department
-                },
-            changeListener),
+                }),
         _teacherDeletionAdapter = DeletionAdapter(
             database,
             'teachers',
@@ -163,8 +161,7 @@ class _$TeacherDao extends TeacherDao {
                   'name': item.name,
                   'email': item.email,
                   'department': item.department
-                },
-            changeListener);
+                });
 
   final sqflite.DatabaseExecutor database;
 
@@ -179,15 +176,13 @@ class _$TeacherDao extends TeacherDao {
   final DeletionAdapter<Teacher> _teacherDeletionAdapter;
 
   @override
-  Stream<List<Teacher>> getTeachers() {
-    return _queryAdapter.queryListStream('SELECT * FROM teachers',
+  Future<List<Teacher>> getTeachers() async {
+    return _queryAdapter.queryList('SELECT * FROM teachers',
         mapper: (Map<String, Object?> row) => Teacher(
             department: row['department'] as String,
             name: row['name'] as String,
             id: row['id'] as String,
-            email: row['email'] as String),
-        queryableName: 'teachers',
-        isView: false);
+            email: row['email'] as String));
   }
 
   @override

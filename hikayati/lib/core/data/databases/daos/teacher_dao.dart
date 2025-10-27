@@ -4,7 +4,7 @@ import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 @dao
 abstract class TeacherDao {
   @Query("SELECT * FROM teachers")
-  Stream<List<Teacher>> getTeachers();
+  Future<List<Teacher>> getTeachers();
 
   @Query("SELECT * FROM teachers WHERE id=:id")
   Future<Teacher?> getTeacherById(int id);

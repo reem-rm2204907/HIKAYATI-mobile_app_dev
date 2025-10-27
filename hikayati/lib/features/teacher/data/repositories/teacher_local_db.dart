@@ -21,7 +21,7 @@ class TeacherLocalDb implements TeacherRepo {
       _teacherDao.getTeacherById(id);
 
   @override
-  Stream<List<Teacher>> getTeachers() =>
+  Future<List<Teacher>> getTeachers() =>
       // TODO: implement getTeachers
       _teacherDao.getTeachers();
 
