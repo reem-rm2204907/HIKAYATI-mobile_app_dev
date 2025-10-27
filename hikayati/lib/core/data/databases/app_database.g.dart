@@ -132,7 +132,7 @@ class _$TeacherDao extends TeacherDao {
   _$TeacherDao(
     this.database,
     this.changeListener,
-  )   : _queryAdapter = QueryAdapter(database, changeListener),
+  )   : _queryAdapter = QueryAdapter(database),
         _teacherInsertionAdapter = InsertionAdapter(
             database,
             'teachers',
@@ -141,8 +141,7 @@ class _$TeacherDao extends TeacherDao {
                   'name': item.name,
                   'email': item.email,
                   'department': item.department
-                },
-            changeListener),
+                }),
         _teacherUpdateAdapter = UpdateAdapter(
             database,
             'teachers',
@@ -152,8 +151,7 @@ class _$TeacherDao extends TeacherDao {
                   'name': item.name,
                   'email': item.email,
                   'department': item.department
-                },
-            changeListener),
+                }),
         _teacherDeletionAdapter = DeletionAdapter(
             database,
             'teachers',
@@ -163,8 +161,7 @@ class _$TeacherDao extends TeacherDao {
                   'name': item.name,
                   'email': item.email,
                   'department': item.department
-                },
-            changeListener);
+                });
 
   final sqflite.DatabaseExecutor database;
 
@@ -179,15 +176,13 @@ class _$TeacherDao extends TeacherDao {
   final DeletionAdapter<Teacher> _teacherDeletionAdapter;
 
   @override
-  Stream<List<Teacher>> getTeachers() {
-    return _queryAdapter.queryListStream('SELECT * FROM teachers',
+  Future<List<Teacher>> getTeachers() async {
+    return _queryAdapter.queryList('SELECT * FROM teachers',
         mapper: (Map<String, Object?> row) => Teacher(
             department: row['department'] as String,
             name: row['name'] as String,
             id: row['id'] as String,
-            email: row['email'] as String),
-        queryableName: 'teachers',
-        isView: false);
+            email: row['email'] as String));
   }
 
   @override
@@ -221,7 +216,7 @@ class _$StoryDao extends StoryDao {
   _$StoryDao(
     this.database,
     this.changeListener,
-  )   : _queryAdapter = QueryAdapter(database, changeListener),
+  )   : _queryAdapter = QueryAdapter(database),
         _storyInsertionAdapter = InsertionAdapter(
             database,
             'stories',
@@ -235,8 +230,7 @@ class _$StoryDao extends StoryDao {
                   'numberOfPages': item.numberOfPages,
                   'publishedYear': item.publishedYear,
                   'isPublished': item.isPublished ? 1 : 0
-                },
-            changeListener),
+                }),
         _storyUpdateAdapter = UpdateAdapter(
             database,
             'stories',
@@ -251,8 +245,7 @@ class _$StoryDao extends StoryDao {
                   'numberOfPages': item.numberOfPages,
                   'publishedYear': item.publishedYear,
                   'isPublished': item.isPublished ? 1 : 0
-                },
-            changeListener),
+                }),
         _storyDeletionAdapter = DeletionAdapter(
             database,
             'stories',
@@ -267,8 +260,7 @@ class _$StoryDao extends StoryDao {
                   'numberOfPages': item.numberOfPages,
                   'publishedYear': item.publishedYear,
                   'isPublished': item.isPublished ? 1 : 0
-                },
-            changeListener);
+                });
 
   final sqflite.DatabaseExecutor database;
 
@@ -283,8 +275,8 @@ class _$StoryDao extends StoryDao {
   final DeletionAdapter<Story> _storyDeletionAdapter;
 
   @override
-  Stream<List<Story>> getStories() {
-    return _queryAdapter.queryListStream('SELECT * FROM stories',
+  Future<List<Story>> getStories() async {
+    return _queryAdapter.queryList('SELECT * FROM stories',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
             isPublished: (row['isPublished'] as int) != 0,
@@ -294,9 +286,7 @@ class _$StoryDao extends StoryDao {
             author: row['author'] as String,
             language: row['language'] as String,
             level: row['level'] as String,
-            keywords: row['keywords'] as String),
-        queryableName: 'stories',
-        isView: false);
+            keywords: row['keywords'] as String));
   }
 
   @override

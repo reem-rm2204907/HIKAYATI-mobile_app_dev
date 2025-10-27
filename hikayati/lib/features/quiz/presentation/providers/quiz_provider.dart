@@ -10,18 +10,16 @@ class QuizNotifier extends AsyncNotifier<List<StoryQuiz>> {
 
   @override
   Future<List<StoryQuiz>> build() async {
-    final database=await ref.read(databaseProvider.future);
-    quizRepository=QuizLocalDb(database.quizDao);
+    final database = await ref.read(databaseProvider.future);
+    quizRepository = QuizLocalDb(database.quizDao);
     return await quizRepository.getQuizes();
   }
 
-  Future<void> addQuiz(StoryQuiz quiz) async{
+  Future<void> addQuiz(StoryQuiz quiz) async {
     await quizRepository.addQuestion(quiz);
-    state=AsyncData(await quizRepository.getQuizes());
+    state = AsyncData(await quizRepository.getQuizes());
   }
-
 }
 
-final quizNotifierProvider=AsyncNotifierProvider<QuizNotifier,List<StoryQuiz>>(()=>QuizNotifier());
-
-
+final quizNotifierProvider =
+    AsyncNotifierProvider<QuizNotifier, List<StoryQuiz>>(() => QuizNotifier());

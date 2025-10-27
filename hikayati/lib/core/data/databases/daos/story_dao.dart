@@ -4,7 +4,7 @@ import 'package:hikayati/features/stories/domain/entities/story.dart';
 @dao
 abstract class StoryDao {
   @Query("SELECT * FROM stories")
-  Stream<List<Story>> getStories();
+  Future<List<Story>> getStories();
 
   @insert
   Future<void> addStory(Story story);
