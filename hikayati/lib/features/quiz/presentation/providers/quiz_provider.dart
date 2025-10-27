@@ -6,13 +6,18 @@ import 'package:hikayati/features/quiz/domain/entities/story_quiz.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class QuizNotifier extends AsyncNotifier<List<StoryQuiz>> {
-late QuizRepository quizRepository;
+  late QuizRepository quizRepository;
 
   @override
   Future<List<StoryQuiz>> build() async {
     final database=await ref.read(databaseProvider.future);
     quizRepository=QuizLocalDb(database.quizDao);
     return await quizRepository.getQuizes();
+  }
+
+  Future<void> addQuiz(StoryQuiz quiz) async{
+    await quizRepository.addQuestion(quiz);
+    state=AsyncData(await quizRepository.getQuizes());
   }
 
 }

@@ -7,3 +7,4 @@ final databaseProvider = FutureProvider<AppDatabase>((ref) async {
       .databaseBuilder('hikayati.db')
       .build();
 });
+
