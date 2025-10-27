@@ -78,8 +78,6 @@ class _$AppDatabase extends AppDatabase {
 
   QuizDao? _storyDaoInstance;
 
-  LearnerDao? _learnerDaoInstance;
-
   Future<sqflite.Database> open(
     String path,
     List<Migration> migrations, [
@@ -107,8 +105,6 @@ class _$AppDatabase extends AppDatabase {
             'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `storyId` TEXT NOT NULL)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `teachers` (`id` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL)');
-        await database.execute(
-            'CREATE TABLE IF NOT EXISTS `learners` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `password` TEXT NOT NULL)');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -129,11 +125,6 @@ class _$AppDatabase extends AppDatabase {
   @override
   QuizDao get storyDao {
     return _storyDaoInstance ??= _$QuizDao(database, changeListener);
-  }
-
-  @override
-  LearnerDao get learnerDao {
-    return _learnerDaoInstance ??= _$LearnerDao(database, changeListener);
   }
 }
 
@@ -456,92 +447,5 @@ class _$QuizDao extends QuizDao {
   @override
   Future<void> saveQuiz(StoryQuiz quiz) async {
     await _storyQuizUpdateAdapter.update(quiz, OnConflictStrategy.abort);
-  }
-}
-
-class _$LearnerDao extends LearnerDao {
-  _$LearnerDao(
-    this.database,
-    this.changeListener,
-  )   : _queryAdapter = QueryAdapter(database, changeListener),
-        _learnerInsertionAdapter = InsertionAdapter(
-            database,
-            'learners',
-            (Learner item) => <String, Object?>{
-                  'id': item.id,
-                  'name': item.name,
-                  'email': item.email,
-                  'password': item.password
-                },
-            changeListener),
-        _learnerUpdateAdapter = UpdateAdapter(
-            database,
-            'learners',
-            ['id'],
-            (Learner item) => <String, Object?>{
-                  'id': item.id,
-                  'name': item.name,
-                  'email': item.email,
-                  'password': item.password
-                },
-            changeListener),
-        _learnerDeletionAdapter = DeletionAdapter(
-            database,
-            'learners',
-            ['id'],
-            (Learner item) => <String, Object?>{
-                  'id': item.id,
-                  'name': item.name,
-                  'email': item.email,
-                  'password': item.password
-                },
-            changeListener);
-
-  final sqflite.DatabaseExecutor database;
-
-  final StreamController<String> changeListener;
-
-  final QueryAdapter _queryAdapter;
-
-  final InsertionAdapter<Learner> _learnerInsertionAdapter;
-
-  final UpdateAdapter<Learner> _learnerUpdateAdapter;
-
-  final DeletionAdapter<Learner> _learnerDeletionAdapter;
-
-  @override
-  Stream<List<Learner>> observeLearners() {
-    return _queryAdapter.queryListStream('SELECT * FROM learners',
-        mapper: (Map<String, Object?> row) => Learner(
-            name: row['name'] as String,
-            email: row['email'] as String,
-            password: row['password'] as String),
-        queryableName: 'learners',
-        isView: false);
-  }
-
-  @override
-  Future<Learner?> getLearnerById(int id) async {
-    return _queryAdapter.query('SELECT * FROM learners WHERE id=?1',
-        mapper: (Map<String, Object?> row) => Learner(
-            name: row['name'] as String,
-            email: row['email'] as String,
-            password: row['password'] as String),
-        arguments: [id]);
-  }
-
-  @override
-  Future<void> addLearner(Learner learner) async {
-    await _learnerInsertionAdapter.insert(learner, OnConflictStrategy.abort);
-  }
-
-  @override
-  Future<void> updateLearner(Learner learner) async {
-    await _learnerUpdateAdapter.update(learner, OnConflictStrategy.abort);
-  }
-
-  @override
-  Future<void> deleteLearner(Learner learner) async {
-    await _learnerDeletionAdapter.delete(learner);
   }
 }
