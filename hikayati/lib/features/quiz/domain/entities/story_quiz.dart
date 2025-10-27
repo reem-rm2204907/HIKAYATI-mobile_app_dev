@@ -6,19 +6,14 @@ import 'package:floor/floor.dart';
 
 class StoryQuiz {
   @PrimaryKey(autoGenerate: true)
-  String quizId;
+  int? quizId;
   String title;
   String storyId;
 
 
-  // { 
-  // "choices": ["Blue", "Red", "Green"], 
-  // "correctIndex": 1 
-  // }
-
   StoryQuiz({
   
-    required this.quizId,
+    this.quizId,
     required this.storyId,
     required this.title });
 

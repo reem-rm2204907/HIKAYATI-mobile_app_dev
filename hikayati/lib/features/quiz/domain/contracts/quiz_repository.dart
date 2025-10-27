@@ -7,5 +7,6 @@ Future<void>addQuestion(StoryQuiz quiz);
 Future<void>editQuiz(StoryQuiz quiz);
 Future<void>saveQuiz(StoryQuiz quiz);
 Future<void>uploadQuiz(StoryQuiz quiz);
+Future<List<StoryQuiz>> getQuizes();
 
 }

@@ -13,7 +13,7 @@ part 'app_database.g.dart'; // Generated code
 @Database(version: 1, entities: [Story, StoryQuiz, Teacher])
 abstract class AppDatabase extends FloorDatabase {
   TeacherDao get teacherDao;
-  StoryDao get categoryDao;
-  QuizDao get storyDao;
+  StoryDao get storyDao;
+  QuizDao get quizDao;
 
 }

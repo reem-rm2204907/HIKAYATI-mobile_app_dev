@@ -74,9 +74,9 @@ class _$AppDatabase extends AppDatabase {
 
   TeacherDao? _teacherDaoInstance;
 
-  StoryDao? _categoryDaoInstance;
+  StoryDao? _storyDaoInstance;
 
-  QuizDao? _storyDaoInstance;
+  QuizDao? _quizDaoInstance;
 
   Future<sqflite.Database> open(
     String path,
@@ -102,7 +102,7 @@ class _$AppDatabase extends AppDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY (`id`) REFERENCES `teachers` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `storyId` TEXT NOT NULL)');
+            'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `storyId` TEXT NOT NULL)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `teachers` (`id` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL)');
 
@@ -118,13 +118,13 @@ class _$AppDatabase extends AppDatabase {
   }
 
   @override
-  StoryDao get categoryDao {
-    return _categoryDaoInstance ??= _$StoryDao(database, changeListener);
+  StoryDao get storyDao {
+    return _storyDaoInstance ??= _$StoryDao(database, changeListener);
   }
 
   @override
-  QuizDao get storyDao {
-    return _storyDaoInstance ??= _$QuizDao(database, changeListener);
+  QuizDao get quizDao {
+    return _quizDaoInstance ??= _$QuizDao(database, changeListener);
   }
 }
 
@@ -403,7 +403,8 @@ class _$QuizDao extends QuizDao {
   _$QuizDao(
     this.database,
     this.changeListener,
-  )   : _storyQuizInsertionAdapter = InsertionAdapter(
+  )   : _queryAdapter = QueryAdapter(database),
+        _storyQuizInsertionAdapter = InsertionAdapter(
             database,
             'StoryQuiz',
             (StoryQuiz item) => <String, Object?>{
@@ -425,9 +426,20 @@ class _$QuizDao extends QuizDao {
 
   final StreamController<String> changeListener;
 
+  final QueryAdapter _queryAdapter;
+
   final InsertionAdapter<StoryQuiz> _storyQuizInsertionAdapter;
 
   final UpdateAdapter<StoryQuiz> _storyQuizUpdateAdapter;
+
+  @override
+  Future<List<StoryQuiz>> getQuizes() async {
+    return _queryAdapter.queryList('SELECT * FROM StoryQuiz',
+        mapper: (Map<String, Object?> row) => StoryQuiz(
+            quizId: row['quizId'] as int?,
+            storyId: row['storyId'] as String,
+            title: row['title'] as String));
+  }
 
   @override
   Future<void> addQuestion(StoryQuiz quiz) async {
