@@ -12,6 +12,4 @@ abstract class StoryRepository {
   Future<List<Story>> getStoriesByTitle(String title);
   Future<List<Story>> getPublishedStories();
   Future<List<Story>> getStoriesByLanguage(String language);
-
-
 }

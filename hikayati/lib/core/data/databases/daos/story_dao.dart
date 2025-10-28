@@ -3,6 +3,7 @@ import 'package:hikayati/features/stories/domain/entities/story.dart';
 
 @dao
 abstract class StoryDao {
+
   @Query("SELECT * FROM stories")
   Future<List<Story>> getStories();
 
@@ -35,6 +36,4 @@ abstract class StoryDao {
 
   @Query("UPDATE stories SET isPublished=1 WHERE id=:id")
   Future<void> publishStory(int id);
-
-
 }
