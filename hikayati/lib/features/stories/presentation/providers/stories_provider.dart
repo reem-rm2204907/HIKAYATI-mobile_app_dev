@@ -8,11 +8,16 @@ import 'package:hikayati/features/stories/domain/entities/story.dart';
 
 class StoriesNotifier extends AsyncNotifier<List<Story>> {
   late final StoryRepository storyRepository;
-  @override
-  Future<List<Story>> build() async {
+
+  Future<void> _initializeRepository() async {
     final database = await ref.read(databaseProvider.future);
     storyRepository = StoryRepoLocalDb(database.storyDao);
-    return await storyRepository.getStories();
+  }
+
+  @override
+  Future<List<Story>> build() async {
+    await _initializeRepository();
+    return storyRepository.getStories();
   }
 }
 
