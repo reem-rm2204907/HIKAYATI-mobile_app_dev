@@ -7,12 +7,12 @@ class ListSearchStories {
   final StoryRepository storyRepository;
   ListSearchStories(this.storyRepository);
 
-  Future<List<Story>> call({
-    String? title;
-    String? language;
-    String? level;
+  // Future<List<Story>> call({
+  //   String? title;
+  //   String? language;
+  //   String? level;
     
-  })async{
+  // })async{
 
-  }
+  // }
 }

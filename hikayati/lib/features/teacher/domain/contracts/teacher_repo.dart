@@ -6,4 +6,5 @@ abstract class TeacherRepo {
   Future<void> addTeacher(Teacher teacher);
   Future<void> updateTeacher(Teacher teacher);
   Future<void> deleteTeacher(Teacher teacher);
+  Future<void> insertTeachers(List<Teacher> teachers);
 }

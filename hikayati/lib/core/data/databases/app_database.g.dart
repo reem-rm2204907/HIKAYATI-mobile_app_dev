@@ -202,6 +202,12 @@ class _$TeacherDao extends TeacherDao {
   }
 
   @override
+  Future<void> insertTeachers(List<Teacher> teachers) async {
+    await _teacherInsertionAdapter.insertList(
+        teachers, OnConflictStrategy.replace);
+  }
+
+  @override
   Future<void> updateTeacher(Teacher teacher) async {
     await _teacherUpdateAdapter.update(teacher, OnConflictStrategy.abort);
   }

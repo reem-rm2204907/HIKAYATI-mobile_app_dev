@@ -12,9 +12,13 @@ abstract class TeacherDao {
   @insert
   Future<void> addTeacher(Teacher teacher);
 
+  @Insert(onConflict: OnConflictStrategy.replace)
+  Future<void> insertTeachers(List<Teacher> teachers);
+
   @update
   Future<void> updateTeacher(Teacher teacher);
 
   @delete
   Future<void> deleteTeacher(Teacher teacher);
+
 }
