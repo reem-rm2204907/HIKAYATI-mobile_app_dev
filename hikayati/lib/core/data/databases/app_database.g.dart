@@ -413,11 +413,6 @@ class _$StoryDao extends StoryDao {
   }
 
   @override
-  Future<void> saveStory(Story story) async {
-    await _storyUpdateAdapter.update(story, OnConflictStrategy.abort);
-  }
-
-  @override
   Future<void> editStory(Story story) async {
     await _storyUpdateAdapter.update(story, OnConflictStrategy.abort);
   }

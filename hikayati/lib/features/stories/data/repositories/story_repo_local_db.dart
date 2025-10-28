@@ -42,15 +42,7 @@ class StoryRepoLocalDb implements StoryRepository {
     return await _storyDao.getStoriesByLevel(level);
   }
 
-  @override
-  Future<Story?> getStoryById(int id) async {
-    return await _storyDao.getStoryById(id);
-  }
 
-  @override
-  Future<void> saveStory(Story story) async {
-    return await _storyDao.saveStory(story);
-  }
 
   @override
   Future<List<Story>> getStoriesByTitle(String title) async {
