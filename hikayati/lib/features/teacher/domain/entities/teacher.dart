@@ -3,7 +3,7 @@ import 'package:floor/floor.dart';
 @Entity(tableName: "teachers")
 class Teacher {
   @PrimaryKey(autoGenerate: true)
-  final String id;
+  int? id;
   final String name;
   final String email;
   final String department;
@@ -11,7 +11,7 @@ class Teacher {
   Teacher({
     required this.department,
     required this.name,
-    required this.id,
     required this.email,
+    this.id, 
   });
 }

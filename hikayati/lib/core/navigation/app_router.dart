@@ -1,8 +1,8 @@
-
 import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
 import 'package:hikayati/features/stories/presentation/pages/student_stories_page.dart';
+import 'package:hikayati/features/teacher/presentation/pages/login_page.dart';
 
 class AppRouter {
   static final storiesPage = (
@@ -18,15 +18,21 @@ class AppRouter {
   );
 
   static final teacherQuiz = (
-    path: '/techearQuizPage',
+    path: '/teacherQuizPage',
     name: 'createQuiz',
-    screen: const QuizPage(role: UserRole.teacher), 
+    screen: const QuizPage(role: UserRole.teacher),
   );
-  
+
+  static final teacherLogin = (
+    path: '/login',
+    name: 'teacherLogin',
+    screen: const LoginPage(),
+  );
+
   static final router = GoRouter(
     initialLocation: storiesPage.path,
     routes: [
-        GoRoute(
+      GoRoute(
         path: storiesPage.path,
         name: storiesPage.name,
         builder: (context, state) => storiesPage.screen,
@@ -40,6 +46,11 @@ class AppRouter {
         path: teacherQuiz.path,
         name: teacherQuiz.name,
         builder: (context, state) => teacherQuiz.screen,
+      ),
+      GoRoute(
+        path: teacherLogin.path,
+        name: teacherLogin.name,
+        builder: (context, state) => teacherLogin.screen,
       ),
     ],
   );
