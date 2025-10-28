@@ -8,7 +8,7 @@ abstract class QuizDao {
   Future<void> addQuestion(StoryQuiz quiz);
 
   @update
-  Future<void> editQuiz(StoryQuiz quiz);
+  Future<void> editQuestion(StoryQuiz quiz);
 
   @update
   Future<void> saveQuiz(StoryQuiz quiz);
@@ -18,4 +18,7 @@ abstract class QuizDao {
 
   @Query('SELECT * FROM StoryQuiz')
   Future<List<StoryQuiz>> getQuizes();
+
+  @Query('SELECT * FROM StoryQuiz WHERE quizId = :quizId')
+  Future<int?> getCorrectAnsIndex(int quizId);
 }

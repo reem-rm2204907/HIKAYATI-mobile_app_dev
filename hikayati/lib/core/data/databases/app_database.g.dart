@@ -102,7 +102,7 @@ class _$AppDatabase extends AppDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `quizId` INTEGER, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`quizId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY (`author`) REFERENCES `teachers` (`name`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `storyId` INTEGER NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+            'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `storyId` INTEGER NOT NULL, `optionA` TEXT NOT NULL, `optionB` TEXT NOT NULL, `optionC` TEXT NOT NULL, `correctAnsIndex` INTEGER NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `teachers` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL, `password` TEXT NOT NULL)');
 
@@ -439,7 +439,11 @@ class _$QuizDao extends QuizDao {
             (StoryQuiz item) => <String, Object?>{
                   'quizId': item.quizId,
                   'title': item.title,
-                  'storyId': item.storyId
+                  'storyId': item.storyId,
+                  'optionA': item.optionA,
+                  'optionB': item.optionB,
+                  'optionC': item.optionC,
+                  'correctAnsIndex': item.correctAnsIndex
                 }),
         _storyQuizUpdateAdapter = UpdateAdapter(
             database,
@@ -448,7 +452,11 @@ class _$QuizDao extends QuizDao {
             (StoryQuiz item) => <String, Object?>{
                   'quizId': item.quizId,
                   'title': item.title,
-                  'storyId': item.storyId
+                  'storyId': item.storyId,
+                  'optionA': item.optionA,
+                  'optionB': item.optionB,
+                  'optionC': item.optionC,
+                  'correctAnsIndex': item.correctAnsIndex
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -467,7 +475,18 @@ class _$QuizDao extends QuizDao {
         mapper: (Map<String, Object?> row) => StoryQuiz(
             quizId: row['quizId'] as int?,
             storyId: row['storyId'] as int,
-            title: row['title'] as String));
+            title: row['title'] as String,
+            optionA: row['optionA'] as String,
+            optionB: row['optionB'] as String,
+            optionC: row['optionC'] as String,
+            correctAnsIndex: row['correctAnsIndex'] as int));
+  }
+
+  @override
+  Future<int?> getCorrectAnsIndex(int quizId) async {
+    return _queryAdapter.query('SELECT * FROM StoryQuiz WHERE quizId = ?1',
+        mapper: (Map<String, Object?> row) => row.values.first as int,
+        arguments: [quizId]);
   }
 
   @override
@@ -481,7 +500,7 @@ class _$QuizDao extends QuizDao {
   }
 
   @override
-  Future<void> editQuiz(StoryQuiz quiz) async {
+  Future<void> editQuestion(StoryQuiz quiz) async {
     await _storyQuizUpdateAdapter.update(quiz, OnConflictStrategy.abort);
   }
 
