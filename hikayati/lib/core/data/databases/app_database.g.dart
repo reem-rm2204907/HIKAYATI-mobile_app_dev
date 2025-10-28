@@ -100,11 +100,11 @@ class _$AppDatabase extends AppDatabase {
       },
       onCreate: (database, version) async {
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY (`id`) REFERENCES `teachers` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `storyId` TEXT NOT NULL)');
+            'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `storyId` INTEGER NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `teachers` (`id` TEXT PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL)');
+            'CREATE TABLE IF NOT EXISTS `teachers` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL, `password` TEXT NOT NULL)');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -132,7 +132,7 @@ class _$TeacherDao extends TeacherDao {
   _$TeacherDao(
     this.database,
     this.changeListener,
-  )   : _queryAdapter = QueryAdapter(database, changeListener),
+  )   : _queryAdapter = QueryAdapter(database),
         _teacherInsertionAdapter = InsertionAdapter(
             database,
             'teachers',
@@ -140,9 +140,9 @@ class _$TeacherDao extends TeacherDao {
                   'id': item.id,
                   'name': item.name,
                   'email': item.email,
-                  'department': item.department
-                },
-            changeListener),
+                  'department': item.department,
+                  'password': item.password
+                }),
         _teacherUpdateAdapter = UpdateAdapter(
             database,
             'teachers',
@@ -151,9 +151,9 @@ class _$TeacherDao extends TeacherDao {
                   'id': item.id,
                   'name': item.name,
                   'email': item.email,
-                  'department': item.department
-                },
-            changeListener),
+                  'department': item.department,
+                  'password': item.password
+                }),
         _teacherDeletionAdapter = DeletionAdapter(
             database,
             'teachers',
@@ -162,9 +162,9 @@ class _$TeacherDao extends TeacherDao {
                   'id': item.id,
                   'name': item.name,
                   'email': item.email,
-                  'department': item.department
-                },
-            changeListener);
+                  'department': item.department,
+                  'password': item.password
+                });
 
   final sqflite.DatabaseExecutor database;
 
@@ -179,15 +179,14 @@ class _$TeacherDao extends TeacherDao {
   final DeletionAdapter<Teacher> _teacherDeletionAdapter;
 
   @override
-  Stream<List<Teacher>> getTeachers() {
-    return _queryAdapter.queryListStream('SELECT * FROM teachers',
+  Future<List<Teacher>> getTeachers() async {
+    return _queryAdapter.queryList('SELECT * FROM teachers',
         mapper: (Map<String, Object?> row) => Teacher(
             department: row['department'] as String,
             name: row['name'] as String,
-            id: row['id'] as String,
-            email: row['email'] as String),
-        queryableName: 'teachers',
-        isView: false);
+            email: row['email'] as String,
+            id: row['id'] as int?,
+            password: row['password'] as String));
   }
 
   @override
@@ -196,14 +195,33 @@ class _$TeacherDao extends TeacherDao {
         mapper: (Map<String, Object?> row) => Teacher(
             department: row['department'] as String,
             name: row['name'] as String,
-            id: row['id'] as String,
-            email: row['email'] as String),
+            email: row['email'] as String,
+            id: row['id'] as int?,
+            password: row['password'] as String),
         arguments: [id]);
+  }
+
+  @override
+  Future<Teacher?> getTeacherByEmail(String email) async {
+    return _queryAdapter.query('SELECT * FROM teachers WHERE email=?1',
+        mapper: (Map<String, Object?> row) => Teacher(
+            department: row['department'] as String,
+            name: row['name'] as String,
+            email: row['email'] as String,
+            id: row['id'] as int?,
+            password: row['password'] as String),
+        arguments: [email]);
   }
 
   @override
   Future<void> addTeacher(Teacher teacher) async {
     await _teacherInsertionAdapter.insert(teacher, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> insertTeachers(List<Teacher> teachers) async {
+    await _teacherInsertionAdapter.insertList(
+        teachers, OnConflictStrategy.replace);
   }
 
   @override
@@ -374,6 +392,13 @@ class _$StoryDao extends StoryDao {
   }
 
   @override
+  Future<void> publishStory(int id) async {
+    await _queryAdapter.queryNoReturn(
+        'UPDATE stories SET isPublished=1 WHERE id=?1',
+        arguments: [id]);
+  }
+
+  @override
   Future<void> addStory(Story story) async {
     await _storyInsertionAdapter.insert(story, OnConflictStrategy.abort);
   }
@@ -432,7 +457,7 @@ class _$QuizDao extends QuizDao {
     return _queryAdapter.queryList('SELECT * FROM StoryQuiz',
         mapper: (Map<String, Object?> row) => StoryQuiz(
             quizId: row['quizId'] as int?,
-            storyId: row['storyId'] as String,
+            storyId: row['storyId'] as int,
             title: row['title'] as String));
   }
 

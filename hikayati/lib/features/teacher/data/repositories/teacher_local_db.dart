@@ -21,7 +21,7 @@ class TeacherLocalDb implements TeacherRepo {
       _teacherDao.getTeacherById(id);
 
   @override
-  Stream<List<Teacher>> getTeachers() =>
+  Future<List<Teacher>> getTeachers() =>
       // TODO: implement getTeachers
       _teacherDao.getTeachers();
 
@@ -29,4 +29,10 @@ class TeacherLocalDb implements TeacherRepo {
   Future<void> updateTeacher(Teacher teacher) =>
       // TODO: implement updateTeacher
       _teacherDao.updateTeacher(teacher);
+      
+  @override
+    Future<void> insertTeachers(List<Teacher> teachers) => _teacherDao.insertTeachers(teachers);
+    
+      @override
+      Future<Teacher?> getTeacherByEmail(String email) => _teacherDao.getTeacherByEmail(email);
 }

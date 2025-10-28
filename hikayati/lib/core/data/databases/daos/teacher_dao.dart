@@ -4,7 +4,7 @@ import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 @dao
 abstract class TeacherDao {
   @Query("SELECT * FROM teachers")
-  Stream<List<Teacher>> getTeachers();
+  Future<List<Teacher>> getTeachers();
 
   @Query("SELECT * FROM teachers WHERE id=:id")
   Future<Teacher?> getTeacherById(int id);
@@ -12,9 +12,16 @@ abstract class TeacherDao {
   @insert
   Future<void> addTeacher(Teacher teacher);
 
+  @Insert(onConflict: OnConflictStrategy.replace)
+  Future<void> insertTeachers(List<Teacher> teachers);
+
   @update
   Future<void> updateTeacher(Teacher teacher);
 
   @delete
   Future<void> deleteTeacher(Teacher teacher);
+
+  @Query("SELECT * FROM teachers WHERE email=:email")
+  Future<Teacher?> getTeacherByEmail(String email);
+  
 }
