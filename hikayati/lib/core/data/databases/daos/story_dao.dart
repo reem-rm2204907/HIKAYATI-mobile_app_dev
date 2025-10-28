@@ -32,4 +32,9 @@ abstract class StoryDao {
 
   @Query("SELECT * FROM stories WHERE title=:title")
   Future<List<Story>> getStoriesByTitle(String title);
+
+  @Query("UPDATE stories SET isPublished=1 WHERE id=:id")
+  Future<void> publishStory(int id);
+
+
 }

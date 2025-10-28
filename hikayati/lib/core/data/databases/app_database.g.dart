@@ -392,6 +392,13 @@ class _$StoryDao extends StoryDao {
   }
 
   @override
+  Future<void> publishStory(int id) async {
+    await _queryAdapter.queryNoReturn(
+        'UPDATE stories SET isPublished=1 WHERE id=?1',
+        arguments: [id]);
+  }
+
+  @override
   Future<void> addStory(Story story) async {
     await _storyInsertionAdapter.insert(story, OnConflictStrategy.abort);
   }
