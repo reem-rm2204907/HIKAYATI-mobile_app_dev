@@ -12,8 +12,8 @@ class QuizLocalDb implements QuizRepository{
   }
 
   @override
-  Future<void> editQuiz(StoryQuiz quiz) async{
-    return await _quizDao.editQuiz(quiz);
+  Future<void> editQuestion(StoryQuiz quiz) async{
+    return await _quizDao.editQuestion(quiz);
   }
   
   @override
@@ -30,5 +30,12 @@ class QuizLocalDb implements QuizRepository{
   Future<List<StoryQuiz>> getQuizes() async{
     return await _quizDao.getQuizes();
   }
+  
+  @override
+  Future<int?> getCorrectAnsIndex(int quizId) async {
+    return await _quizDao.getCorrectAnsIndex(quizId);
+  }
+  
+
 
 }
