@@ -13,7 +13,7 @@ class StoryQuiz {
   int? quizId;
   String title;
   int storyId;
-
+  // list of MCQs
 
   StoryQuiz({
   

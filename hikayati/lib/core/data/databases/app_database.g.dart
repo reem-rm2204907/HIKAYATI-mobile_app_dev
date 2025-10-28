@@ -104,7 +104,7 @@ class _$AppDatabase extends AppDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `storyId` INTEGER NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `teachers` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL)');
+            'CREATE TABLE IF NOT EXISTS `teachers` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL, `password` TEXT NOT NULL)');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -140,7 +140,8 @@ class _$TeacherDao extends TeacherDao {
                   'id': item.id,
                   'name': item.name,
                   'email': item.email,
-                  'department': item.department
+                  'department': item.department,
+                  'password': item.password
                 }),
         _teacherUpdateAdapter = UpdateAdapter(
             database,
@@ -150,7 +151,8 @@ class _$TeacherDao extends TeacherDao {
                   'id': item.id,
                   'name': item.name,
                   'email': item.email,
-                  'department': item.department
+                  'department': item.department,
+                  'password': item.password
                 }),
         _teacherDeletionAdapter = DeletionAdapter(
             database,
@@ -160,7 +162,8 @@ class _$TeacherDao extends TeacherDao {
                   'id': item.id,
                   'name': item.name,
                   'email': item.email,
-                  'department': item.department
+                  'department': item.department,
+                  'password': item.password
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -182,7 +185,8 @@ class _$TeacherDao extends TeacherDao {
             department: row['department'] as String,
             name: row['name'] as String,
             email: row['email'] as String,
-            id: row['id'] as int?));
+            id: row['id'] as int?,
+            password: row['password'] as String));
   }
 
   @override
@@ -192,8 +196,21 @@ class _$TeacherDao extends TeacherDao {
             department: row['department'] as String,
             name: row['name'] as String,
             email: row['email'] as String,
-            id: row['id'] as int?),
+            id: row['id'] as int?,
+            password: row['password'] as String),
         arguments: [id]);
+  }
+
+  @override
+  Future<Teacher?> getTeacherByEmail(String email) async {
+    return _queryAdapter.query('SELECT * FROM teachers WHERE email=?1',
+        mapper: (Map<String, Object?> row) => Teacher(
+            department: row['department'] as String,
+            name: row['name'] as String,
+            email: row['email'] as String,
+            id: row['id'] as int?,
+            password: row['password'] as String),
+        arguments: [email]);
   }
 
   @override

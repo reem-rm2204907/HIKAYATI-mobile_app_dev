@@ -31,5 +31,8 @@ class TeacherLocalDb implements TeacherRepo {
       _teacherDao.updateTeacher(teacher);
       
   @override
-    Future<void> insertTeachers(List<Teacher> teachers) => _teacherDao.insertTeachers(teachers);     
+    Future<void> insertTeachers(List<Teacher> teachers) => _teacherDao.insertTeachers(teachers);
+    
+      @override
+      Future<Teacher?> getTeacherByEmail(String email) => _teacherDao.getTeacherByEmail(email);
 }

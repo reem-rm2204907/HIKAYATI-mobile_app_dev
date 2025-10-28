@@ -21,4 +21,7 @@ abstract class TeacherDao {
   @delete
   Future<void> deleteTeacher(Teacher teacher);
 
+  @Query("SELECT * FROM teachers WHERE email=:email")
+  Future<Teacher?> getTeacherByEmail(String email);
+  
 }
