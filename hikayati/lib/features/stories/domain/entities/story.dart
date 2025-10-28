@@ -7,12 +7,12 @@ import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
   foreignKeys: [
     ForeignKey(
       childColumns: ["quizId"],
-      parentColumns: ["storyId"],
+      parentColumns: ["quizId"],
       entity: StoryQuiz,
     ),
     ForeignKey(
-      childColumns: ["id"],
-      parentColumns: ["storyId"],
+      childColumns: ["author"],
+      parentColumns: ["name"],
       entity: Teacher,
     ),
   ],
@@ -21,13 +21,14 @@ class Story {
   @PrimaryKey(autoGenerate: true)
   final int? storyId;
   final String title;
-  final String author; //list of teachers
+  final String author;
   final String language;
   final String level;
   final String keywords;
   final int numberOfPages;
   final int publishedYear;
   final bool isPublished;
+  final int? quizID;
 
   Story({
     required this.storyId,
