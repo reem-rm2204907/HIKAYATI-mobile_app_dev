@@ -28,12 +28,6 @@ class QuizNotifier extends AsyncNotifier<List<StoryQuiz>> {
     state=AsyncData(list);
     return list; 
   }
-  
-  Future<int?> getCorrectAnsIndex(int quizId) async {
-    return await  quizRepository.getCorrectAnsIndex(quizId);
-  }
-
-
 
 }
 

@@ -7,6 +7,7 @@ foreignKeys: [
   ForeignKey(childColumns: ['quizId'], parentColumns: ['quizId'], entity: StoryQuiz)
 ]
 )
+
 class Question {
   @PrimaryKey(autoGenerate: true)
   int? questionId;
@@ -16,6 +17,7 @@ class Question {
   final String optionB;
   final String optionC;
   final int correctAnsIndex;
+  final int selectedAnsIndex;
   
   Question({
     required this.optionA,
@@ -24,6 +26,7 @@ class Question {
     required this.correctAnsIndex,
     required this.quizId,
     required this.questionStatement,
+    required this.selectedAnsIndex,
   });
 
 }

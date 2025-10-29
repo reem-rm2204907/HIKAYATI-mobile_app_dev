@@ -22,9 +22,10 @@ class QuizLocalDb implements QuizRepository{
     return await _quizDao.getQuizes();
   }
   
+  
   @override
-  Future<int?> getCorrectAnsIndex(int quizId) async {
-    return await _quizDao.getCorrectAnsIndex(quizId);
+  Future<StoryQuiz?> getQuizById(int quizId) async {
+    return await _quizDao.getQuizById(quizId);
   }
   
 

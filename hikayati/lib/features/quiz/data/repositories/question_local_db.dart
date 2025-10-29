@@ -26,4 +26,9 @@ class QuestionLocalDb implements QuestionRepository {
   Future<List<Question>> getQuestions() async {
     return await _questionDao.getQuestions();
   }
+  
+  @override
+  Future<Question?> getQuestionById(int questionId) async {
+    return await _questionDao.getQuestionById(questionId);
+  }
 }

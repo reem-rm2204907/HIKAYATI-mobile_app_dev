@@ -15,6 +15,6 @@ abstract class QuizDao {
   Future<List<StoryQuiz>> getQuizes();
   
   @Query('SELECT * FROM StoryQuiz WHERE quizId = :quizId')
-  Future<int?> getCorrectAnsIndex(int quizId);
+  Future<StoryQuiz?> getQuizById(int quizId);
   
 }

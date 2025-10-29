@@ -16,4 +16,7 @@ Future<void>editQuestion(Question question);
 
 @delete
 Future<void> deleteQuestion(Question question);
+
+@Query("SELECT * FROM questions WHERE questionId=:questionId")
+Future<Question?> getQuestionById(int questionId);
 }
