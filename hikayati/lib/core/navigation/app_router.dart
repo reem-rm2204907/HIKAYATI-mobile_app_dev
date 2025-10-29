@@ -27,7 +27,7 @@ class AppRouter {
   static final teacherLogin = (
     path: '/login',
     name: 'teacherLogin',
-    screen: const LoginPage(),
+    screen: const LoginScreen(),
   );
 
   static final router = GoRouter(
