@@ -108,7 +108,7 @@ class _$AppDatabase extends AppDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `teachers` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL, `password` TEXT NOT NULL)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `questions` (`questionId` INTEGER PRIMARY KEY AUTOINCREMENT, `quizId` INTEGER NOT NULL, `questionStatement` TEXT NOT NULL, `optionA` TEXT NOT NULL, `optionB` TEXT NOT NULL, `optionC` TEXT NOT NULL, `correctAnsIndex` INTEGER NOT NULL, `selectedAnsIndex` INTEGER NOT NULL, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`quizId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+            'CREATE TABLE IF NOT EXISTS `questions` (`questionId` INTEGER PRIMARY KEY AUTOINCREMENT, `quizId` INTEGER NOT NULL, `questionStatement` TEXT NOT NULL, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`quizId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -510,12 +510,7 @@ class _$QuestionDao extends QuestionDao {
             (Question item) => <String, Object?>{
                   'questionId': item.questionId,
                   'quizId': item.quizId,
-                  'questionStatement': item.questionStatement,
-                  'optionA': item.optionA,
-                  'optionB': item.optionB,
-                  'optionC': item.optionC,
-                  'correctAnsIndex': item.correctAnsIndex,
-                  'selectedAnsIndex': item.selectedAnsIndex
+                  'questionStatement': item.questionStatement
                 }),
         _questionUpdateAdapter = UpdateAdapter(
             database,
@@ -524,12 +519,7 @@ class _$QuestionDao extends QuestionDao {
             (Question item) => <String, Object?>{
                   'questionId': item.questionId,
                   'quizId': item.quizId,
-                  'questionStatement': item.questionStatement,
-                  'optionA': item.optionA,
-                  'optionB': item.optionB,
-                  'optionC': item.optionC,
-                  'correctAnsIndex': item.correctAnsIndex,
-                  'selectedAnsIndex': item.selectedAnsIndex
+                  'questionStatement': item.questionStatement
                 }),
         _questionDeletionAdapter = DeletionAdapter(
             database,
@@ -538,12 +528,7 @@ class _$QuestionDao extends QuestionDao {
             (Question item) => <String, Object?>{
                   'questionId': item.questionId,
                   'quizId': item.quizId,
-                  'questionStatement': item.questionStatement,
-                  'optionA': item.optionA,
-                  'optionB': item.optionB,
-                  'optionC': item.optionC,
-                  'correctAnsIndex': item.correctAnsIndex,
-                  'selectedAnsIndex': item.selectedAnsIndex
+                  'questionStatement': item.questionStatement
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -562,26 +547,18 @@ class _$QuestionDao extends QuestionDao {
   Future<List<Question>> getQuestions() async {
     return _queryAdapter.queryList('SELECT * FROM questions',
         mapper: (Map<String, Object?> row) => Question(
-            optionA: row['optionA'] as String,
-            optionB: row['optionB'] as String,
-            optionC: row['optionC'] as String,
-            correctAnsIndex: row['correctAnsIndex'] as int,
+            questionId: row['questionId'] as int?,
             quizId: row['quizId'] as int,
-            questionStatement: row['questionStatement'] as String,
-            selectedAnsIndex: row['selectedAnsIndex'] as int));
+            questionStatement: row['questionStatement'] as String));
   }
 
   @override
   Future<Question?> getQuestionById(int questionId) async {
     return _queryAdapter.query('SELECT * FROM questions WHERE questionId=?1',
         mapper: (Map<String, Object?> row) => Question(
-            optionA: row['optionA'] as String,
-            optionB: row['optionB'] as String,
-            optionC: row['optionC'] as String,
-            correctAnsIndex: row['correctAnsIndex'] as int,
+            questionId: row['questionId'] as int?,
             quizId: row['quizId'] as int,
-            questionStatement: row['questionStatement'] as String,
-            selectedAnsIndex: row['selectedAnsIndex'] as int),
+            questionStatement: row['questionStatement'] as String),
         arguments: [questionId]);
   }
 

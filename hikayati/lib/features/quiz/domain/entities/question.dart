@@ -13,20 +13,14 @@ class Question {
   int? questionId;
   int quizId;
   final String questionStatement;
-  final String optionA;
-  final String optionB;
-  final String optionC;
-  final int correctAnsIndex;
-  final int selectedAnsIndex;
+
+
   
   Question({
-    required this.optionA,
-    required this.optionB,
-    required this.optionC,
-    required this.correctAnsIndex,
+    this.questionId,
     required this.quizId,
     required this.questionStatement,
-    required this.selectedAnsIndex,
+
   });
 
 }
