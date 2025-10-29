@@ -16,47 +16,55 @@ class TeacherNotifier extends AsyncNotifier<List<Teacher>> {
   Future<Teacher?> getTeacherById(int id) async {
     try {
       return await teacherRepo.getTeacherById(id);
-    }catch(e) {
-      rethrow;
+    } catch (err, st) {
+      state = AsyncError(err, st);
+      return null;
     }
-    
   }
+
   Future<void> addTeacher(Teacher teacher) async {
+    state = const AsyncLoading();
     try {
       await teacherRepo.addTeacher(teacher);
-    }catch(e) {
-      rethrow;
+      state = AsyncData(await teacherRepo.getTeachers());
+    } catch (err, st) {
+      state = AsyncError(err, st);
     }
-    
   }
+
   Future<void> updateTeacher(Teacher teacher) async {
     try {
       await teacherRepo.updateTeacher(teacher);
-    }catch(e) {
-      rethrow;
+      state = AsyncData(await teacherRepo.getTeachers());
+    } catch (err, st) {
+      state = AsyncError(err, st);
     }
   }
+
   Future<void> deleteTeacher(Teacher teacher) async {
     try {
       await teacherRepo.deleteTeacher(teacher);
-    }catch(e) {
-      rethrow;
+      state = AsyncData(await teacherRepo.getTeachers());
+    } catch (err, st) {
+      state = AsyncError(err, st);
     }
-    
   }
+
   Future<void> insertTeachers(List<Teacher> teachers) async {
     try {
       await teacherRepo.insertTeachers(teachers);
-    }catch(e) {
-      rethrow;
+      state = AsyncData(await teacherRepo.getTeachers());
+    } catch (err, st) {
+      state = AsyncError(err, st);
     }
-    
   }
+
   Future<Teacher?> getTeacherByEmail(String email) async {
     try {
       return await teacherRepo.getTeacherByEmail(email);
-    }catch(e) {
-      rethrow;
+    } catch (err, st) {
+      state = AsyncError(err, st);
+      return null;
     }
   }
 }
