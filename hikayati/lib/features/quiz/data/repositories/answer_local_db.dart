@@ -21,8 +21,8 @@ class AnswerLocalDb implements AnswerRepository {
   }
 
   @override
-  Future<void> addAnswer(int quizId) async {
-    return await _answerDao.addAnswer(quizId);
+  Future<void> addAnswer(Answer answer) async {
+    return await _answerDao.addAnswer(answer);
   }
 }
 

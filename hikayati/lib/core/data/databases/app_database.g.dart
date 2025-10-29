@@ -80,6 +80,8 @@ class _$AppDatabase extends AppDatabase {
 
   QuestionDao? _questionDaoInstance;
 
+  AnswerDao? _answerDaoInstance;
+
   Future<sqflite.Database> open(
     String path,
     List<Migration> migrations, [
@@ -109,6 +111,8 @@ class _$AppDatabase extends AppDatabase {
             'CREATE TABLE IF NOT EXISTS `teachers` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL, `password` TEXT NOT NULL)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `questions` (`questionId` INTEGER PRIMARY KEY AUTOINCREMENT, `quizId` INTEGER NOT NULL, `questionStatement` TEXT NOT NULL, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`quizId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `Answers` (`answerId` INTEGER PRIMARY KEY AUTOINCREMENT, `questionId` INTEGER NOT NULL, `answerText` TEXT NOT NULL, `isCorrectOption` INTEGER NOT NULL, FOREIGN KEY (`questionId`) REFERENCES `questions` (`questionId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -134,6 +138,11 @@ class _$AppDatabase extends AppDatabase {
   @override
   QuestionDao get questionDao {
     return _questionDaoInstance ??= _$QuestionDao(database, changeListener);
+  }
+
+  @override
+  AnswerDao get answerDao {
+    return _answerDaoInstance ??= _$AnswerDao(database, changeListener);
   }
 }
 
@@ -575,5 +584,75 @@ class _$QuestionDao extends QuestionDao {
   @override
   Future<void> deleteQuestion(Question question) async {
     await _questionDeletionAdapter.delete(question);
+  }
+}
+
+class _$AnswerDao extends AnswerDao {
+  _$AnswerDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _answerInsertionAdapter = InsertionAdapter(
+            database,
+            'Answers',
+            (Answer item) => <String, Object?>{
+                  'answerId': item.answerId,
+                  'questionId': item.questionId,
+                  'answerText': item.answerText,
+                  'isCorrectOption': item.isCorrectOption ? 1 : 0
+                }),
+        _answerUpdateAdapter = UpdateAdapter(
+            database,
+            'Answers',
+            ['answerId'],
+            (Answer item) => <String, Object?>{
+                  'answerId': item.answerId,
+                  'questionId': item.questionId,
+                  'answerText': item.answerText,
+                  'isCorrectOption': item.isCorrectOption ? 1 : 0
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<Answer> _answerInsertionAdapter;
+
+  final UpdateAdapter<Answer> _answerUpdateAdapter;
+
+  @override
+  Future<Answer?> getCorrectAnsIndex(int questionId) async {
+    return _queryAdapter.query(
+        'SELECT * FROM Answers WHERE questionId = ?1 AND isCorrectOption = 1',
+        mapper: (Map<String, Object?> row) => Answer(
+            answerId: row['answerId'] as int?,
+            questionId: row['questionId'] as int,
+            answerText: row['answerText'] as String,
+            isCorrectOption: (row['isCorrectOption'] as int) != 0),
+        arguments: [questionId]);
+  }
+
+  @override
+  Future<List<Answer>> getAnswersForQuestion(int questionId) async {
+    return _queryAdapter.queryList(
+        'SELECT * FROM Answers WHERE questionId = ?1',
+        mapper: (Map<String, Object?> row) => Answer(
+            answerId: row['answerId'] as int?,
+            questionId: row['questionId'] as int,
+            answerText: row['answerText'] as String,
+            isCorrectOption: (row['isCorrectOption'] as int) != 0),
+        arguments: [questionId]);
+  }
+
+  @override
+  Future<void> addAnswer(Answer answer) async {
+    await _answerInsertionAdapter.insert(answer, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> updateAnswer(Answer answer) async {
+    await _answerUpdateAdapter.update(answer, OnConflictStrategy.abort);
   }
 }

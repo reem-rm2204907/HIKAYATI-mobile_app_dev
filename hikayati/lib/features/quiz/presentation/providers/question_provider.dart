@@ -9,7 +9,7 @@ import 'package:hikayati/features/quiz/presentation/providers/quiz_repo_provider
 class QuestionNotifier extends AsyncNotifier<List<Question>> {
   late QuestionRepository questionRepo;
   @override
-  FutureOr<List<Question>> build() async {
+  Future<List<Question>> build() async {
     questionRepo = await ref.read(questionRepoProvider.future);
     return await questionRepo.getQuestions();
   }
