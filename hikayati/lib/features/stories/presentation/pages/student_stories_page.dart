@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 
-class StoriesPage extends ConsumerStatefulWidget {
-  const StoriesPage({super.key});
+class StudentStoriesPage extends ConsumerStatefulWidget {
+  const StudentStoriesPage({super.key});
 
   @override
-  ConsumerState<StoriesPage> createState() => _StoriesPage();
+  ConsumerState<StudentStoriesPage> createState() => _StoriesPage();
 }
 
-class _StoriesPage extends ConsumerState<StoriesPage> {
+class _StoriesPage extends ConsumerState<StudentStoriesPage> {
   @override
   void initState() {
     super.initState();
