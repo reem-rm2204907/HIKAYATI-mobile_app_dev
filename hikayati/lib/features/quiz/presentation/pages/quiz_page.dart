@@ -44,23 +44,16 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         loading: () => Center(child: CircularProgressIndicator()),
         data: (quiz) {
           if (quiz.isEmpty) {
-            return const Center(child: Text("No Quizzes yet"));
+            return  Center(child: Text("No Quizzes yet"));
           }
 
           return questionDataAsync.when(
             error: (error, _) => Text('Error Loading Questions: $error'),
             loading: () => Center(child: CircularProgressIndicator()),
             data: (questions) {
-
-              return ListView.builder(
-                itemCount: quiz.length,
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    title: Text(quiz[index].title),
-                    subtitle: Text("Total questions: ${questions.length}"),
-                  );
-                },
-              );
+              if(questions.isEmpty){
+                return Text("No questions yet");
+              }
             },
           );
         },
