@@ -1,0 +1,29 @@
+
+import 'package:hikayati/core/data/databases/daos/question_dao.dart';
+import 'package:hikayati/features/quiz/domain/contracts/question_repository.dart';
+import 'package:hikayati/features/quiz/domain/entities/question.dart';
+
+class QuestionLocalDb implements QuestionRepository {
+  final QuestionDao _questionDao;
+  QuestionLocalDb(this._questionDao);
+
+  @override
+  Future<void> addQuestion(Question question) async {
+    await _questionDao.addQuestion(question);
+  }
+
+  @override
+  Future<void> deleteQuestion() async {
+    await _questionDao.deleteQuestion();
+  }
+
+  @override
+  Future<void> editQuestion(Question question) async {
+    await _questionDao.editQuestion(question);
+  }
+
+  @override
+  Future<List<Question>> getQuestions() async {
+    return await _questionDao.getQuestions();
+  }
+}

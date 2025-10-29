@@ -1,0 +1,15 @@
+
+import 'package:floor/floor.dart';
+import 'package:hikayati/features/quiz/domain/entities/question.dart';
+
+@dao
+abstract class QuestionDao {
+@Query("SELECT * FROM questions")
+Future<List<Question>> getQuestions();
+@insert
+Future<void> addQuestion(Question question);
+@update
+Future<void>editQuestion(Question question);
+@delete
+Future<void> deleteQuestion();
+}

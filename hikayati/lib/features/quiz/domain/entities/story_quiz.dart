@@ -17,21 +17,11 @@ class StoryQuiz {
   final int? quizId;
   final String title;
   final int storyId;
-  final String optionA;
-  final String optionB;
-  final String optionC;
-  final int correctAnsIndex;
-
-
-
+  
   StoryQuiz({
     this.quizId,
     required this.storyId,
     required this.title, 
-    required this.optionA,
-    required this.optionB,
-    required this.optionC,
-    required this.correctAnsIndex,
     });
 
 }

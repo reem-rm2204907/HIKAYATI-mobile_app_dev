@@ -58,7 +58,6 @@ class TeacherNotifier extends AsyncNotifier<List<Teacher>> {
     }catch(e) {
       rethrow;
     }
-    
   }
 }
 
