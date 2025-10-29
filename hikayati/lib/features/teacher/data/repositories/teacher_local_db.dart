@@ -8,31 +8,37 @@ class TeacherLocalDb implements TeacherRepo {
   TeacherLocalDb(this._teacherDao);
 
   @override
-  Future<void> addTeacher(Teacher teacher) => _teacherDao.addTeacher(teacher);
+  Future<void> addTeacher(Teacher teacher) async {
+    return await _teacherDao.addTeacher(teacher);
+  }
 
   @override
-  Future<void> deleteTeacher(Teacher teacher) =>
-      // TODO: implement deleteTeacher
-      _teacherDao.deleteTeacher(teacher);
+  Future<void> deleteTeacher(Teacher teacher) async {
+    return await _teacherDao.deleteTeacher(teacher);
+  }
 
   @override
-  Future<Teacher?> getTeacherById(int id) =>
-      // TODO: implement getTeacherById
-      _teacherDao.getTeacherById(id);
+  Future<Teacher?> getTeacherById(int id) async {
+    return await _teacherDao.getTeacherById(id);
+  }
 
   @override
-  Future<List<Teacher>> getTeachers() =>
-      // TODO: implement getTeachers
-      _teacherDao.getTeachers();
+  Future<List<Teacher>> getTeachers() async {
+    return await _teacherDao.getTeachers();
+  }
 
   @override
-  Future<void> updateTeacher(Teacher teacher) =>
-      // TODO: implement updateTeacher
-      _teacherDao.updateTeacher(teacher);
-      
+  Future<void> updateTeacher(Teacher teacher) async {
+    return await _teacherDao.updateTeacher(teacher);
+  }
+
   @override
-    Future<void> insertTeachers(List<Teacher> teachers) => _teacherDao.insertTeachers(teachers);
-    
-      @override
-      Future<Teacher?> getTeacherByEmail(String email) => _teacherDao.getTeacherByEmail(email);
+  Future<void> insertTeachers(List<Teacher> teachers) async {
+    return await _teacherDao.insertTeachers(teachers);
+  }
+
+  @override
+  Future<Teacher?> getTeacherByEmail(String email) async {
+    return await _teacherDao.getTeacherByEmail(email);
+  }
 }
