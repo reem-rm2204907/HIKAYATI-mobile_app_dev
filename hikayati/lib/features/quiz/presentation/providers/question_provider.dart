@@ -23,6 +23,16 @@ class QuestionNotifier extends AsyncNotifier<List<Question>> {
     }
   }
 
+  Future<void> deleteQuestion(Question question) async {
+    state = const AsyncLoading();
+    try {
+      await questionRepo.deleteQuestion(question);
+      state = AsyncData(await questionRepo.getQuestions());
+    } catch (err, stackTrace) {
+      state = AsyncError(err, stackTrace);
+    }
+  }
+
   Future<Question?> getQuestionById(int questionId) async {
     try {
       return await questionRepo.getQuestionById(questionId);
@@ -36,16 +46,6 @@ class QuestionNotifier extends AsyncNotifier<List<Question>> {
     state = const AsyncLoading();
     try {
       await questionRepo.editQuestion(question);
-      state = AsyncData(await questionRepo.getQuestions());
-    } catch (err, stackTrace) {
-      state = AsyncError(err, stackTrace);
-    }
-  }
-
-  Future<void> deleteQuestion(Question question) async {
-    state = const AsyncLoading();
-    try {
-      await questionRepo.deleteQuestion(question);
       state = AsyncData(await questionRepo.getQuestions());
     } catch (err, stackTrace) {
       state = AsyncError(err, stackTrace);
