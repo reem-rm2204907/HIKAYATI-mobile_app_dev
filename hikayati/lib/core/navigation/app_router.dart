@@ -8,7 +8,7 @@ class AppRouter {
   static final storiesPage = (
     path: '/',
     name: 'stories',
-    screen: const StudentStoriesPage(),
+    screen: const StoriesPage(),
   );
 
   static final studentQuiz = (
