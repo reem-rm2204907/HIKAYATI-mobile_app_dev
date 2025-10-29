@@ -13,8 +13,8 @@ class QuestionLocalDb implements QuestionRepository {
   }
 
   @override
-  Future<void> deleteQuestion() async {
-    await _questionDao.deleteQuestion();
+  Future<void> deleteQuestion(Question question) async {
+    await _questionDao.deleteQuestion(question);
   }
 
   @override

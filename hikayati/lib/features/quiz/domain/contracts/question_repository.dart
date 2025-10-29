@@ -6,5 +6,5 @@ abstract class QuestionRepository {
 Future<List<Question>> getQuestions();
 Future<void> addQuestion(Question question);
 Future<void>editQuestion(Question question);
-Future<void> deleteQuestion();
+Future<void> deleteQuestion(Question question);
 }

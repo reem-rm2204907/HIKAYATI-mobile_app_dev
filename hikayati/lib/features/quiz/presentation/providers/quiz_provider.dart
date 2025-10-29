@@ -13,16 +13,6 @@ class QuizNotifier extends AsyncNotifier<List<StoryQuiz>> {
     return await quizRepository.getQuizes();
   }
 
-  Future<void> addQuestion(StoryQuiz quiz) async {
-    await quizRepository.addQuestion(quiz);
-    state = AsyncData(await quizRepository.getQuizes());
-  }
-
-  Future<void> editQuestion(StoryQuiz quiz) async{
-    await quizRepository.editQuestion(quiz);
-    state = AsyncData(await quizRepository.getQuizes());
-  }
-
    Future<void> saveQuiz(StoryQuiz quiz) async{
     await quizRepository.saveQuiz(quiz);
     state=AsyncData(await quizRepository.getQuizes());

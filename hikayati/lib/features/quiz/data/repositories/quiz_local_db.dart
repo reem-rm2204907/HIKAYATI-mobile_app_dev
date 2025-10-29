@@ -6,16 +6,7 @@ class QuizLocalDb implements QuizRepository{
   final QuizDao _quizDao;
   QuizLocalDb(this._quizDao);
   
-  @override
-  Future<void> addQuestion(StoryQuiz quiz) async{ 
-   return await _quizDao.addQuestion(quiz);
-  }
 
-  @override
-  Future<void> editQuestion(StoryQuiz quiz) async{
-    return await _quizDao.editQuestion(quiz);
-  }
-  
   @override
   Future<void> saveQuiz(StoryQuiz quiz) async{
     return await _quizDao.saveQuiz(quiz);

@@ -78,6 +78,8 @@ class _$AppDatabase extends AppDatabase {
 
   QuizDao? _quizDaoInstance;
 
+  QuestionDao? _questionDaoInstance;
+
   Future<sqflite.Database> open(
     String path,
     List<Migration> migrations, [
@@ -105,6 +107,8 @@ class _$AppDatabase extends AppDatabase {
             'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `storyId` INTEGER NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `teachers` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL, `password` TEXT NOT NULL)');
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `questions` (`questionId` INTEGER PRIMARY KEY AUTOINCREMENT, `quizId` INTEGER NOT NULL, `questionStatement` TEXT NOT NULL, `optionA` TEXT NOT NULL, `optionB` TEXT NOT NULL, `optionC` TEXT NOT NULL, `correctAnsIndex` INTEGER NOT NULL, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`quizId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -125,6 +129,11 @@ class _$AppDatabase extends AppDatabase {
   @override
   QuizDao get quizDao {
     return _quizDaoInstance ??= _$QuizDao(database, changeListener);
+  }
+
+  @override
+  QuestionDao get questionDao {
+    return _questionDaoInstance ??= _$QuestionDao(database, changeListener);
   }
 }
 
@@ -473,22 +482,96 @@ class _$QuizDao extends QuizDao {
   }
 
   @override
-  Future<void> addQuestion(StoryQuiz quiz) async {
-    await _storyQuizInsertionAdapter.insert(quiz, OnConflictStrategy.abort);
-  }
-
-  @override
   Future<void> uploadQuiz(StoryQuiz quiz) async {
     await _storyQuizInsertionAdapter.insert(quiz, OnConflictStrategy.abort);
   }
 
   @override
-  Future<void> editQuestion(StoryQuiz quiz) async {
+  Future<void> saveQuiz(StoryQuiz quiz) async {
     await _storyQuizUpdateAdapter.update(quiz, OnConflictStrategy.abort);
+  }
+}
+
+class _$QuestionDao extends QuestionDao {
+  _$QuestionDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _questionInsertionAdapter = InsertionAdapter(
+            database,
+            'questions',
+            (Question item) => <String, Object?>{
+                  'questionId': item.questionId,
+                  'quizId': item.quizId,
+                  'questionStatement': item.questionStatement,
+                  'optionA': item.optionA,
+                  'optionB': item.optionB,
+                  'optionC': item.optionC,
+                  'correctAnsIndex': item.correctAnsIndex
+                }),
+        _questionUpdateAdapter = UpdateAdapter(
+            database,
+            'questions',
+            ['questionId'],
+            (Question item) => <String, Object?>{
+                  'questionId': item.questionId,
+                  'quizId': item.quizId,
+                  'questionStatement': item.questionStatement,
+                  'optionA': item.optionA,
+                  'optionB': item.optionB,
+                  'optionC': item.optionC,
+                  'correctAnsIndex': item.correctAnsIndex
+                }),
+        _questionDeletionAdapter = DeletionAdapter(
+            database,
+            'questions',
+            ['questionId'],
+            (Question item) => <String, Object?>{
+                  'questionId': item.questionId,
+                  'quizId': item.quizId,
+                  'questionStatement': item.questionStatement,
+                  'optionA': item.optionA,
+                  'optionB': item.optionB,
+                  'optionC': item.optionC,
+                  'correctAnsIndex': item.correctAnsIndex
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<Question> _questionInsertionAdapter;
+
+  final UpdateAdapter<Question> _questionUpdateAdapter;
+
+  final DeletionAdapter<Question> _questionDeletionAdapter;
+
+  @override
+  Future<List<Question>> getQuestions() async {
+    return _queryAdapter.queryList('SELECT * FROM questions',
+        mapper: (Map<String, Object?> row) => Question(
+            optionA: row['optionA'] as String,
+            optionB: row['optionB'] as String,
+            optionC: row['optionC'] as String,
+            correctAnsIndex: row['correctAnsIndex'] as int,
+            quizId: row['quizId'] as int,
+            questionStatement: row['questionStatement'] as String));
   }
 
   @override
-  Future<void> saveQuiz(StoryQuiz quiz) async {
-    await _storyQuizUpdateAdapter.update(quiz, OnConflictStrategy.abort);
+  Future<void> addQuestion(Question question) async {
+    await _questionInsertionAdapter.insert(question, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> editQuestion(Question question) async {
+    await _questionUpdateAdapter.update(question, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> deleteQuestion(Question question) async {
+    await _questionDeletionAdapter.delete(question);
   }
 }
