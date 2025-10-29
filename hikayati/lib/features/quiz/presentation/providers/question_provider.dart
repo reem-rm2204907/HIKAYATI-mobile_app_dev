@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,5 +12,9 @@ class QuestionNotifier extends AsyncNotifier<List<Question>> {
     questionRepo = await ref.read(questionRepoProvider.future);
     return await questionRepo.getQuestions();
   }
- 
 }
+
+final questionNotifierProvider =
+    AsyncNotifierProvider<QuestionNotifier, List<Question>>(
+      () => QuestionNotifier(),
+    );

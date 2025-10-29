@@ -23,3 +23,6 @@ class AnswerNotifier extends AsyncNotifier<List<Answer>> {
     }
   }
 }
+
+final questionNotifierProvider =
+    AsyncNotifierProvider<AnswerNotifier, List<Answer>>(() => AnswerNotifier());
