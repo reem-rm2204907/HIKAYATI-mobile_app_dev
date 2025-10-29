@@ -22,6 +22,8 @@ class AnswerNotifier extends AsyncNotifier<List<Answer>> {
       state = AsyncError(err, stackTrace);
     }
   }
+
+  
 }
 
 final questionNotifierProvider =

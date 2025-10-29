@@ -16,5 +16,8 @@ abstract class QuizDao {
   
   @Query('SELECT * FROM StoryQuiz WHERE quizId = :quizId')
   Future<StoryQuiz?> getQuizById(int quizId);
+
+  @update
+  Future<void> editQuiz(StoryQuiz quiz);
   
 }

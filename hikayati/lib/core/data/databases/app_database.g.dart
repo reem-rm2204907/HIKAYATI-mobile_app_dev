@@ -506,6 +506,11 @@ class _$QuizDao extends QuizDao {
   Future<void> saveQuiz(StoryQuiz quiz) async {
     await _storyQuizUpdateAdapter.update(quiz, OnConflictStrategy.abort);
   }
+
+  @override
+  Future<void> editQuiz(StoryQuiz quiz) async {
+    await _storyQuizUpdateAdapter.update(quiz, OnConflictStrategy.abort);
+  }
 }
 
 class _$QuestionDao extends QuestionDao {
