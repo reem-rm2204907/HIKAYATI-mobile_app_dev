@@ -23,7 +23,38 @@ class AnswerNotifier extends AsyncNotifier<List<Answer>> {
     }
   }
 
-  
+  Future<void> addAnswer(Answer answer) async {
+    state = const AsyncLoading();
+    try {
+      await answerRepo.addAnswer(answer);
+      state = AsyncData(
+        await answerRepo.getAnswersForQuestion(answer.questionId),
+      );
+    } catch (err, stackTrace) {
+      state = AsyncError(err, stackTrace);
+    }
+  }
+
+  Future<void> updateAnswer(Answer answer) async {
+    state = const AsyncLoading();
+    try {
+      await answerRepo.updateAnswer(answer);
+      state = AsyncData(
+        await answerRepo.getAnswersForQuestion(answer.questionId),
+      );
+    } catch (err, stackTrace) {
+      state = AsyncError(err, stackTrace);
+    }
+  }
+
+  Future<Answer?> getCorrectAnswerForQuestion(int questionId) async {
+    try {
+      return await answerRepo.getCorrectAnsIndex(questionId);
+    } catch (err, stackTrace) {
+      state = AsyncError(err, stackTrace);
+      return null;
+    }
+  }
 }
 
 final questionNotifierProvider =
