@@ -15,7 +15,7 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
   }
 
   Future<void> addStory(Story story) async {
-    state = AsyncLoading();
+    state = const AsyncLoading();
     try {
       await storyRepository.addStory(story);
       state = AsyncData(await storyRepository.getStories());
@@ -26,7 +26,7 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
 
   Future<void> allStories() async {
     //publishe and not published stories
-    state = AsyncLoading();
+    state = const AsyncLoading();
     try {
       final stories = await storyRepository.getStories();
       state = AsyncData(stories);
@@ -36,7 +36,7 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
   }
 
   Future<void> publishedStories() async {
-    //publishe and not published stories
+    //publishe stories
     state = AsyncLoading();
     try {
       final pubstories = await storyRepository.getPublishedStories();
@@ -47,7 +47,7 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
   }
 
   Future<void> deleteStory(Story story) async {
-    state = AsyncLoading();
+    state = const AsyncLoading();
     try {
       await storyRepository.deleteStory(story);
       state = AsyncData(await storyRepository.getStories());
@@ -57,7 +57,7 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
   }
 
   Future<void> publishStory(int id) async {
-    state = AsyncLoading();
+    state = const AsyncLoading();
     try {
       await storyRepository.publishStory(id);
       state = AsyncData(await storyRepository.getStories());
@@ -68,7 +68,7 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
 
   // by language
   Future<void> filterByLanguage(String language) async {
-    state = AsyncLoading();
+    state = const AsyncLoading();
     try {
       final filteredlist = await storyRepository.getStoriesByLanguage(language);
       state = AsyncData(filteredlist);
@@ -79,7 +79,7 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
 
   // by level
   Future<void> filterByLevel(String level) async {
-    state = AsyncLoading();
+    state = const AsyncLoading();
     try {
       final filteredlevel = await storyRepository.getStoriesByLevel(level);
       state = AsyncData(filteredlevel);
@@ -90,7 +90,7 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
 
   //by title
   Future<void> filterByTitle(String title) async {
-    state = AsyncLoading();
+    state = const AsyncLoading();
     try {
       final filteredByTitle = await storyRepository.getStoriesByTitle(title);
       state = AsyncData(filteredByTitle);
