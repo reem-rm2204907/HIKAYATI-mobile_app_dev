@@ -1,17 +1,15 @@
 import 'dart:async';
-import 'package:hikayati/core/data/databases/database_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hikayati/features/teacher/data/repositories/teacher_local_db.dart';
 import 'package:hikayati/features/teacher/domain/contracts/teacher_repo.dart';
 import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
+import 'package:hikayati/features/teacher/presentation/providers/teacher_repo_provider.dart';
 
 class TeacherNotifier extends AsyncNotifier<List<Teacher>> {
-  late TeacherRepo teacherRepo;
+  late final TeacherRepo teacherRepo;
 
   @override
   Future<List<Teacher>> build() async {
-    final database = await ref.read(databaseProvider.future);
-    teacherRepo = TeacherLocalDb(database.teacherDao);
+    teacherRepo = await ref.read(teacherRepoProvider.future);
     return await teacherRepo.getTeachers();
   }
 
