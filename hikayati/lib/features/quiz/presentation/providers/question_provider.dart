@@ -12,6 +12,45 @@ class QuestionNotifier extends AsyncNotifier<List<Question>> {
     questionRepo = await ref.read(questionRepoProvider.future);
     return await questionRepo.getQuestions();
   }
+
+  Future<void> addQuestion(Question question) async {
+    state = const AsyncLoading();
+    try {
+      await questionRepo.addQuestion(question);
+      state = AsyncData(await questionRepo.getQuestions());
+    } catch (err, stackTrace) {
+      state = AsyncError(err, stackTrace);
+    }
+  }
+
+  Future<Question?> getQuestionById(int questionId) async {
+    try {
+      return await questionRepo.getQuestionById(questionId);
+    } catch (err, stackTrace) {
+      state = AsyncError(err, stackTrace);
+      return null;
+    }
+  }
+
+  Future<void> editQuestion(Question question) async {
+    state = const AsyncLoading();
+    try {
+      await questionRepo.editQuestion(question);
+      state = AsyncData(await questionRepo.getQuestions());
+    } catch (err, stackTrace) {
+      state = AsyncError(err, stackTrace);
+    }
+  }
+
+  Future<void> deleteQuestion(Question question) async {
+    state = const AsyncLoading();
+    try {
+      await questionRepo.deleteQuestion(question);
+      state = AsyncData(await questionRepo.getQuestions());
+    } catch (err, stackTrace) {
+      state = AsyncError(err, stackTrace);
+    }
+  }
 }
 
 final questionNotifierProvider =
