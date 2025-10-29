@@ -370,7 +370,7 @@ class _$StoryDao extends StoryDao {
 
   @override
   Future<List<Story>> getPublishedStories() async {
-    return _queryAdapter.queryList('SELECT * FROM stories WHERE isPublised=1',
+    return _queryAdapter.queryList('SELECT * FROM stories WHERE isPublished=1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
             quizId: row['quizId'] as int?,

@@ -6,10 +6,10 @@ import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_repo_provider.dart';
 
 class StoriesNotifier extends AsyncNotifier<List<Story>> {
-  late final StoryRepository storyRepository;
+  late StoryRepository storyRepository;
 
   @override
-  FutureOr<List<Story>> build() async {
+  Future<List<Story>> build() async {
     storyRepository = await ref.read(storyRepoProvider.future);
     return await storyRepository.getPublishedStories();
   }
