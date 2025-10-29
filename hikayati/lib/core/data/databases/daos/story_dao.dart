@@ -21,7 +21,7 @@ abstract class StoryDao {
   @Query("SELECT * FROM stories WHERE level=:level")
   Future<List<Story>> getStoriesByLevel(String level);
 
-  @Query("SELECT * FROM stories WHERE isPublised=1")
+  @Query("SELECT * FROM stories WHERE isPublished=1")
   Future<List<Story>> getPublishedStories();
 
   @Query("SELECT * FROM stories WHERE language=:language")

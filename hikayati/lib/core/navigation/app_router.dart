@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
+import 'package:hikayati/core/widget/main_scaffold.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
 import 'package:hikayati/features/stories/presentation/pages/student_stories_page.dart';
 import 'package:hikayati/features/teacher/presentation/pages/login_page.dart';
@@ -32,11 +33,29 @@ class AppRouter {
   static final router = GoRouter(
     initialLocation: storiesPage.path,
     routes: [
-      GoRoute(
-        path: storiesPage.path,
-        name: storiesPage.name,
-        builder: (context, state) => storiesPage.screen,
+      ShellRoute(
+        builder: (context, state, child) {
+          final path = state.uri.path;
+          int index = 0;
+          if (path.contains("/teacherLogin")) {
+            index = 1;
+          }
+          return MainScaffold(currentIndex: index, child: child);
+        },
+        routes: [
+          GoRoute(
+            path: storiesPage.path,
+            name: storiesPage.name,
+            builder: (context, state) => storiesPage.screen,
+          ),
+          GoRoute(
+            path: teacherLogin.path,
+            name: teacherLogin.name,
+            builder: (context, state) => teacherLogin.screen,
+          ),
+        ],
       ),
+
       GoRoute(
         path: studentQuiz.path,
         name: studentQuiz.name,
@@ -47,11 +66,11 @@ class AppRouter {
         name: teacherQuiz.name,
         builder: (context, state) => teacherQuiz.screen,
       ),
-      GoRoute(
-        path: teacherLogin.path,
-        name: teacherLogin.name,
-        builder: (context, state) => teacherLogin.screen,
-      ),
+      // GoRoute(
+      //   path: teacherLogin.path,
+      //   name: teacherLogin.name,
+      //   builder: (context, state) => teacherLogin.screen,
+      // ),
     ],
   );
 }
