@@ -14,22 +14,51 @@ class TeacherNotifier extends AsyncNotifier<List<Teacher>> {
   }
 
   Future<Teacher?> getTeacherById(int id) async {
-    return await teacherRepo.getTeacherById(id);
+    try {
+      return await teacherRepo.getTeacherById(id);
+    }catch(e) {
+      rethrow;
+    }
+    
   }
   Future<void> addTeacher(Teacher teacher) async {
-    await teacherRepo.addTeacher(teacher);
+    try {
+      await teacherRepo.addTeacher(teacher);
+    }catch(e) {
+      rethrow;
+    }
+    
   }
   Future<void> updateTeacher(Teacher teacher) async {
-    await teacherRepo.updateTeacher(teacher);
+    try {
+      await teacherRepo.updateTeacher(teacher);
+    }catch(e) {
+      rethrow;
+    }
   }
   Future<void> deleteTeacher(Teacher teacher) async {
-    await teacherRepo.deleteTeacher(teacher);
+    try {
+      await teacherRepo.deleteTeacher(teacher);
+    }catch(e) {
+      rethrow;
+    }
+    
   }
   Future<void> insertTeachers(List<Teacher> teachers) async {
-    await teacherRepo.insertTeachers(teachers);
+    try {
+      await teacherRepo.insertTeachers(teachers);
+    }catch(e) {
+      rethrow;
+    }
+    
   }
   Future<Teacher?> getTeacherByEmail(String email) async {
-    return await teacherRepo.getTeacherByEmail(email);
+    try {
+      return await teacherRepo.getTeacherByEmail(email);
+    }catch(e) {
+      rethrow;
+    }
+    
   }
 }
 
