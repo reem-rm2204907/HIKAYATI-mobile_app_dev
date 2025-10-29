@@ -13,10 +13,24 @@ class TeacherNotifier extends AsyncNotifier<List<Teacher>> {
     return await teacherRepo.getTeachers();
   }
 
-  // Future<void> addTeacher(Teacher teacher) async{
-  //   await teacherRepo.addTeacher(teacher);
-  //   state=AsyncData(await teacherRepo.getTeachers());
-  // }
+  Future<Teacher?> getTeacherById(int id) async {
+    return await teacherRepo.getTeacherById(id);
+  }
+  Future<void> addTeacher(Teacher teacher) async {
+    await teacherRepo.addTeacher(teacher);
+  }
+  Future<void> updateTeacher(Teacher teacher) async {
+    await teacherRepo.updateTeacher(teacher);
+  }
+  Future<void> deleteTeacher(Teacher teacher) async {
+    await teacherRepo.deleteTeacher(teacher);
+  }
+  Future<void> insertTeachers(List<Teacher> teachers) async {
+    await teacherRepo.insertTeachers(teachers);
+  }
+  Future<Teacher?> getTeacherByEmail(String email) async {
+    return await teacherRepo.getTeacherByEmail(email);
+  }
 }
 
 final teacherNotifierProvider =

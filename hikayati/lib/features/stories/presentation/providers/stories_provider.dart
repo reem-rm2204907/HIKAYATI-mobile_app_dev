@@ -9,9 +9,9 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
   late final StoryRepository storyRepository;
 
   @override
-  Future<List<Story>> build() async {
+  FutureOr<List<Story>> build() async {
     storyRepository = await ref.read(storyRepoProvider.future);
-    return storyRepository.getPublishedStories();
+    return await storyRepository.getPublishedStories();
   }
 
   Future<void> addStory(Story story) async {
