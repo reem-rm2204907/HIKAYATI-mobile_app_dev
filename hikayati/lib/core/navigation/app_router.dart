@@ -48,11 +48,7 @@ class AppRouter {
             name: storiesPage.name,
             builder: (context, state) => storiesPage.screen,
           ),
-          GoRoute(
-            path: teacherLogin.path,
-            name: teacherLogin.name,
-            builder: (context, state) => teacherLogin.screen,
-          ),
+         
         ],
       ),
 
@@ -66,11 +62,11 @@ class AppRouter {
         name: teacherQuiz.name,
         builder: (context, state) => teacherQuiz.screen,
       ),
-      // GoRoute(
-      //   path: teacherLogin.path,
-      //   name: teacherLogin.name,
-      //   builder: (context, state) => teacherLogin.screen,
-      // ),
+      GoRoute(
+        path: teacherLogin.path,
+        name: teacherLogin.name,
+        builder: (context, state) => teacherLogin.screen,
+      ),
     ],
   );
 }

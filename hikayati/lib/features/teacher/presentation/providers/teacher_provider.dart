@@ -67,6 +67,19 @@ class TeacherNotifier extends AsyncNotifier<List<Teacher>> {
       return null;
     }
   }
+
+  Future<Teacher?> handleLogin(String email, String password) async {
+    try {
+      final teacher = await teacherRepo.getTeacherByEmail(email);
+      if (teacher != null && teacher.password == password) {
+        return teacher;
+      }
+      return null;
+    } catch (err, st) {
+      state = AsyncError(err, st);
+      return null;
+    }
+  }
 }
 
 final teacherNotifierProvider =

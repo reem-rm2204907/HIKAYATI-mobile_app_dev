@@ -1,22 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/navigation/app_router.dart';
+import 'package:hikayati/features/teacher/presentation/providers/teacher_provider.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _obscureText = true;
-  final _userNameController = TextEditingController();
+  final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          "Hikayati App",
+          style: TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.blue,
+      ),
       backgroundColor: Colors.white,
       body: Center(
         child: SingleChildScrollView(
@@ -24,26 +38,15 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const SizedBox(height: 40),
-              const Text(
-                "Hikayati App",
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.blue,
-                ),
-              ),
-              const SizedBox(height: 10),
-              const Text(
+              Text(
                 "Interactive Story Reading for Kids",
                 style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.black87,
+                  fontSize: 20,
+                  color: Colors.black,
                   fontWeight: FontWeight.w500,
                 ),
               ),
               const SizedBox(height: 30),
-
               SizedBox(
                 height: 200,
                 child: Image.asset(
@@ -55,7 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               // Email
               TextFormField(
-                controller: _userNameController,
+                controller: _emailController,
                 decoration: const InputDecoration(
                   hintText: "Email",
                   border: UnderlineInputBorder(),
@@ -97,8 +100,31 @@ class _LoginScreenState extends State<LoginScreen> {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: () {
-                    // fix after doing provider for login authentication
+                  onPressed: () async {
+                    final email = _emailController.text.trim();
+                    final password = _passwordController.text.trim();
+
+                    final teacherUser = await ref
+                        .read(teacherNotifierProvider.notifier)
+                        .handleLogin(email, password);
+                    if (teacherUser != null) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text("Login successful!"),
+                          backgroundColor: Colors.green,
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                      context.go(AppRouter.storiesPage.path);
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text("Invalid email or password"),
+                          backgroundColor: Colors.red,
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                    }
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
@@ -125,7 +151,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const Text("New teacher? "),
                   GestureDetector(
                     onTap: () {
-                       context.go(AppRouter.teacherLogin.path);
+                      context.go(AppRouter.teacherLogin.path);
                     },
                     child: const Text(
                       "Register here",
