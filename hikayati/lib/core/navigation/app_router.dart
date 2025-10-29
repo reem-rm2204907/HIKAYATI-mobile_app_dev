@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
-import 'package:hikayati/features/stories/presentation/pages/student_stories_page.dart';
+import 'package:hikayati/features/stories/presentation/pages/stories_page.dart';
 import 'package:hikayati/features/teacher/presentation/pages/login_page.dart';
 
 class AppRouter {
