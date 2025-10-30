@@ -66,7 +66,7 @@ class StoryCard extends StatelessWidget {
                   IconButton(
                     icon: Icon(Icons.download),
                     onPressed: () {
-                      _downladStory();
+                      _downloadStory();
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text("Story Downloaded"),
@@ -86,5 +86,5 @@ class StoryCard extends StatelessWidget {
   }
 
   void _likeStory() {}
-  void _downladStory() {}
+  void _downloadStory() {}
 }
