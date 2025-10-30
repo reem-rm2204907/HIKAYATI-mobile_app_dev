@@ -85,6 +85,7 @@ class StoryCard extends StatelessWidget {
     );
   }
 
+
   void _likeStory() {}
   void _downladStory() {}
 }

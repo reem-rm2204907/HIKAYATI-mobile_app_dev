@@ -208,15 +208,15 @@ class _$TeacherDao extends TeacherDao {
   }
 
   @override
-  Future<Teacher?> getTeacherById(int id) async {
-    return _queryAdapter.query('SELECT * FROM teachers WHERE id=?1',
+  Future<Teacher?> getTeacherById(int teacherId) async {
+    return _queryAdapter.query('SELECT * FROM teachers WHERE teacherId=?1',
         mapper: (Map<String, Object?> row) => Teacher(
             department: row['department'] as String,
             name: row['name'] as String,
             email: row['email'] as String,
             teacherId: row['teacherId'] as int?,
             password: row['password'] as String),
-        arguments: [id]);
+        arguments: [teacherId]);
   }
 
   @override

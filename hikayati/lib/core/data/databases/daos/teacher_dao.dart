@@ -6,8 +6,8 @@ abstract class TeacherDao {
   @Query("SELECT * FROM teachers")
   Future<List<Teacher>> getTeachers();
 
-  @Query("SELECT * FROM teachers WHERE id=:id")
-  Future<Teacher?> getTeacherById(int id);
+  @Query("SELECT * FROM teachers WHERE teacherId=:teacherId")
+  Future<Teacher?> getTeacherById(int teacherId);
 
   @insert
   Future<void> addTeacher(Teacher teacher);
