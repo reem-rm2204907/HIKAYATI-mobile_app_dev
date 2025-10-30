@@ -101,13 +101,13 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               initialValue: _level,
               decoration: InputDecoration(
                 border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: Colors.grey, width: 3),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: Colors.blue, width: 2),
-  ),
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey, width: 3),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.blue, width: 2),
+                ),
 
                 labelText: "Level",
                 prefixIcon: Icon(Icons.school, color: Colors.blue),
@@ -131,14 +131,13 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                 hintText: "Enter story keywords (e.g: cat,hat)",
                 prefixIcon: Icon(Icons.tag, color: Colors.blue),
                 border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: Colors.grey, width: 3),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: Colors.blue, width: 2),
-  ),
-
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey, width: 3),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.blue, width: 2),
+                ),
               ),
             ),
             TextFormField(
@@ -148,14 +147,13 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                 hintText: "Enter number of pages",
                 prefixIcon: Icon(Icons.menu_book, color: Colors.blue),
                 border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: Colors.grey, width: 3),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: Colors.blue, width: 2),
-  ),
-
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey, width: 3),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.blue, width: 2),
+                ),
               ),
             ),
             TextFormField(
@@ -165,14 +163,13 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                 hintText: "Enter publication year",
                 prefixIcon: Icon(Icons.calendar_today, color: Colors.blue),
                 border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: Colors.grey, width: 3),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: Colors.blue, width: 2),
-  ),
-
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey, width: 3),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.blue, width: 2),
+                ),
               ),
             ),
             TextFormField(
@@ -182,14 +179,13 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                 hintText: "Enter your Id",
                 prefixIcon: Icon(Icons.badge, color: Colors.blue),
                 border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: Colors.grey, width: 3),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide(color: Colors.blue, width: 2),
-  ),
-
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey, width: 3),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.blue, width: 2),
+                ),
               ),
             ),
             Row(

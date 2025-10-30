@@ -115,7 +115,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           duration: Duration(seconds: 2),
                         ),
                       );
-                      context.go(AppRouter.storiesPage.path);
+                      context.go(AppRouter.teacherStoriesPage.path);
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
