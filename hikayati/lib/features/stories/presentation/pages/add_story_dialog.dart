@@ -41,7 +41,8 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
             TextFormField(
               controller: _titleController,
               decoration: InputDecoration(
-                labelText: "title",
+                prefixIcon: Icon(Icons.title),
+                labelText: "Title",
                 hintText: "Enter story title",
                 border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
@@ -49,7 +50,8 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
             TextFormField(
               controller: _authorController,
               decoration: InputDecoration(
-                labelText: "author",
+                prefixIcon:Icon(Icons.person) ,
+                labelText: "Author",
                 hintText: "Enter story author",
                 border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
@@ -58,7 +60,9 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               initialValue: _language,
               decoration: InputDecoration(
                 border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
-                labelText: "language",
+                labelText: "Language",
+                prefixIcon: Icon(Icons.language),
+                
               ),
               items: Language.values
                   .map(
@@ -76,7 +80,8 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               initialValue: _level,
               decoration: InputDecoration(
                 border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
-                labelText: "level",
+                labelText: "Level",
+                prefixIcon: Icon(Icons.school)
               ),
               items: Level.values
                   .map(
@@ -95,22 +100,25 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               decoration: InputDecoration(
                 labelText: "keywords",
                 hintText: "Enter story keywords (e.g: cat,hat)",
+                prefixIcon: Icon(Icons.tag),
                 border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
             ),
             TextFormField(
               controller: _pagesController,
               decoration: InputDecoration(
-                labelText: "pages",
+                labelText: "Pages",
                 hintText: "Enter number of pages",
+                prefixIcon: Icon(Icons.menu_book),
                 border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
             ),
             TextFormField(
               controller: _yearController,
               decoration: InputDecoration(
-                labelText: "published year",
+                labelText: "Published year",
                 hintText: "Enter publication year",
+                prefixIcon: Icon(Icons.calendar_today),
                 border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
             ),
@@ -119,6 +127,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               decoration: InputDecoration(
                 labelText: "TeacherId",
                 hintText: "Enter your Id",
+                prefixIcon: Icon(Icons.badge),
                 border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
             ),
