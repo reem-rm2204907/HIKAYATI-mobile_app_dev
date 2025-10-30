@@ -104,11 +104,11 @@ class _$AppDatabase extends AppDatabase {
       },
       onCreate: (database, version) async {
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL)');
+            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `quizId` INTEGER, `teacherId` INTEGER NOT NULL, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`quizId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY (`teacherId`) REFERENCES `teachers` (`teacherId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `storyId` INTEGER NOT NULL, `numberOfQuestions` INTEGER NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `teachers` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL, `password` TEXT NOT NULL)');
+            'CREATE TABLE IF NOT EXISTS `teachers` (`teacherId` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL, `password` TEXT NOT NULL)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `questions` (`questionId` INTEGER PRIMARY KEY AUTOINCREMENT, `quizId` INTEGER NOT NULL, `questionStatement` TEXT NOT NULL, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`quizId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
@@ -155,7 +155,7 @@ class _$TeacherDao extends TeacherDao {
             database,
             'teachers',
             (Teacher item) => <String, Object?>{
-                  'id': item.id,
+                  'teacherId': item.teacherId,
                   'name': item.name,
                   'email': item.email,
                   'department': item.department,
@@ -164,9 +164,9 @@ class _$TeacherDao extends TeacherDao {
         _teacherUpdateAdapter = UpdateAdapter(
             database,
             'teachers',
-            ['id'],
+            ['teacherId'],
             (Teacher item) => <String, Object?>{
-                  'id': item.id,
+                  'teacherId': item.teacherId,
                   'name': item.name,
                   'email': item.email,
                   'department': item.department,
@@ -175,9 +175,9 @@ class _$TeacherDao extends TeacherDao {
         _teacherDeletionAdapter = DeletionAdapter(
             database,
             'teachers',
-            ['id'],
+            ['teacherId'],
             (Teacher item) => <String, Object?>{
-                  'id': item.id,
+                  'teacherId': item.teacherId,
                   'name': item.name,
                   'email': item.email,
                   'department': item.department,
@@ -203,7 +203,7 @@ class _$TeacherDao extends TeacherDao {
             department: row['department'] as String,
             name: row['name'] as String,
             email: row['email'] as String,
-            id: row['id'] as int?,
+            teacherId: row['teacherId'] as int?,
             password: row['password'] as String));
   }
 
@@ -214,7 +214,7 @@ class _$TeacherDao extends TeacherDao {
             department: row['department'] as String,
             name: row['name'] as String,
             email: row['email'] as String,
-            id: row['id'] as int?,
+            teacherId: row['teacherId'] as int?,
             password: row['password'] as String),
         arguments: [id]);
   }
@@ -226,7 +226,7 @@ class _$TeacherDao extends TeacherDao {
             department: row['department'] as String,
             name: row['name'] as String,
             email: row['email'] as String,
-            id: row['id'] as int?,
+            teacherId: row['teacherId'] as int?,
             password: row['password'] as String),
         arguments: [email]);
   }
@@ -270,7 +270,9 @@ class _$StoryDao extends StoryDao {
                   'keywords': item.keywords,
                   'numberOfPages': item.numberOfPages,
                   'publishedYear': item.publishedYear,
-                  'isPublished': item.isPublished ? 1 : 0
+                  'isPublished': item.isPublished ? 1 : 0,
+                  'quizId': item.quizId,
+                  'teacherId': item.teacherId
                 }),
         _storyUpdateAdapter = UpdateAdapter(
             database,
@@ -285,7 +287,9 @@ class _$StoryDao extends StoryDao {
                   'keywords': item.keywords,
                   'numberOfPages': item.numberOfPages,
                   'publishedYear': item.publishedYear,
-                  'isPublished': item.isPublished ? 1 : 0
+                  'isPublished': item.isPublished ? 1 : 0,
+                  'quizId': item.quizId,
+                  'teacherId': item.teacherId
                 }),
         _storyDeletionAdapter = DeletionAdapter(
             database,
@@ -300,7 +304,9 @@ class _$StoryDao extends StoryDao {
                   'keywords': item.keywords,
                   'numberOfPages': item.numberOfPages,
                   'publishedYear': item.publishedYear,
-                  'isPublished': item.isPublished ? 1 : 0
+                  'isPublished': item.isPublished ? 1 : 0,
+                  'quizId': item.quizId,
+                  'teacherId': item.teacherId
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -320,6 +326,8 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.queryList('SELECT * FROM stories',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
+            quizId: row['quizId'] as int?,
+            teacherId: row['teacherId'] as int,
             isPublished: (row['isPublished'] as int) != 0,
             numberOfPages: row['numberOfPages'] as int,
             publishedYear: row['publishedYear'] as int,
@@ -335,6 +343,8 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.query('SELECT * FROM stories WHERE storyId =?1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
+            quizId: row['quizId'] as int?,
+            teacherId: row['teacherId'] as int,
             isPublished: (row['isPublished'] as int) != 0,
             numberOfPages: row['numberOfPages'] as int,
             publishedYear: row['publishedYear'] as int,
@@ -351,6 +361,8 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.queryList('SELECT * FROM stories WHERE level=?1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
+            quizId: row['quizId'] as int?,
+            teacherId: row['teacherId'] as int,
             isPublished: (row['isPublished'] as int) != 0,
             numberOfPages: row['numberOfPages'] as int,
             publishedYear: row['publishedYear'] as int,
@@ -367,6 +379,8 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.queryList('SELECT * FROM stories WHERE isPublished=1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
+            quizId: row['quizId'] as int?,
+            teacherId: row['teacherId'] as int,
             isPublished: (row['isPublished'] as int) != 0,
             numberOfPages: row['numberOfPages'] as int,
             publishedYear: row['publishedYear'] as int,
@@ -382,6 +396,8 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.queryList('SELECT * FROM stories WHERE language=?1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
+            quizId: row['quizId'] as int?,
+            teacherId: row['teacherId'] as int,
             isPublished: (row['isPublished'] as int) != 0,
             numberOfPages: row['numberOfPages'] as int,
             publishedYear: row['publishedYear'] as int,
@@ -398,6 +414,8 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.queryList('SELECT * FROM stories WHERE title=?1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
+            quizId: row['quizId'] as int?,
+            teacherId: row['teacherId'] as int,
             isPublished: (row['isPublished'] as int) != 0,
             numberOfPages: row['numberOfPages'] as int,
             publishedYear: row['publishedYear'] as int,

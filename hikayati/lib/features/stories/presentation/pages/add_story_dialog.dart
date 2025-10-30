@@ -20,6 +20,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   final _keywordController = TextEditingController();
   final _pagesController = TextEditingController();
   final _yearController = TextEditingController();
+  final _taecherController = TextEditingController();
   bool? _isPublished;
 
   @override
@@ -40,24 +41,49 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
             TextFormField(
               controller: _titleController,
               decoration: InputDecoration(
-                labelText: "title",
+                prefixIcon: Icon(Icons.title, color: Colors.blue),
+                labelText: "Title",
                 hintText: "Enter story title",
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey, width: 3),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.blue, width: 2),
+                ),
               ),
             ),
             TextFormField(
               controller: _authorController,
               decoration: InputDecoration(
-                labelText: "author",
+                prefixIcon: Icon(Icons.person, color: Colors.blue),
+                labelText: "Author",
                 hintText: "Enter story author",
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey, width: 3),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.blue, width: 2),
+                ),
               ),
             ),
             DropdownButtonFormField<Language>(
               initialValue: _language,
               decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: "language",
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey, width: 3),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.blue, width: 2),
+                ),
+
+                labelText: "Language",
+                prefixIcon: Icon(Icons.language, color: Colors.blue),
               ),
               items: Language.values
                   .map(
@@ -74,8 +100,17 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
             DropdownButtonFormField<Level>(
               initialValue: _level,
               decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: "level",
+                border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: Colors.grey, width: 3),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: Colors.blue, width: 2),
+  ),
+
+                labelText: "Level",
+                prefixIcon: Icon(Icons.school, color: Colors.blue),
               ),
               items: Level.values
                   .map(
@@ -94,24 +129,86 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               decoration: InputDecoration(
                 labelText: "keywords",
                 hintText: "Enter story keywords (e.g: cat,hat)",
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.tag, color: Colors.blue),
+                border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: Colors.grey, width: 3),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: Colors.blue, width: 2),
+  ),
+
               ),
             ),
             TextFormField(
               controller: _pagesController,
               decoration: InputDecoration(
-                labelText: "pages",
+                labelText: "Pages",
                 hintText: "Enter number of pages",
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.menu_book, color: Colors.blue),
+                border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: Colors.grey, width: 3),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: Colors.blue, width: 2),
+  ),
+
               ),
             ),
             TextFormField(
               controller: _yearController,
               decoration: InputDecoration(
-                labelText: "published year",
+                labelText: "Published year",
                 hintText: "Enter publication year",
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.calendar_today, color: Colors.blue),
+                border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: Colors.grey, width: 3),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: Colors.blue, width: 2),
+  ),
+
               ),
+            ),
+            TextFormField(
+              controller: _taecherController,
+              decoration: InputDecoration(
+                labelText: "TeacherId",
+                hintText: "Enter your Id",
+                prefixIcon: Icon(Icons.badge, color: Colors.blue),
+                border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: Colors.grey, width: 3),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: Colors.blue, width: 2),
+  ),
+
+              ),
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Text(
+                      "Do you want to publish the story?",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
             RadioGroup<bool>(
               groupValue: _isPublished,
@@ -187,10 +284,17 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
     final title = _titleController.text.trim();
     final author = _authorController.text.trim();
     final keywords = _keywordController.text.trim();
-    if (pages<=0 || year<1000 || year>DateTime.now().year || _isPublished == null 
-    || title.isEmpty || author.isEmpty || _language==null || _level==null
-    || keywords.isEmpty
-    ) {
+    final teacherId = _taecherController.text.trim();
+    if (pages <= 0 ||
+        year < 1000 ||
+        year > DateTime.now().year ||
+        _isPublished == null ||
+        title.isEmpty ||
+        author.isEmpty ||
+        _language == null ||
+        _level == null ||
+        keywords.isEmpty ||
+        teacherId.isEmpty) {
       return null;
     }
     return Story(
@@ -202,6 +306,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
       language: _language!.value,
       level: _level!.value,
       keywords: keywords,
+      teacherId: int.parse(teacherId),
     );
   }
 
