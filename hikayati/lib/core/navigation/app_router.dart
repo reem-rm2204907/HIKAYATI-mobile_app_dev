@@ -5,6 +5,7 @@ import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
 import 'package:hikayati/features/stories/presentation/pages/story_details.dart';
 import 'package:hikayati/features/stories/presentation/pages/student_stories_page.dart';
 import 'package:hikayati/features/teacher/presentation/pages/login_page.dart';
+import 'package:hikayati/features/teacher/presentation/pages/sign_up_page.dart';
 
 class AppRouter {
   static final storiesPage = (
@@ -36,6 +37,11 @@ class AppRouter {
     name: 'teacherLogin',
     screen: const LoginScreen(),
   );
+  static final teacherSignUp = (
+    path: '/signUp',
+    name: 'teacherSignUp',
+    screen: const SignUpScreen(),
+  );
 
   static final router = GoRouter(
     initialLocation: storiesPage.path,
@@ -55,11 +61,6 @@ class AppRouter {
             name: storiesPage.name,
             builder: (context, state) => storiesPage.screen,
           ),
-          GoRoute(
-            path: storyDetails.path,
-            name: storyDetails.name,
-            builder: (context, state) => storyDetails.screen,
-          ),
         ],
       ),
 
@@ -77,6 +78,16 @@ class AppRouter {
         path: teacherLogin.path,
         name: teacherLogin.name,
         builder: (context, state) => teacherLogin.screen,
+      ),
+      GoRoute(
+        path: teacherSignUp.path,
+        name: teacherSignUp.name,
+        builder: (context, state) => teacherSignUp.screen,
+      ),
+      GoRoute(
+        path: storyDetails.path,
+        name: storyDetails.name,
+        builder: (context, state) => storyDetails.screen,
       ),
     ],
   );
