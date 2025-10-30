@@ -52,13 +52,20 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               fit: BoxFit.contain,
             ),
           ),
-          Text(
-            "Fill in all the required fields below",
-            style: TextStyle(
-              fontSize: 15,
-              color: Colors.black,
-              fontWeight: FontWeight.w300,
-            ),
+          Row(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 20, top: 16),
+                child: Text(
+                  "Fill in all the required fields below",
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
           ),
           Padding(
             padding: const EdgeInsets.all(16),
@@ -71,9 +78,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     controller: nameController,
                     decoration: InputDecoration(
                       labelText: "Name",
-                      prefixIcon: Icon(Icons.person),
+                      prefixIcon: Icon(Icons.person, color: Colors.blue),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.grey, width: 3),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.blue, width: 2),
                       ),
                     ),
                   ),
@@ -83,9 +95,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     controller: emailController,
                     decoration: InputDecoration(
                       labelText: "Email",
-                      prefixIcon: Icon(Icons.email),
+                      prefixIcon: Icon(Icons.email, color: Colors.blue),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.grey, width: 3),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.blue, width: 2),
                       ),
                     ),
                   ),
@@ -95,9 +112,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     controller: passwordController,
                     decoration: InputDecoration(
                       labelText: "Password",
-                      prefixIcon: Icon(Icons.lock),
+                      prefixIcon: Icon(Icons.lock, color: Colors.blue),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.grey, width: 3),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.blue, width: 2),
                       ),
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -119,9 +141,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     controller: deptartmentController,
                     decoration: InputDecoration(
                       labelText: "Department",
-                      prefixIcon: Icon(Icons.person),
+                      prefixIcon: Icon(Icons.person, color: Colors.blue),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.grey, width: 3),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.blue, width: 2),
                       ),
                     ),
                   ),
