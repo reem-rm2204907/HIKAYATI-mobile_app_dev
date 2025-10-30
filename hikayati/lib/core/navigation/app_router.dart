@@ -52,7 +52,7 @@ class AppRouter {
   );
 
   static final router = GoRouter(
-    initialLocation: storiesPage.path,
+    initialLocation: teacherStoriesPage.path,
     routes: [
       ShellRoute(
         builder: (context, state, child) {

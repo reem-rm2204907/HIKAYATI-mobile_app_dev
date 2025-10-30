@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hikayati/core/domain/enums/language.dart';
+import 'package:hikayati/core/domain/enums/level.dart';
+import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 
 class AddStoryDialog extends ConsumerStatefulWidget {
@@ -12,12 +15,12 @@ class AddStoryDialog extends ConsumerStatefulWidget {
 class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   final _titleController = TextEditingController();
   final _authorController = TextEditingController();
-  final _langController = TextEditingController();
-  String? _level;
-  String? _keywords;
-  int? _numberOfPages;
-  int? _publishedYear;
-  bool _isPublished = false;
+  Language? _language;
+  Level? _level;
+  final _keywordController = TextEditingController();
+  final _pagesController = TextEditingController();
+  final _yearController = TextEditingController();
+  bool? _isPublished;
 
   @override
   void initState() {
@@ -50,17 +53,157 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                 border: OutlineInputBorder(),
               ),
             ),
-            TextFormField(
-              controller: _langController,
+            DropdownButtonFormField<Language>(
+              initialValue: _language,
               decoration: InputDecoration(
-                labelText: "language",
-                hintText: "Enter story language",
                 border: OutlineInputBorder(),
+                labelText: "language",
+              ),
+              items: Language.values
+                  .map(
+                    (language) => DropdownMenuItem<Language>(
+                      value: language,
+                      child: Text(language.value),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (value) => setState(() {
+                _language = value;
+              }),
+            ),
+            DropdownButtonFormField<Level>(
+              initialValue: _level,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: "level",
+              ),
+              items: Level.values
+                  .map(
+                    (level) => DropdownMenuItem<Level>(
+                      value: level,
+                      child: Text(level.value),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (value) => setState(() {
+                _level = value;
+              }),
+            ),
+            TextFormField(
+              controller: _keywordController,
+              decoration: InputDecoration(
+                labelText: "keywords",
+                hintText: "Enter story keywords (e.g: cat,hat)",
+                border: OutlineInputBorder(),
+              ),
+            ),
+            TextFormField(
+              controller: _pagesController,
+              decoration: InputDecoration(
+                labelText: "pages",
+                hintText: "Enter number of pages",
+                border: OutlineInputBorder(),
+              ),
+            ),
+            TextFormField(
+              controller: _yearController,
+              decoration: InputDecoration(
+                labelText: "published year",
+                hintText: "Enter publication year",
+                border: OutlineInputBorder(),
+              ),
+            ),
+            RadioGroup<bool>(
+              groupValue: _isPublished,
+              onChanged: (value) => setState(() {
+                _isPublished = value;
+              }),
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: Radio<bool>(value: true),
+                    title: Text("publish"),
+                  ),
+                  ListTile(
+                    leading: Radio<bool>(value: false),
+                    title: Text("do not publish"),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: ElevatedButton(
+                onPressed: () => _addStory(),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: const Text(
+                  "Add Story",
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
               ),
             ),
           ],
         ),
       ),
     );
+  }
+
+  void _addStory() async {
+    final story = _validateInputs();
+    if (story != null) {
+      await ref.read(storyNotifierProvider.notifier).addStory(story);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Story Added to Database"),
+          backgroundColor: Colors.green,
+          duration: Duration(seconds: 2),
+        ),
+      );
+      _refresh();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Failed to add story. Please try again"),
+          backgroundColor: Colors.red,
+          duration: Duration(seconds: 2),
+        ),
+      );
+    }
+  }
+
+  Story? _validateInputs() {
+    return Story(
+      isPublished: _isPublished!,
+      numberOfPages: int.parse(_pagesController.text.trim()),
+      publishedYear: int.parse(_yearController.text.trim()),
+      title: _titleController.text.trim(),
+      author: _authorController.text.trim(),
+      language: _language!.value,
+      level: _level!.value,
+      keywords: _keywordController.text.trim(),
+    );
+  }
+
+  void _refresh() {
+    setState(() {
+      _titleController.clear();
+      _authorController.clear();
+      _keywordController.clear();
+      _isPublished = null;
+      _yearController.clear();
+      _pagesController.clear();
+      _language = null;
+      _level = null;
+    });
   }
 }

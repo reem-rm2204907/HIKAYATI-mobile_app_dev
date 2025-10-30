@@ -11,11 +11,11 @@ import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
       parentColumns: ["quizId"],
       entity: StoryQuiz,
     ),
-    ForeignKey(
-      childColumns: ["author"],
-      parentColumns: ["name"],
-      entity: Teacher,
-    ),
+    // ForeignKey(
+    //   childColumns: ["author"],
+    //   parentColumns: ["name"],
+    //   entity: Teacher,
+    // ),
   ],
 )
 class Story {
