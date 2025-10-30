@@ -52,7 +52,7 @@ class MainScaffold extends StatelessWidget {
               title: const Text('Teacher Login'),
               onTap: () {
                 Navigator.pop(context);
-                context.push(AppRouter.teacherLogin.path);
+                context.go(AppRouter.teacherLogin.path);
               },
             ),
           ],
