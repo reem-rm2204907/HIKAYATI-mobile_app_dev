@@ -131,6 +131,18 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                 border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
             ),
+            Row( 
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Text("Do you want to publish the story?",
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16), ),
+                  )),
+              ],
+            ),
             RadioGroup<bool>(
               groupValue: _isPublished,
               onChanged: (value) => setState(() {
