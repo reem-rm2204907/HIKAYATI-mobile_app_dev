@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hikayati/core/domain/enums/language.dart';
 import 'package:hikayati/core/domain/enums/level.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
+import 'package:hikayati/features/teacher/presentation/providers/current_logged_in_teacher_provider.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 
 class AddStoryDialog extends ConsumerStatefulWidget {
@@ -20,17 +21,19 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   final _keywordController = TextEditingController();
   final _pagesController = TextEditingController();
   final _yearController = TextEditingController();
-  final _taecherController = TextEditingController();
   bool? _isPublished;
+  late final teacher;
 
   @override
   void initState() {
     super.initState();
+    teacher = ref.read(currentLoggedTeacherProvider);
   }
 
   @override
   Widget build(BuildContext context) {
     final storiesAsync = ref.read(storyNotifierProvider);
+ 
     return Scaffold(
       appBar: AppBar(title: Text("Add New Story"), centerTitle: true),
       body: Padding(
@@ -173,18 +176,15 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               ),
             ),
             TextFormField(
-              controller: _taecherController,
+              initialValue: teacher?.teacherId.toString() ?? "",
+              readOnly: true,
               decoration: InputDecoration(
                 labelText: "TeacherId",
-                hintText: "Enter your Id",
+
                 prefixIcon: Icon(Icons.badge, color: Colors.blue),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: Colors.grey, width: 3),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.blue, width: 2),
                 ),
               ),
             ),
@@ -280,7 +280,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
     final title = _titleController.text.trim();
     final author = _authorController.text.trim();
     final keywords = _keywordController.text.trim();
-    final teacherId = _taecherController.text.trim();
+    final teacherId= teacher?.teacherId ?? 0;
     if (pages <= 0 ||
         year < 1000 ||
         year > DateTime.now().year ||
@@ -289,8 +289,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
         author.isEmpty ||
         _language == null ||
         _level == null ||
-        keywords.isEmpty ||
-        teacherId.isEmpty) {
+        keywords.isEmpty ) {
       return null;
     }
     return Story(
@@ -302,7 +301,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
       language: _language!.value,
       level: _level!.value,
       keywords: keywords,
-      teacherId: int.parse(teacherId),
+      teacherId: teacherId,
     );
   }
 

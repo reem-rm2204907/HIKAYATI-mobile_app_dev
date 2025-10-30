@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/navigation/app_router.dart';
+import 'package:hikayati/features/teacher/presentation/providers/current_logged_in_teacher_provider.dart';
 import 'package:hikayati/features/teacher/presentation/providers/teacher_provider.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -108,6 +109,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         .read(teacherNotifierProvider.notifier)
                         .handleLogin(email, password);
                     if (teacherUser != null) {
+                      ref.read(currentLoggedTeacherProvider.notifier).state =
+                          teacherUser;
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text("Login successful!"),
