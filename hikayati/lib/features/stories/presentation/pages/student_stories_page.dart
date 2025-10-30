@@ -24,12 +24,12 @@ class _StoriesPage extends ConsumerState<StudentStoriesPage> {
     final storiesData = ref.watch(storyNotifierProvider);
     return Column(
       children: [
-        storiesData.when(
-          data: (stories) =>
-              Text(" ${stories.length} stories loaded successfully"),
-          error: (err, stack) => Text("Failed to load stories"),
-          loading: () => CircularProgressIndicator(),
-        ),
+        // storiesData.when(
+        //   data: (stories) =>
+        //       Text(" ${stories.length} stories loaded successfully"),
+        //   error: (err, stack) => Text("Failed to load stories"),
+        //   loading: () => CircularProgressIndicator(),
+        // ),
         Wrap(
           spacing: 3.0,
           children: [
