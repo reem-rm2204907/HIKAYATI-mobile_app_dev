@@ -173,7 +173,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text("Failed to add story. Please try again"),
+          content: Text("Invalid Inputs. Please try again"),
           backgroundColor: Colors.red,
           duration: Duration(seconds: 2),
         ),
@@ -182,15 +182,26 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   }
 
   Story? _validateInputs() {
+    final pages = int.tryParse(_pagesController.text.trim()) ?? 0;
+    final year = int.tryParse(_yearController.text.trim()) ?? 0;
+    final title = _titleController.text.trim();
+    final author = _authorController.text.trim();
+    final keywords = _keywordController.text.trim();
+    if (pages<=0 || year<1000 || year>DateTime.now().year || _isPublished == null 
+    || title.isEmpty || author.isEmpty || _language==null || _level==null
+    || keywords.isEmpty
+    ) {
+      return null;
+    }
     return Story(
       isPublished: _isPublished!,
-      numberOfPages: int.parse(_pagesController.text.trim()),
-      publishedYear: int.parse(_yearController.text.trim()),
-      title: _titleController.text.trim(),
-      author: _authorController.text.trim(),
+      numberOfPages: pages,
+      publishedYear: year,
+      title: title,
+      author: author,
       language: _language!.value,
       level: _level!.value,
-      keywords: _keywordController.text.trim(),
+      keywords: keywords,
     );
   }
 

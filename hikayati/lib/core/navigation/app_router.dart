@@ -110,8 +110,8 @@ class AppRouter {
         builder: (context, state) => teacherSignUp.screen,
       ),
       GoRoute(
-        name: storyDetails.name,
-        builder: (context, state) => storyDetails.screen,
+        name: addStory.name,
+        builder: (context, state) => addStory.screen,
         path: addStory.path,
         pageBuilder: (context, state) {
           return MaterialPage(fullscreenDialog: true, child: addStory.screen);
