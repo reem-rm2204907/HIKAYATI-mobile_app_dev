@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/core/widget/main_scaffold.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
+import 'package:hikayati/features/stories/presentation/pages/story_details.dart';
 import 'package:hikayati/features/stories/presentation/pages/student_stories_page.dart';
 import 'package:hikayati/features/teacher/presentation/pages/login_page.dart';
 
@@ -10,6 +11,12 @@ class AppRouter {
     path: '/',
     name: 'stories',
     screen: const StudentStoriesPage(),
+  );
+
+  static final storyDetails = (
+    path: '/storyDetailsPage',
+    name: 'storyDetail',
+    screen: const StoryDetails(),
   );
 
   static final studentQuiz = (
@@ -48,7 +55,11 @@ class AppRouter {
             name: storiesPage.name,
             builder: (context, state) => storiesPage.screen,
           ),
-         
+          GoRoute(
+            path: storyDetails.path,
+            name: storyDetails.name,
+            builder: (context, state) => storyDetails.screen,
+          ),
         ],
       ),
 
