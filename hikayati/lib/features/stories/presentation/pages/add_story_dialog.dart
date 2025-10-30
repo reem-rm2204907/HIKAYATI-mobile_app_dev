@@ -20,6 +20,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   final _keywordController = TextEditingController();
   final _pagesController = TextEditingController();
   final _yearController = TextEditingController();
+  final _taecherController = TextEditingController();
   bool? _isPublished;
 
   @override
@@ -113,6 +114,14 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                 border: OutlineInputBorder(),
               ),
             ),
+            TextFormField(
+              controller: _taecherController,
+              decoration: InputDecoration(
+                labelText: "TeacherId",
+                hintText: "Enter your Id",
+                border: OutlineInputBorder(),
+              ),
+            ),
             RadioGroup<bool>(
               groupValue: _isPublished,
               onChanged: (value) => setState(() {
@@ -187,10 +196,17 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
     final title = _titleController.text.trim();
     final author = _authorController.text.trim();
     final keywords = _keywordController.text.trim();
-    if (pages<=0 || year<1000 || year>DateTime.now().year || _isPublished == null 
-    || title.isEmpty || author.isEmpty || _language==null || _level==null
-    || keywords.isEmpty
-    ) {
+    final teacherId = _taecherController.text.trim();
+    if (pages <= 0 ||
+        year < 1000 ||
+        year > DateTime.now().year ||
+        _isPublished == null ||
+        title.isEmpty ||
+        author.isEmpty ||
+        _language == null ||
+        _level == null ||
+        keywords.isEmpty ||
+        teacherId.isEmpty) {
       return null;
     }
     return Story(
@@ -202,6 +218,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
       language: _language!.value,
       level: _level!.value,
       keywords: keywords,
+      teacherId: int.parse(teacherId),
     );
   }
 
