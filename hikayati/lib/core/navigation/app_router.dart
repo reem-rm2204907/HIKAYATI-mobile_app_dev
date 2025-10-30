@@ -1,9 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/core/widget/main_scaffold.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
+import 'package:hikayati/features/stories/presentation/pages/add_story_dialog.dart';
 import 'package:hikayati/features/stories/presentation/pages/story_details.dart';
 import 'package:hikayati/features/stories/presentation/pages/student_stories_page.dart';
+import 'package:hikayati/features/stories/presentation/pages/teacher_Stories_page.dart';
 import 'package:hikayati/features/teacher/presentation/pages/login_page.dart';
 
 class AppRouter {
@@ -13,6 +16,11 @@ class AppRouter {
     screen: const StudentStoriesPage(),
   );
 
+  static final teacherStoriesPage = (
+    path: '/teacherStories',
+    name: 'teachertoriesPAge',
+    screen: const TeacherStoriesPage(),
+  );
   static final storyDetails = (
     path: '/storyDetailsPage',
     name: 'storyDetail',
@@ -37,6 +45,12 @@ class AppRouter {
     screen: const LoginScreen(),
   );
 
+  static final addStory = (
+    path: '/addStory',
+    name: 'addStoryDialog',
+    screen: const AddStoryDialog(),
+  );
+
   static final router = GoRouter(
     initialLocation: storiesPage.path,
     routes: [
@@ -54,6 +68,11 @@ class AppRouter {
             path: storiesPage.path,
             name: storiesPage.name,
             builder: (context, state) => storiesPage.screen,
+          ),
+          GoRoute(
+            path: teacherStoriesPage.path,
+            name: teacherStoriesPage.name,
+            builder: (context, state) => teacherStoriesPage.screen,
           ),
           GoRoute(
             path: storyDetails.path,
@@ -77,6 +96,12 @@ class AppRouter {
         path: teacherLogin.path,
         name: teacherLogin.name,
         builder: (context, state) => teacherLogin.screen,
+      ),
+      GoRoute(
+        path: addStory.path,
+        pageBuilder: (context, state) {
+          return MaterialPage(fullscreenDialog: true, child: addStory.screen);
+        },
       ),
     ],
   );
