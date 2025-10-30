@@ -14,7 +14,7 @@ import 'package:floor/floor.dart';
 
 part 'app_database.g.dart'; // Generated code
 
-@Database(version: 1, entities: [Story, StoryQuiz, Teacher, Question, Answer])
+@Database(version: 3, entities: [Story, StoryQuiz, Teacher, Question, Answer])
 abstract class AppDatabase extends FloorDatabase {
   TeacherDao get teacherDao;
   StoryDao get storyDao;
