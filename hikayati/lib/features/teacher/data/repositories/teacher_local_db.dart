@@ -18,11 +18,6 @@ class TeacherLocalDb implements TeacherRepo {
   }
 
   @override
-  Future<Teacher?> getTeacherById(int id) async {
-    return await _teacherDao.getTeacherById(id);
-  }
-
-  @override
   Future<List<Teacher>> getTeachers() async {
     return await _teacherDao.getTeachers();
   }
@@ -40,5 +35,10 @@ class TeacherLocalDb implements TeacherRepo {
   @override
   Future<Teacher?> getTeacherByEmail(String email) async {
     return await _teacherDao.getTeacherByEmail(email);
+  }
+
+  @override
+  Future<Teacher?> getTeacherById(int teacherId) async {
+    return await _teacherDao.getTeacherById(teacherId);
   }
 }
