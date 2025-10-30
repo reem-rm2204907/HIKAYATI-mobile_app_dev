@@ -43,7 +43,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               decoration: InputDecoration(
                 labelText: "title",
                 hintText: "Enter story title",
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
             ),
             TextFormField(
@@ -51,13 +51,13 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               decoration: InputDecoration(
                 labelText: "author",
                 hintText: "Enter story author",
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
             ),
             DropdownButtonFormField<Language>(
               initialValue: _language,
               decoration: InputDecoration(
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
                 labelText: "language",
               ),
               items: Language.values
@@ -75,7 +75,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
             DropdownButtonFormField<Level>(
               initialValue: _level,
               decoration: InputDecoration(
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
                 labelText: "level",
               ),
               items: Level.values
@@ -95,7 +95,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               decoration: InputDecoration(
                 labelText: "keywords",
                 hintText: "Enter story keywords (e.g: cat,hat)",
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
             ),
             TextFormField(
@@ -103,7 +103,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               decoration: InputDecoration(
                 labelText: "pages",
                 hintText: "Enter number of pages",
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
             ),
             TextFormField(
@@ -111,7 +111,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               decoration: InputDecoration(
                 labelText: "published year",
                 hintText: "Enter publication year",
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
             ),
             TextFormField(
@@ -119,7 +119,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               decoration: InputDecoration(
                 labelText: "TeacherId",
                 hintText: "Enter your Id",
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder( borderRadius: BorderRadius.circular(12),),
               ),
             ),
             RadioGroup<bool>(
