@@ -135,7 +135,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   child: const Text(
                     "Login",
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: 25,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
@@ -144,14 +144,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
               const SizedBox(height: 40),
 
-              // Doesn't have an account fix later after provider and register update
+              // Doesn't have an account fix
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text("New teacher? "),
                   GestureDetector(
                     onTap: () {
-                      context.go(AppRouter.teacherLogin.path);
+                      context.push(AppRouter.teacherSignUp.path);
                     },
                     child: const Text(
                       "Register here",

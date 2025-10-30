@@ -8,6 +8,7 @@ import 'package:hikayati/features/stories/presentation/pages/story_details.dart'
 import 'package:hikayati/features/stories/presentation/pages/student_stories_page.dart';
 import 'package:hikayati/features/stories/presentation/pages/teacher_Stories_page.dart';
 import 'package:hikayati/features/teacher/presentation/pages/login_page.dart';
+import 'package:hikayati/features/teacher/presentation/pages/sign_up_page.dart';
 
 class AppRouter {
   static final storiesPage = (
@@ -44,6 +45,11 @@ class AppRouter {
     name: 'teacherLogin',
     screen: const LoginScreen(),
   );
+  static final teacherSignUp = (
+    path: '/signUp',
+    name: 'teacherSignUp',
+    screen: const SignUpScreen(),
+  );
 
   static final addStory = (
     path: '/addStory',
@@ -69,6 +75,7 @@ class AppRouter {
             name: storiesPage.name,
             builder: (context, state) => storiesPage.screen,
           ),
+
           GoRoute(
             path: teacherStoriesPage.path,
             name: teacherStoriesPage.name,
@@ -98,6 +105,13 @@ class AppRouter {
         builder: (context, state) => teacherLogin.screen,
       ),
       GoRoute(
+        path: teacherSignUp.path,
+        name: teacherSignUp.name,
+        builder: (context, state) => teacherSignUp.screen,
+      ),
+      GoRoute(
+        name: storyDetails.name,
+        builder: (context, state) => storyDetails.screen,
         path: addStory.path,
         pageBuilder: (context, state) {
           return MaterialPage(fullscreenDialog: true, child: addStory.screen);
