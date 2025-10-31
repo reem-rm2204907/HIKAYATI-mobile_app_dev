@@ -21,6 +21,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   final _keywordController = TextEditingController();
   final _pagesController = TextEditingController();
   final _yearController = TextEditingController();
+  final _imageController = TextEditingController();
   bool? _isPublished;
   late final teacher;
 
@@ -33,7 +34,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   @override
   Widget build(BuildContext context) {
     final storiesAsync = ref.read(storyNotifierProvider);
- 
+
     return Scaffold(
       appBar: AppBar(title: Text("Add New Story"), centerTitle: true),
       body: Padding(
@@ -160,11 +161,27 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
               ),
             ),
             TextFormField(
-              controller: _yearController,
+              controller: _imageController,
               decoration: InputDecoration(
-                labelText: "Published year",
-                hintText: "Enter publication year",
-                prefixIcon: Icon(Icons.calendar_today, color: Colors.blue),
+                labelText: "Cover Image",
+                hintText: "Provide Cover Image",
+                prefixIcon: Icon(Icons.image, color: Colors.blue),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey, width: 3),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.blue, width: 2),
+                ),
+              ),
+            ),
+            TextFormField(
+              controller: _pagesController,
+              decoration: InputDecoration(
+                labelText: "Pages",
+                hintText: "Enter number of pages",
+                prefixIcon: Icon(Icons.menu_book, color: Colors.blue),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: Colors.grey, width: 3),
@@ -280,7 +297,8 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
     final title = _titleController.text.trim();
     final author = _authorController.text.trim();
     final keywords = _keywordController.text.trim();
-    final teacherId= teacher?.teacherId ?? 0;
+    final teacherId = teacher?.teacherId ?? 0;
+    final imageUrl = _imageController.text.trim();
     if (pages <= 0 ||
         year < 1000 ||
         year > DateTime.now().year ||
@@ -289,7 +307,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
         author.isEmpty ||
         _language == null ||
         _level == null ||
-        keywords.isEmpty ) {
+        keywords.isEmpty) {
       return null;
     }
     return Story(
@@ -302,6 +320,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
       level: _level!.value,
       keywords: keywords,
       teacherId: teacherId,
+      imageUrl: imageUrl,
     );
   }
 

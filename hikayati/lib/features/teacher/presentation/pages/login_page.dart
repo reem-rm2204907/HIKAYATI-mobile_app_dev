@@ -147,7 +147,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
               const SizedBox(height: 40),
 
-              // Doesn't have an account fix
+              // Doesn't have an account
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

@@ -31,11 +31,13 @@ class Story {
   final bool isPublished;
   int? quizId;
   final int teacherId;
+  final String imageUrl;
 
   Story({
     this.storyId,
     this.quizId,
     required this.teacherId,
+    required this.imageUrl,
     required this.isPublished,
     required this.numberOfPages,
     required this.publishedYear,
