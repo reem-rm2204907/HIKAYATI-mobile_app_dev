@@ -39,230 +39,232 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
       appBar: AppBar(title: Text("Add New Story"), centerTitle: true),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: Column(
-          spacing: 8.0,
-          children: [
-            TextFormField(
-              controller: _titleController,
-              decoration: InputDecoration(
-                prefixIcon: Icon(Icons.title, color: Colors.blue),
-                labelText: "Title",
-                hintText: "Enter story title",
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.grey, width: 3),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.blue, width: 2),
-                ),
-              ),
-            ),
-            TextFormField(
-              controller: _authorController,
-              decoration: InputDecoration(
-                prefixIcon: Icon(Icons.person, color: Colors.blue),
-                labelText: "Author",
-                hintText: "Enter story author",
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.grey, width: 3),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.blue, width: 2),
+        child: SingleChildScrollView(
+          child: Column(
+            spacing: 8.0,
+            children: [
+              TextFormField(
+                controller: _titleController,
+                decoration: InputDecoration(
+                  prefixIcon: Icon(Icons.title, color: Colors.blue),
+                  labelText: "Title",
+                  hintText: "Enter story title",
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey, width: 3),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.blue, width: 2),
+                  ),
                 ),
               ),
-            ),
-            DropdownButtonFormField<Language>(
-              initialValue: _language,
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.grey, width: 3),
+              TextFormField(
+                controller: _authorController,
+                decoration: InputDecoration(
+                  prefixIcon: Icon(Icons.person, color: Colors.blue),
+                  labelText: "Author",
+                  hintText: "Enter story author",
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey, width: 3),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.blue, width: 2),
+                  ),
                 ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.blue, width: 2),
-                ),
+              ),
+              DropdownButtonFormField<Language>(
+                initialValue: _language,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey, width: 3),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.blue, width: 2),
+                  ),
 
-                labelText: "Language",
-                prefixIcon: Icon(Icons.language, color: Colors.blue),
+                  labelText: "Language",
+                  prefixIcon: Icon(Icons.language, color: Colors.blue),
+                ),
+                items: Language.values
+                    .map(
+                      (language) => DropdownMenuItem<Language>(
+                        value: language,
+                        child: Text(language.value),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (value) => setState(() {
+                  _language = value;
+                }),
               ),
-              items: Language.values
-                  .map(
-                    (language) => DropdownMenuItem<Language>(
-                      value: language,
-                      child: Text(language.value),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (value) => setState(() {
-                _language = value;
-              }),
-            ),
-            DropdownButtonFormField<Level>(
-              initialValue: _level,
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.grey, width: 3),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.blue, width: 2),
-                ),
+              DropdownButtonFormField<Level>(
+                initialValue: _level,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey, width: 3),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.blue, width: 2),
+                  ),
 
-                labelText: "Level",
-                prefixIcon: Icon(Icons.school, color: Colors.blue),
+                  labelText: "Level",
+                  prefixIcon: Icon(Icons.school, color: Colors.blue),
+                ),
+                items: Level.values
+                    .map(
+                      (level) => DropdownMenuItem<Level>(
+                        value: level,
+                        child: Text(level.value),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (value) => setState(() {
+                  _level = value;
+                }),
               ),
-              items: Level.values
-                  .map(
-                    (level) => DropdownMenuItem<Level>(
-                      value: level,
-                      child: Text(level.value),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (value) => setState(() {
-                _level = value;
-              }),
-            ),
-            TextFormField(
-              controller: _keywordController,
-              decoration: InputDecoration(
-                labelText: "keywords",
-                hintText: "Enter story keywords (e.g: cat,hat)",
-                prefixIcon: Icon(Icons.tag, color: Colors.blue),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.grey, width: 3),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.blue, width: 2),
-                ),
-              ),
-            ),
-            TextFormField(
-              controller: _pagesController,
-              decoration: InputDecoration(
-                labelText: "Pages",
-                hintText: "Enter number of pages",
-                prefixIcon: Icon(Icons.menu_book, color: Colors.blue),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.grey, width: 3),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.blue, width: 2),
+              TextFormField(
+                controller: _keywordController,
+                decoration: InputDecoration(
+                  labelText: "keywords",
+                  hintText: "Enter story keywords (e.g: cat,hat)",
+                  prefixIcon: Icon(Icons.tag, color: Colors.blue),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey, width: 3),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.blue, width: 2),
+                  ),
                 ),
               ),
-            ),
-            TextFormField(
-              controller: _imageController,
-              decoration: InputDecoration(
-                labelText: "Cover Image",
-                hintText: "Provide Cover Image",
-                prefixIcon: Icon(Icons.image, color: Colors.blue),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.grey, width: 3),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.blue, width: 2),
-                ),
-              ),
-            ),
-            TextFormField(
-              controller: _pagesController,
-              decoration: InputDecoration(
-                labelText: "Pages",
-                hintText: "Enter number of pages",
-                prefixIcon: Icon(Icons.menu_book, color: Colors.blue),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.grey, width: 3),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.blue, width: 2),
+              TextFormField(
+                controller: _pagesController,
+                decoration: InputDecoration(
+                  labelText: "Pages",
+                  hintText: "Enter number of pages",
+                  prefixIcon: Icon(Icons.menu_book, color: Colors.blue),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey, width: 3),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.blue, width: 2),
+                  ),
                 ),
               ),
-            ),
-            TextFormField(
-              initialValue: teacher?.teacherId.toString() ?? "",
-              readOnly: true,
-              decoration: InputDecoration(
-                labelText: "TeacherId",
+              TextFormField(
+                controller: _imageController,
+                decoration: InputDecoration(
+                  labelText: "Cover Image",
+                  hintText: "Provide Cover Image",
+                  prefixIcon: Icon(Icons.image, color: Colors.blue),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey, width: 3),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.blue, width: 2),
+                  ),
+                ),
+              ),
+              TextFormField(
+                controller: _yearController,
+                decoration: InputDecoration(
+                  labelText: "Year",
+                  hintText: "Enter publication year",
+                  prefixIcon: Icon(Icons.calendar_month, color: Colors.blue),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey, width: 3),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.blue, width: 2),
+                  ),
+                ),
+              ),
+              TextFormField(
+                initialValue: teacher?.teacherId.toString() ?? "",
+                readOnly: true,
+                decoration: InputDecoration(
+                  labelText: "TeacherId",
 
-                prefixIcon: Icon(Icons.badge, color: Colors.blue),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.grey, width: 3),
+                  prefixIcon: Icon(Icons.badge, color: Colors.blue),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey, width: 3),
+                  ),
                 ),
               ),
-            ),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: 1,
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Text(
-                      "Do you want to publish the story?",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 1,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Text(
+                        "Do you want to publish the story?",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
-            RadioGroup<bool>(
-              groupValue: _isPublished,
-              onChanged: (value) => setState(() {
-                _isPublished = value;
-              }),
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: Radio<bool>(value: true),
-                    title: Text("publish"),
-                  ),
-                  ListTile(
-                    leading: Radio<bool>(value: false),
-                    title: Text("do not publish"),
-                  ),
                 ],
               ),
-            ),
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton(
-                onPressed: () => _addStory(),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+              RadioGroup<bool>(
+                groupValue: _isPublished,
+                onChanged: (value) => setState(() {
+                  _isPublished = value;
+                }),
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: Radio<bool>(value: true),
+                      title: Text("publish"),
+                    ),
+                    ListTile(
+                      leading: Radio<bool>(value: false),
+                      title: Text("do not publish"),
+                    ),
+                  ],
                 ),
-                child: const Text(
-                  "Add Story",
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
+              ),
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed: () => _addStory(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: const Text(
+                    "Add Story",
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
