@@ -29,7 +29,7 @@ class StoryCard extends StatelessWidget {
                     itemBuilder: (context) => [
                       PopupMenuItem(
                         child: Text("View Details"),
-                        onTap: () => context.push(AppRouter.storyDetails.path),
+                        onTap: () => context.push('/storyDetailsPage',extra: story),
                       ),
                     ],
                   ),

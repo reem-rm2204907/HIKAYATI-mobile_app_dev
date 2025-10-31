@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/core/widget/main_scaffold.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
+import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/pages/add_story_dialog.dart';
 import 'package:hikayati/features/stories/presentation/pages/story_details.dart';
 import 'package:hikayati/features/stories/presentation/pages/student_stories_page.dart';
@@ -22,11 +23,11 @@ class AppRouter {
     name: 'teachertoriesPAge',
     screen: const TeacherStoriesPage(),
   );
-  static final storyDetails = (
-    path: '/storyDetailsPage',
-    name: 'storyDetail',
-    screen: const StoryDetails(),
-  );
+  // static final storyDetails = (
+  //   path: '/storyDetailsPage',
+  //   name: 'storyDetail',
+  //   screen: const StoryDetails(),
+  // );
 
   static final studentQuiz = (
     path: '/learnerQuizPage',
@@ -58,7 +59,7 @@ class AppRouter {
   );
 
   static final router = GoRouter(
-    initialLocation: teacherStoriesPage.path,
+    initialLocation: storiesPage.path,
     routes: [
       ShellRoute(
         builder: (context, state, child) {
@@ -80,11 +81,6 @@ class AppRouter {
             path: teacherStoriesPage.path,
             name: teacherStoriesPage.name,
             builder: (context, state) => teacherStoriesPage.screen,
-          ),
-          GoRoute(
-            path: storyDetails.path,
-            name: storyDetails.name,
-            builder: (context, state) => storyDetails.screen,
           ),
         ],
       ),
@@ -117,6 +113,15 @@ class AppRouter {
           return MaterialPage(fullscreenDialog: true, child: addStory.screen);
         },
       ),
+      GoRoute(
+        path: '/storyDetailsPage',
+        name: 'storyDetail',
+
+        builder: (context, state) {
+          final story = state.extra as Story;
+          return StoryDetails(story:story);
+
+        }     ),
     ],
   );
 }

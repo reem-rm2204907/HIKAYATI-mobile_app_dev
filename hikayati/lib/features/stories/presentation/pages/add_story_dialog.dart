@@ -38,7 +38,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
     return Scaffold(
       appBar: AppBar(title: Text("Add New Story"), centerTitle: true),
       body: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(6),
         child: SingleChildScrollView(
           child: Column(
             spacing: 8.0,
