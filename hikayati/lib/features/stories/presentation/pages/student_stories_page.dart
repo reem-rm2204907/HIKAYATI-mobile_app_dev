@@ -1,55 +1,196 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
-import 'package:hikayati/features/stories/presentation/widgets/story_card.dart';
+import 'package:go_router/go_router.dart';
 
 class StudentStoriesPage extends ConsumerStatefulWidget {
   const StudentStoriesPage({super.key});
 
   @override
-  ConsumerState<StudentStoriesPage> createState() => _StoriesPage();
+  ConsumerState<StudentStoriesPage> createState() =>
+      _StudentStoriesPageState();
 }
 
-class _StoriesPage extends ConsumerState<StudentStoriesPage> {
+class _StudentStoriesPageState extends ConsumerState<StudentStoriesPage> {
+  final TextEditingController searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final storiesData = ref.watch(storyNotifierProvider);
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: TextField(
-            decoration: InputDecoration(
-              prefixIcon: Icon(Icons.search, color: Colors.teal),
-              filled: true,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10.0),
-              ),
-              hintText: 'Search by title or author...',
-            ),
-            onChanged: (value) => setState(() {}),
-          ),
-        ),
-        storiesData.when(
-          data: (stories) => Wrap(
-            spacing: 3.0,
-            children: List.generate(
-              stories.length,
-              (index) => StoryCard(
-                imageUrl: stories[index].imageUrl?.isNotEmpty == true
-                    ? stories[index].imageUrl!
-                    : 'https://via.placeholder.com/150',
-                story: stories[index],
-              ),
+
+    return Scaffold(
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(10),
+            child: SearchBar(
+              controller: searchController,
+              leading: const Icon(Icons.search),
+              hintText: "Search by title or author...",
+              onChanged: (value) {
+                final story = ref.read(storyNotifierProvider.notifier);
+
+                if (value.isEmpty) {
+                  story.allStories();
+                  return;
+                }
+
+                story.filterByTitle(value);
+              },
             ),
           ),
-          error: (err, stack) =>
-              Text("Failed to load stories ${err.toString()}"),
-          loading: () => CircularProgressIndicator(),
-        ),
-      ],
+          Expanded(
+            child: storiesData.when(
+              data: (stories) {
+                if (stories.isEmpty) {
+                  return const Center(
+                    child: Text(
+                      'No stories available.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  );
+                }
+                return GridView.builder(
+                  padding: const EdgeInsets.all(16.0),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 16.0,
+                    mainAxisSpacing: 16.0,
+                    childAspectRatio: 0.75,
+                  ),
+                  itemCount: stories.length,
+                  itemBuilder: (context, index) {
+                    final story = stories[index];
+                    return Card(
+                      elevation: 4,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.all(12.0),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.network(
+                                    story.imageUrl?.isNotEmpty == true
+                                        ? story.imageUrl!
+                                        : 'https://via.placeholder.com/150',
+                                    height: 100,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    story.title,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    story.language,
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const Divider(height: 1),
+                          SizedBox(
+                            height: 38,
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: InkWell(
+                                    onTap: () {
+                                      context.push(
+                                        '/storyDetailsPage',
+                                        extra: story,
+                                      );
+                                    },
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          Icons.visibility,
+                                          size: 16,
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .primary,
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          'View',
+                                          style: TextStyle(
+                                            fontSize: 8,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .primary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                );
+              },
+              error: (error, stack) => Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.error_outline,
+                        size: 48, color: Colors.red),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Error loading stories',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      error.toString(),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton.icon(
+                      onPressed: () {
+                        ref.invalidate(storyNotifierProvider);
+                      },
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              ),
+              loading: () => const Center(child: CircularProgressIndicator()),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

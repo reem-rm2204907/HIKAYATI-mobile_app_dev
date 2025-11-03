@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hikayati/core/navigation/app_router.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 
 class StoryCard extends StatelessWidget {
@@ -29,7 +28,8 @@ class StoryCard extends StatelessWidget {
                     itemBuilder: (context) => [
                       PopupMenuItem(
                         child: Text("View Details"),
-                        onTap: () => context.push('/storyDetailsPage',extra: story),
+                        onTap: () =>
+                            context.push('/storyDetailsPage', extra: story),
                       ),
                     ],
                   ),
@@ -84,7 +84,6 @@ class StoryCard extends StatelessWidget {
       ),
     );
   }
-
 
   void _likeStory() {}
   void _downloadStory() {}
