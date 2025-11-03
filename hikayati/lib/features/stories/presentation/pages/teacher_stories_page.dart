@@ -6,11 +6,24 @@ import 'package:hikayati/core/navigation/app_router.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 
-// Providerfor selected filter type
+// Provider for selected filter type
 final selectedFilterTypeProvider = StateProvider<String?>((ref) => null);
 
-class TeacherStoriesPage extends ConsumerWidget {
+class TeacherStoriesPage extends ConsumerStatefulWidget {
   const TeacherStoriesPage({super.key});
+
+  @override
+  ConsumerState<TeacherStoriesPage> createState() => _TeacherStoriesPageState();
+}
+
+class _TeacherStoriesPageState extends ConsumerState<TeacherStoriesPage> {
+  final TextEditingController searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
 
   Future<void> _deleteStory(
     BuildContext context,
@@ -56,10 +69,9 @@ class TeacherStoriesPage extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final storiesData = ref.watch(storyNotifierProvider);
     final selectedFilterType = ref.watch(selectedFilterTypeProvider);
-    final searchController = TextEditingController();
 
     return Scaffold(
       body: Column(
@@ -72,11 +84,9 @@ class TeacherStoriesPage extends ConsumerWidget {
                   child: SearchBar(
                     controller: searchController,
                     leading: const Icon(Icons.search),
-
                     hintText: selectedFilterType == null
                         ? "Select the type filter to search..."
                         : "Search $selectedFilterType...",
-
                     onChanged: (value) {
                       final story = ref.read(storyNotifierProvider.notifier);
 
@@ -101,7 +111,6 @@ class TeacherStoriesPage extends ConsumerWidget {
                           break;
                       }
                     },
-
                     trailing: [
                       DropdownButtonHideUnderline(
                         child: DropdownButton<String>(
@@ -168,42 +177,40 @@ class TeacherStoriesPage extends ConsumerWidget {
                       child: Column(
                         children: [
                           Expanded(
-                            
-                              child: Padding(
-                                padding: const EdgeInsets.all(12.0),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.book,
-                                      size: 40,
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.primary,
+                            child: Padding(
+                              padding: const EdgeInsets.all(12.0),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.book,
+                                    size: 40,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    story.title,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
                                     ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      story.title,
-                                      textAlign: TextAlign.center,
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    story.language,
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      color: Colors.grey[600],
                                     ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      story.language,
-                                      style: TextStyle(
-                                        fontSize: 10,
-                                        color: Colors.grey[600],
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
-                            
+                            ),
                           ),
                           const Divider(height: 1),
                           SizedBox(
@@ -352,7 +359,6 @@ class TeacherStoriesPage extends ConsumerWidget {
           ),
         ],
       ),
-
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           context.push(AppRouter.addStory.path);
