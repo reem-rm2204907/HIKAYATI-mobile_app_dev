@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hikayati/core/domain/enums/language.dart';
 import 'package:hikayati/core/domain/enums/level.dart';
@@ -9,27 +8,71 @@ import 'package:hikayati/features/teacher/presentation/providers/current_logged_
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 
 class AddStoryDialog extends ConsumerStatefulWidget {
-  const AddStoryDialog({super.key});
+  final Story? story;
+  const AddStoryDialog({super.key, this.story});
   @override
   ConsumerState<AddStoryDialog> createState() => _AddStoryDialog();
 }
 
 class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
-  final _titleController = TextEditingController();
-  final _authorController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+
+  late TextEditingController _titleController;
+  late TextEditingController _authorController;
+  late TextEditingController _keywordController;
+  late TextEditingController _pagesController;
+  late TextEditingController _yearController;
+  late TextEditingController _imageController;
+
   Language? _language;
   Level? _level;
-  final _keywordController = TextEditingController();
-  final _pagesController = TextEditingController();
-  final _yearController = TextEditingController();
-  final _imageController = TextEditingController();
   bool? _isPublished;
   late final teacher;
+  bool _isLoading = false;
+
+  bool get isEditing => widget.story != null;
 
   @override
   void initState() {
     super.initState();
     teacher = ref.read(currentLoggedTeacherProvider);
+    final story = widget.story;
+    _titleController = TextEditingController(text: story?.title ?? '');
+    _authorController = TextEditingController(text: story?.author ?? '');
+    _keywordController = TextEditingController(text: story?.keywords ?? '');
+    _pagesController = TextEditingController(
+      text: story?.numberOfPages.toString() ?? '',
+    );
+    _yearController = TextEditingController(
+      text: story?.publishedYear.toString() ?? '',
+    );
+    _imageController = TextEditingController(text: story?.imageUrl ?? '');
+    if (story != null) {
+      final matchingLanguage = Language.values
+          .where((lang) => lang.value == story.language)
+          .toList();
+      _language = matchingLanguage.isNotEmpty ? matchingLanguage.first : null;
+
+      final matchingLevel = Level.values
+          .where((lvl) => lvl.value == story.level)
+          .toList();
+      _level = matchingLevel.isNotEmpty ? matchingLevel.first : null;
+    } else {
+      _language = null;
+      _level = null;
+    }
+    _isPublished = story?.isPublished ?? false;
+  }
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _authorController.dispose();
+    _keywordController.dispose();
+    _pagesController.dispose();
+    _yearController.dispose();
+    _imageController.dispose();
+    super.dispose();
   }
 
   @override
