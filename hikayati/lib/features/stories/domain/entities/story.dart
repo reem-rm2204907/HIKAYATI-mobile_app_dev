@@ -31,7 +31,7 @@ class Story {
   final bool isPublished;
   int? quizId;
   final int teacherId;
-  final String imageUrl;
+  String? imageUrl;
 
   Story({
     this.storyId,

@@ -19,29 +19,28 @@ class _StoriesPage extends ConsumerState<StudentStoriesPage> {
     return Column(
       children: [
         Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              decoration: InputDecoration(
-                prefixIcon: Icon(Icons.search, color: Colors.teal),
-                filled: true,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10.0),
-                ),
-                hintText: 'Search by title or author...',
+          padding: const EdgeInsets.all(8.0),
+          child: TextField(
+            decoration: InputDecoration(
+              prefixIcon: Icon(Icons.search, color: Colors.teal),
+              filled: true,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10.0),
               ),
-              onChanged: (value) => setState(() {
-               
-              }),
+              hintText: 'Search by title or author...',
             ),
+            onChanged: (value) => setState(() {}),
           ),
+        ),
         storiesData.when(
           data: (stories) => Wrap(
             spacing: 3.0,
             children: List.generate(
               stories.length,
-              (index) => StoryCard( 
-                imageUrl:
-                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNNLWxMi86AYewB_h3uYghIt54x9n702eQ7w&s",
+              (index) => StoryCard(
+                imageUrl: stories[index].imageUrl?.isNotEmpty == true
+                    ? stories[index].imageUrl!
+                    : 'https://via.placeholder.com/150',
                 story: stories[index],
               ),
             ),

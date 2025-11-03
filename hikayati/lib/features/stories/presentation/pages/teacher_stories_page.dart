@@ -169,155 +169,157 @@ class _TeacherStoriesPageState extends ConsumerState<TeacherStoriesPage> {
                   itemCount: stories.length,
                   itemBuilder: (context, index) {
                     final story = stories[index];
-                    return Card(
-                      elevation: 4,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.all(12.0),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.book,
-                                    size: 40,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.primary,
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    story.title,
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.bold,
+                    return Expanded(
+                      child: Card(
+                        elevation: 4,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.all(12.0),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Image.network(
+                                      stories[index].imageUrl?.isNotEmpty == true
+                                          ? stories[index].imageUrl!
+                                          : 'https://via.placeholder.com/150',
                                     ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    story.language,
-                                    style: TextStyle(
-                                      fontSize: 10,
-                                      color: Colors.grey[600],
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      story.title,
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      story.language,
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        color: Colors.grey[600],
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                          const Divider(height: 1),
-                          SizedBox(
-                            height: 38,
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: InkWell(
-                                    onTap: () {
-                                      context.push(
-                                        '/storyDetailsPage',
-                                        extra: story,
-                                      );
-                                    },
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Icon(
-                                          Icons.visibility,
-                                          size: 16,
-                                          color: Theme.of(
-                                            context,
-                                          ).colorScheme.primary,
+                            const Divider(height: 1),
+                            SizedBox(
+                              height: 38,
+                              child: Expanded(
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: InkWell(
+                                        onTap: () {
+                                          context.push(
+                                            '/storyDetailsPage',
+                                            extra: story,
+                                          );
+                                        },
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              Icons.visibility,
+                                              size: 16,
+                                              color: Theme.of(
+                                                context,
+                                              ).colorScheme.primary,
+                                            ),
+                                            const SizedBox(height: 2),
+                                            Text(
+                                              'View',
+                                              style: TextStyle(
+                                                fontSize: 8,
+                                                color: Theme.of(
+                                                  context,
+                                                ).colorScheme.primary,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          'View',
-                                          style: TextStyle(
-                                            fontSize: 8,
-                                            color: Theme.of(
-                                              context,
-                                            ).colorScheme.primary,
-                                          ),
-                                        ),
-                                      ],
+                                      ),
                                     ),
-                                  ),
-                                ),
-                                Container(
-                                  width: 1,
-                                  height: 32,
-                                  color: Colors.grey[300],
-                                ),
-                                Expanded(
-                                  child: InkWell(
-                                    onTap: () {
-                                      context.push(
-                                        '/storyDetailsPage',
-                                        extra: story,
-                                      );
-                                    },
-                                    child: const Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Icon(
-                                          Icons.edit,
-                                          size: 16,
-                                          color: Colors.blue,
-                                        ),
-                                        SizedBox(height: 2),
-                                        Text(
-                                          'Edit',
-                                          style: TextStyle(
-                                            fontSize: 8,
-                                            color: Colors.blue,
-                                          ),
-                                        ),
-                                      ],
+                                    Container(
+                                      width: 1,
+                                      height: 32,
+                                      color: Colors.grey[300],
                                     ),
-                                  ),
-                                ),
-                                Container(
-                                  width: 1,
-                                  height: 32,
-                                  color: Colors.grey[300],
-                                ),
-                                Expanded(
-                                  child: InkWell(
-                                    onTap: () =>
-                                        _deleteStory(context, ref, story),
-                                    child: const Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Icon(
-                                          Icons.delete,
-                                          size: 16,
-                                          color: Colors.red,
+                                    Expanded(
+                                      child: InkWell(
+                                        onTap: () {
+                                          context.push(
+                                            '/storyDetailsPage',
+                                            extra: story,
+                                          );
+                                        },
+                                        child: const Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              Icons.edit,
+                                              size: 16,
+                                              color: Colors.blue,
+                                            ),
+                                            SizedBox(height: 2),
+                                            Text(
+                                              'Edit',
+                                              style: TextStyle(
+                                                fontSize: 8,
+                                                color: Colors.blue,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        SizedBox(height: 2),
-                                        Text(
-                                          'Delete',
-                                          style: TextStyle(
-                                            fontSize: 8,
-                                            color: Colors.red,
-                                          ),
-                                        ),
-                                      ],
+                                      ),
                                     ),
-                                  ),
+                                    Container(
+                                      width: 1,
+                                      height: 32,
+                                      color: Colors.grey[300],
+                                    ),
+                                    Expanded(
+                                      child: InkWell(
+                                        onTap: () =>
+                                            _deleteStory(context, ref, story),
+                                        child: const Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              Icons.delete,
+                                              size: 16,
+                                              color: Colors.red,
+                                            ),
+                                            SizedBox(height: 2),
+                                            Text(
+                                              'Delete',
+                                              style: TextStyle(
+                                                fontSize: 8,
+                                                color: Colors.red,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     );
                   },

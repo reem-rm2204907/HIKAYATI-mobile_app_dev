@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hikayati/core/domain/enums/language.dart';
@@ -167,16 +168,22 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                   labelText: "Cover Image",
                   hintText: "Provide Cover Image",
                   prefixIcon: Icon(Icons.image, color: Colors.blue),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey, width: 3),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.blue, width: 2),
+                  suffixIcon: IconButton(
+                    icon: Icon(Icons.paste, color: Colors.blue),
+                    onPressed: () async {
+                      final data = await Clipboard.getData(
+                        Clipboard.kTextPlain,
+                      );
+                      if (data?.text != null) {
+                        setState(
+                          () => _imageController.text = data!.text!.trim(),
+                        );
+                      }
+                    },
                   ),
                 ),
               ),
+
               TextFormField(
                 controller: _yearController,
                 decoration: InputDecoration(
