@@ -56,6 +56,16 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
     }
   }
 
+  Future<void> editStory(Story story) async {
+    state = const AsyncLoading();
+    try {
+      await storyRepository.editStory(story);
+      state = AsyncData(await storyRepository.getStories());
+    } catch (err, st) {
+      state = AsyncError(err, st);
+    }
+  }
+
   Future<void> publishStory(int id) async {
     state = const AsyncLoading();
     try {

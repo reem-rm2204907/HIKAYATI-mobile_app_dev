@@ -260,7 +260,7 @@ class _TeacherStoriesPageState extends ConsumerState<TeacherStoriesPage> {
                                   child: InkWell(
                                     onTap: () {
                                       context.push(
-                                        '/storyDetailsPage',
+                                        AppRouter.addStory.path,
                                         extra: story,
                                       );
                                     },

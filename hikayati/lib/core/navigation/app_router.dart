@@ -53,8 +53,8 @@ class AppRouter {
   );
 
   static final addStory = (
-    path: '/addStory',
-    name: 'addStoryDialog',
+    path: '/addEditStory',
+    name: 'addEditStoryDialog',
     screen: const AddStoryDialog(),
   );
 
@@ -110,7 +110,11 @@ class AppRouter {
         builder: (context, state) => addStory.screen,
         path: addStory.path,
         pageBuilder: (context, state) {
-          return MaterialPage(fullscreenDialog: true, child: addStory.screen);
+          final story = state.extra as Story?;
+          return MaterialPage(
+            fullscreenDialog: true,
+            child: addStory.screen,
+          );
         },
       ),
       GoRoute(
@@ -119,9 +123,9 @@ class AppRouter {
 
         builder: (context, state) {
           final story = state.extra as Story;
-          return StoryDetails(story:story);
-
-        }     ),
+          return StoryDetails(story: story);
+        },
+      ),
     ],
   );
 }
