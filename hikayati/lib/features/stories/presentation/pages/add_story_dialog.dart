@@ -7,7 +7,8 @@ import 'package:hikayati/features/teacher/presentation/providers/current_logged_
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 
 class AddStoryDialog extends ConsumerStatefulWidget {
-  const AddStoryDialog({super.key});
+  final Story? story;
+  const AddStoryDialog({super.key, this.story});
   @override
   ConsumerState<AddStoryDialog> createState() => _AddStoryDialog();
 }
@@ -23,11 +24,24 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   final _imageController = TextEditingController();
   bool? _isPublished;
   late final teacher;
+  late bool isEdit;
 
   @override
   void initState() {
     super.initState();
     teacher = ref.read(currentLoggedTeacherProvider);
+    isEdit = widget.story != null;
+    if (isEdit) {
+      _titleController.text = widget.story!.title;
+      _authorController.text = widget.story!.author;
+      _language = Language.fromString(widget.story!.language);
+      _level = Level.fromString(widget.story!.level);
+      _keywordController.text = widget.story!.keywords;
+      _pagesController.text = widget.story!.numberOfPages.toString();
+      _yearController.text = widget.story!.publishedYear.toString();
+      _imageController.text = widget.story!.imageUrl ?? '';
+      _isPublished = widget.story!.isPublished;
+    }
   }
 
   @override
@@ -35,7 +49,10 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
     final storiesAsync = ref.read(storyNotifierProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text("Add New Story"), centerTitle: true),
+      appBar: AppBar(
+        title: isEdit ? Text("Edit Story") : Text("Add New Story"),
+        centerTitle: true,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(6),
         child: SingleChildScrollView(
@@ -252,8 +269,8 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-                  child: const Text(
-                    "Add Story",
+                  child: Text(
+                    isEdit ? "Save Changes" : "Add Story",
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
@@ -272,15 +289,21 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   void _addStory() async {
     final story = _validateInputs();
     if (story != null) {
-      await ref.read(storyNotifierProvider.notifier).addStory(story);
+      isEdit
+          ? await ref.read(storyNotifierProvider.notifier).editStory(story)
+          : await ref.read(storyNotifierProvider.notifier).addStory(story);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Story Added to Database"),
+        SnackBar(
+          content: Text(
+            isEdit ? "Story Updated Successfully" : "Story Added to Database",
+          ),
           backgroundColor: Colors.green,
           duration: Duration(seconds: 2),
         ),
       );
-      _refresh();
+      if (!isEdit) {
+        _refresh();
+      }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

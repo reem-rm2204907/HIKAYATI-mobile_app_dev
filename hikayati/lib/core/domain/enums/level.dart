@@ -10,4 +10,11 @@ enum Level {
 
   const Level(this.value);
   final String value;
+
+  static Level fromString(String value) {
+    return Level.values.firstWhere(
+      (level) => level.value == value,
+    );
+  }
+
 }

@@ -51,9 +51,13 @@ class AppRouter {
   );
 
   static final addStory = (
-    path: '/addEditStory',
-    name: 'addEditStoryDialog',
+    path: '/addStory',
+    name: 'addStoryDialog',
     screen: const AddStoryDialog(),
+  );
+  static final editStory = (
+    path: '/editStory',
+    name: '/editStoryDialog',
   );
 
   static final quizesByTeacher = (
@@ -126,13 +130,22 @@ class AppRouter {
         ),
       GoRoute(
         name: addStory.name,
-        builder: (context, state) => addStory.screen,
         path: addStory.path,
         pageBuilder: (context, state) {
-          final story = state.extra as Story?;
           return MaterialPage(
             fullscreenDialog: true,
             child: addStory.screen,
+          );
+        },
+      ),
+      GoRoute(
+        name: editStory.name,
+        path: editStory.path,
+        pageBuilder: (context, state) {
+          final story = state.extra as Story;
+          return MaterialPage(
+            fullscreenDialog: true,
+            child: AddStoryDialog(story: story),
           );
         },
       ),
