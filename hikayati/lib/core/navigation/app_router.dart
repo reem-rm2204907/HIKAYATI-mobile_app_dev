@@ -87,6 +87,11 @@ class AppRouter {
             name: teacherStoriesPage.name,
             builder: (context, state) => teacherStoriesPage.screen,
           ),
+          GoRoute(
+            path: "/profileScreenPage",
+            name: "Profile",
+            builder: (context, state) => ProfileScreen(),
+          ),
         ],
       ),
 
@@ -151,11 +156,6 @@ class AppRouter {
           final story = state.extra as Story;
           return StoryDetails(story: story);
         },
-      ),
-      GoRoute(
-        path: "/profileScreenPage",
-        name: "Profile",
-        builder: (context, state) => ProfileScreen(),
       ),
     ],
   );

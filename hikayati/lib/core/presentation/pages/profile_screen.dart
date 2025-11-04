@@ -11,8 +11,8 @@ class ProfileScreen extends ConsumerWidget {
     final teacherUser = ref.watch(currentLoggedTeacherProvider);
     final userRole = teacherUser != null ? UserRole.teacher : UserRole.student;
     return Scaffold(
-      appBar: AppBar(title: Text("Profile"), backgroundColor: Colors.blue),
-      
+      appBar: AppBar(title: Text("Profile"), backgroundColor: Colors.blue, centerTitle: true,),
+
     );
   }
 }
