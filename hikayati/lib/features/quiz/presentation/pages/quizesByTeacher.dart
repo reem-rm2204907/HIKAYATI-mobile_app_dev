@@ -101,8 +101,9 @@ class Quizesbyteacher extends ConsumerWidget {
           ref.invalidate(questionNotifierProvider);
           await ref.read(questionNotifierProvider.notifier).allQuestion();
         },
-        icon: Icon(Icons.add),
-        label: Text("Add Questions"),
+        icon: Icon(Icons.add, color: Colors.white,),
+        label: Text("Add Questions", style: TextStyle(color: Colors.white),),
+        backgroundColor: Colors.blue,
       ),
     );
   }

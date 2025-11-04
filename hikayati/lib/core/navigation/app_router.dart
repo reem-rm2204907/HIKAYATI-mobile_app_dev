@@ -60,7 +60,7 @@ class AppRouter {
 
 
   static final router = GoRouter(
-    initialLocation: storiesPage.path,
+    initialLocation: '/quizesByTeacher',
     routes: [
       ShellRoute(
         builder: (context, state, child) {
