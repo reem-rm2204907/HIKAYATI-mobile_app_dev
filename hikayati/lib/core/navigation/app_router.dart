@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hikayati/core/presentation/pages/profile_screen.dart';
 import 'package:hikayati/core/widget/main_scaffold.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quizesByTeacher.dart';
@@ -55,10 +56,7 @@ class AppRouter {
     name: 'addStoryDialog',
     screen: const AddStoryDialog(),
   );
-  static final editStory = (
-    path: '/editStory',
-    name: '/editStoryDialog',
-  );
+  static final editStory = (path: '/editStory', name: '/editStoryDialog');
 
   static final quizesByTeacher = (
     path: '/quizesBuTeacher',
@@ -121,21 +119,16 @@ class AppRouter {
         path: '/QuizPage',
         name: 'createQuiz',
         builder: (context, state) {
-        final extra = state.extra as Map<String, dynamic>?;
-        final title = extra?['title'] as String?;
-        return QuizPage(
-        title: title ?? 'Quiz',
-            );
-          },
-        ),
+          final extra = state.extra as Map<String, dynamic>?;
+          final title = extra?['title'] as String?;
+          return QuizPage(title: title ?? 'Quiz');
+        },
+      ),
       GoRoute(
         name: addStory.name,
         path: addStory.path,
         pageBuilder: (context, state) {
-          return MaterialPage(
-            fullscreenDialog: true,
-            child: addStory.screen,
-          );
+          return MaterialPage(fullscreenDialog: true, child: addStory.screen);
         },
       ),
       GoRoute(
@@ -158,6 +151,11 @@ class AppRouter {
           final story = state.extra as Story;
           return StoryDetails(story: story);
         },
+      ),
+      GoRoute(
+        path: "/profileScreenPage",
+        name: "Profile",
+        builder: (context, state) => ProfileScreen(),
       ),
     ],
   );
