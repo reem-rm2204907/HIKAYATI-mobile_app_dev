@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/language.dart';
 import 'package:hikayati/core/domain/enums/level.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
@@ -25,6 +26,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   bool? _isPublished;
   late final teacher;
   late bool isEdit;
+  int? _storyId;
 
   @override
   void initState() {
@@ -41,6 +43,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
       _yearController.text = widget.story!.publishedYear.toString();
       _imageController.text = widget.story!.imageUrl ?? '';
       _isPublished = widget.story!.isPublished;
+      _storyId = widget.story!.storyId;
     }
   }
 
@@ -301,9 +304,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
           duration: Duration(seconds: 2),
         ),
       );
-      if (!isEdit) {
-        _refresh();
-      }
+      isEdit ? context.pop() : _refresh();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -334,18 +335,32 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
         keywords.isEmpty) {
       return null;
     }
-    return Story(
-      isPublished: _isPublished!,
-      numberOfPages: pages,
-      publishedYear: year,
-      title: title,
-      author: author,
-      language: _language!.value,
-      level: _level!.value,
-      keywords: keywords,
-      teacherId: teacherId,
-      imageUrl: imageUrl,
-    );
+    return isEdit
+        ? Story(
+            storyId: _storyId!,
+            isPublished: _isPublished!,
+            numberOfPages: pages,
+            publishedYear: year,
+            title: title,
+            author: author,
+            language: _language!.value,
+            level: _level!.value,
+            keywords: keywords,
+            teacherId: teacherId,
+            imageUrl: imageUrl,
+          )
+        : Story(
+            isPublished: _isPublished!,
+            numberOfPages: pages,
+            publishedYear: year,
+            title: title,
+            author: author,
+            language: _language!.value,
+            level: _level!.value,
+            keywords: keywords,
+            teacherId: teacherId,
+            imageUrl: imageUrl,
+          );
   }
 
   void _refresh() {

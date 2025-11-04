@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:hikayati/core/data/databases/daos/story_dao.dart';
 import 'package:hikayati/features/stories/domain/contracts/story_repository.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
@@ -42,8 +43,6 @@ class StoryRepoLocalDb implements StoryRepository {
     return await _storyDao.getStoriesByLevel(level);
   }
 
-
-
   @override
   Future<List<Story>> getStoriesByTitle(String title) async {
     return await _storyDao.getStoriesByTitle(title);
@@ -53,5 +52,4 @@ class StoryRepoLocalDb implements StoryRepository {
   Future<void> publishStory(int id) async {
     return await _storyDao.publishStory(id);
   }
-
 }
