@@ -7,6 +7,7 @@ import 'package:hikayati/features/quiz/domain/entities/story_quiz.dart';
 import 'package:hikayati/features/quiz/presentation/providers/answer_provider.dart';
 import 'package:hikayati/features/quiz/presentation/providers/question_provider.dart';
 import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart';
+import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 
 class QuizPage extends ConsumerStatefulWidget {
@@ -15,19 +16,22 @@ class QuizPage extends ConsumerStatefulWidget {
   final int? storyId;
   final Answer? ans;
   final int? quizId;
+  final Story? story;
   final StoryQuiz? storyQuiz;
-  final String title;
-  
+  final String storyTitle;
+  final int? questionId;
+
   const QuizPage({
     super.key,
     // required this.role,
-    // this.story,
-    required this.title,
+    this.story,
+    required this.storyTitle,
     this.storyId,
     this.ans,
     this.q,
     this.quizId,
-    this.storyQuiz
+    this.storyQuiz,
+    this.questionId
   });
 
   @override
@@ -46,8 +50,9 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   late TextEditingController _correctAns;
   bool _isCorrect = true;
   bool _isLoading = false;
-  
- 
+  int? _selectedStoryId;
+  int? _selectedQuizId;
+  int? _selectedQuestionId;
 
   @override
   void initState() {
@@ -59,60 +64,66 @@ class _QuizPageState extends ConsumerState<QuizPage> {
       TextEditingController(),
       TextEditingController(),
     ];
-    
+      _selectedStoryId = widget.story?.storyId ?? widget.storyId ; 
+      _selectedQuizId = widget.storyQuiz?.quizId ?? widget.quizId;
+      _selectedQuestionId = widget.q?.questionId ?? widget.questionId;
   }
 
   bool get _isEditing => widget.q != null;
 
-     
 
   Future<void> saveQuestion() async {
     if (!_formKey.currentState!.validate()) {
       return;
     }
+    if (_selectedQuizId == null) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(
+      content: Text("No Story Available "),
+      backgroundColor: Colors.red,
+    ),
+  );
+  return;
+}
 
-    if (widget.storyId! <= 0 ) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("No story available"),
-          backgroundColor: Colors.red,
-        ),
-      );
-      return;
-    }
-
-    setState(() {
-      _isLoading = true;
-    });
+    // setState(() {
+    //   _isLoading = true;
+    // });
 
     try {
-      
       final quizNotifier = ref.read(quizNotifierProvider.notifier);
-
       _questionCount++;
 
-      final newQuiz = StoryQuiz(  
-        title: widget.title, 
-        storyId: widget.storyId!,
-        numberOfQuestions: _questionCount,
+      await quizNotifier.uploadQuiz(
+        StoryQuiz(
+          quizId: widget.storyQuiz?.quizId,
+          title: widget.storyTitle,
+          storyId: _selectedStoryId!,               
+          numberOfQuestions: _questionCount,
+        ),
       );
-      await quizNotifier.uploadQuiz(newQuiz);
 
-    final questionNotifier = ref.read(questionNotifierProvider.notifier);
-        final newQuestion= Question(
-          quizId: newQuiz.storyId, 
-          questionStatement: _question.text
-      );
-      await questionNotifier.addQuestion(newQuestion);
+      final questionNotifier = ref.read(questionNotifierProvider.notifier);
+      await questionNotifier.addQuestion(
+      Question(
+        questionId: widget.q?.questionId,
+        quizId: _selectedQuizId!,               
+        questionStatement: _question.text,
+      ),
+    );
 
-     final answeNotifier = ref.read(answerNotifierProvider.notifier); 
-          final newAnswer= Answer(
-            questionId: newQuestion.quizId, 
-            answerText: _correctAns.text, 
-            isCorrectOption: _isCorrect
-      );
-      await answeNotifier.addAnswer(newAnswer);
-
+     
+    //  if (_selectedQuestionId != null) {
+      final answerNotifier = ref.read(answerNotifierProvider.notifier);
+      await answerNotifier.addAnswer(
+      Answer(
+      answerId: widget.ans?.answerId,
+      questionId: _selectedQuestionId!, 
+      answerText: _correctAns.text,
+      isCorrectOption: _isCorrect,
+          ),
+        );
+      // }
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -126,20 +137,18 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: ${e.toString()}'),
-            backgroundColor: Colors.red,
-          ),
+          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
         );
       }
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    }
-  }
+    } 
+    // finally {
+    //   if (mounted) {
+    //     setState(() {
+    //       _isLoading = false;
+    //     });
+    //   }
+    // }
+  } 
 
   @override
   Widget build(BuildContext context) {
@@ -174,13 +183,12 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       }
                       return null;
                     },
-                  ), 
+                  ),
                   const SizedBox(height: 16),
                   Column(
                     children: List.generate(_choices.length, (index) {
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 12.0),
-
                         //choices
                         child: TextFormField(
                           controller: _choices[index],
@@ -199,10 +207,9 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       );
                     }),
                   ),
+                  const SizedBox(height: 16),
 
-                   const SizedBox(height: 16),
-
-                  //add an answer
+                  //add an the correct answer
                   TextFormField(
                     controller: _correctAns,
                     decoration: const InputDecoration(
@@ -212,49 +219,43 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter an author name';
+                        return 'Please enter the correct answer';
                       }
                       return null;
                     },
                   ),
                   const SizedBox(height: 16),
-                  
+
                   //storyId
-                TextFormField(
-                  initialValue: widget.storyId.toString(),
-                  readOnly: true,
-                  decoration: InputDecoration(
-                    labelText: "StoryId",
-                    prefixIcon: Icon(Icons.badge, color: Colors.blue),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: Colors.grey, width: 3),
-                    ),
-                  ),
-                ),
-                
+                  // TextFormField(
+                  //   initialValue:  _selectedStoryId?.toString() ?? '',
+                  //   readOnly: true,
+                  //   decoration: InputDecoration(
+                  //     labelText: "StoryId",
+                  //     prefixIcon: const Icon(Icons.badge, color: Colors.blue),
+                  //     border: OutlineInputBorder(
+                  //       borderRadius: BorderRadius.circular(12),
+                  //       borderSide: const BorderSide(color: Colors.grey, width: 3),
+                  //     ),
+                  //   ),
+                  // ),
+
                   const SizedBox(height: 32),
                   ElevatedButton(
-                    onPressed:  saveQuestion,
+                    onPressed: saveQuestion,
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       backgroundColor: Colors.blue,
                       foregroundColor: Colors.white,
                     ),
-                    child: _isLoading
-                        ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor:
-                                  AlwaysStoppedAnimation<Color>(Colors.white),
-                            ),
-                          )
-                        : Text(
-                            _isEditing ? 'Update Question' : 'Add Question',
+                    child: 
+                    // _isLoading ?
+                         const SizedBox(
+                           child: Text(
+                            'Add Question',
                             style: const TextStyle(fontSize: 16),
                           ),
+                          )  
                   ),
                 ],
               ),

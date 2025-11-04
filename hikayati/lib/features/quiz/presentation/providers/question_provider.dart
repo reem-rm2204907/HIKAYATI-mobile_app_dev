@@ -13,6 +13,17 @@ class QuestionNotifier extends AsyncNotifier<List<Question>> {
     return await questionRepo.getQuestions();
   }
 
+   Future<void> allQuestion() async {
+    //publishe and not published stories
+    state = const AsyncLoading();
+    try {
+      final stories = await questionRepo.getQuestions();
+      state = AsyncData(stories);
+    } catch (err, st) {
+      state = AsyncError(err, st);
+    }
+  }
+
   Future<void> addQuestion(Question question) async {
     state = const AsyncLoading();
     try {

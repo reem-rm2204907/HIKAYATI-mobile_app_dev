@@ -9,22 +9,22 @@ class QuestionLocalDb implements QuestionRepository {
 
   @override
   Future<void> addQuestion(Question question) async {
-    await _questionDao.addQuestion(question);
+    return await _questionDao.addQuestion(question);
   }
 
   @override
   Future<void> deleteQuestion(Question question) async {
-    await _questionDao.deleteQuestion(question);
+   return await _questionDao.deleteQuestion(question);
   }
 
   @override
   Future<void> editQuestion(Question question) async {
-    await _questionDao.editQuestion(question);
+    return await _questionDao.editQuestion(question);
   }
 
   @override
   Future<List<Question>> getQuestions() async {
-    return await _questionDao.getQuestions();
+   return await _questionDao.getQuestions();
   }
   
   @override

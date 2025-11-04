@@ -65,7 +65,7 @@ class MainScaffold extends StatelessWidget {
           if (index == 0) {
             context.go(AppRouter.storiesPage.path);
           } else {
-            context.go(AppRouter.teacherLogin.path);
+            context.go("/profileScreenPage");
           }
         },
         items: [

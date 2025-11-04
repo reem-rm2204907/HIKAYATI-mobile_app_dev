@@ -51,19 +51,24 @@ class _TeacherStoriesPageState extends ConsumerState<TeacherStoriesPage> {
     if (confirmed == true && context.mounted) {
       try {
         await ref.read(storyNotifierProvider.notifier).deleteStory(story);
-        ScaffoldMessenger.of(context).showSnackBar(
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Story deleted successfully'),
             backgroundColor: Colors.green,
           ),
         );
+        }
+        
       } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error deleting story: ${e.toString()}'),
             backgroundColor: Colors.red,
           ),
         );
+        } 
       }
     }
   }
@@ -186,9 +191,8 @@ class _TeacherStoriesPageState extends ConsumerState<TeacherStoriesPage> {
                                     stories[index].imageUrl?.isNotEmpty == true
                                         ? stories[index].imageUrl!
                                         : 'https://via.placeholder.com/150',
-                                height: 80,
-                                fit: BoxFit.cover
-                              
+                                    height: 80,
+                                    fit: BoxFit.cover,
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
@@ -260,7 +264,7 @@ class _TeacherStoriesPageState extends ConsumerState<TeacherStoriesPage> {
                                   child: InkWell(
                                     onTap: () {
                                       context.push(
-                                        AppRouter.addStory.path,
+                                        AppRouter.editStory.path,
                                         extra: story,
                                       );
                                     },
