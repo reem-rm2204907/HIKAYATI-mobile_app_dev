@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/core/widget/main_scaffold.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
+import 'package:hikayati/features/quiz/presentation/pages/quizesByTeacher.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/pages/add_story_dialog.dart';
 import 'package:hikayati/features/stories/presentation/pages/story_details.dart';
@@ -29,17 +29,15 @@ class AppRouter {
   //   screen: const StoryDetails(),
   // );
 
-  static final studentQuiz = (
-    path: '/learnerQuizPage',
-    name: 'quizForStudent',
-    screen: const QuizPage(role: UserRole.student),
-  );
+  // static final studentQuiz = (
+  //   path: '/learnerQuizPage',
+  //   name: 'quizForStudent',
+  // );
 
-  static final teacherQuiz = (
-    path: '/teacherQuizPage',
-    name: 'createQuiz',
-    screen: const QuizPage(role: UserRole.teacher),
-  );
+  // static final teacherQuiz = (
+  //   path: '/teacherQuizPage',
+  //   name: 'createQuiz',
+  // );
 
   static final teacherLogin = (
     path: '/login',
@@ -58,6 +56,11 @@ class AppRouter {
     screen: const AddStoryDialog(),
   );
 
+  static final quizesByTeacher = (
+    path: '/quizesBuTeacher',
+    name: 'quizesBuTeacher',
+    screen: const Quizesbyteacher(),
+  );
   static final router = GoRouter(
     initialLocation: storiesPage.path,
     routes: [
@@ -85,16 +88,16 @@ class AppRouter {
         ],
       ),
 
-      GoRoute(
-        path: studentQuiz.path,
-        name: studentQuiz.name,
-        builder: (context, state) => studentQuiz.screen,
-      ),
-      GoRoute(
-        path: teacherQuiz.path,
-        name: teacherQuiz.name,
-        builder: (context, state) => teacherQuiz.screen,
-      ),
+      // GoRoute(
+      //   path: studentQuiz.path,
+      //   name: studentQuiz.name,
+      //   builder: (context, state) => studentQuiz.screen,
+      // ),
+      // GoRoute(
+      //   path: teacherQuiz.path,
+      //   name: teacherQuiz.name,
+      //   builder: (context, state) => teacherQuiz.screen,
+      // ),
       GoRoute(
         path: teacherLogin.path,
         name: teacherLogin.name,
@@ -105,6 +108,22 @@ class AppRouter {
         name: teacherSignUp.name,
         builder: (context, state) => teacherSignUp.screen,
       ),
+      GoRoute(
+        path: quizesByTeacher.path,
+        name: quizesByTeacher.name,
+        builder: (context, state) => quizesByTeacher.screen,
+      ),
+      GoRoute(
+        path: '/QuizPage',
+        name: 'createQuiz',
+        builder: (context, state) {
+        final extra = state.extra as Map<String, dynamic>?;
+        final title = extra?['title'] as String?;
+        return QuizPage(
+        title: title ?? 'Quiz',
+            );
+          },
+        ),
       GoRoute(
         name: addStory.name,
         builder: (context, state) => addStory.screen,
@@ -117,6 +136,7 @@ class AppRouter {
           );
         },
       ),
+
       GoRoute(
         path: '/storyDetailsPage',
         name: 'storyDetail',

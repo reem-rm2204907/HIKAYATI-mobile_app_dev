@@ -17,6 +17,7 @@ final questionRepoProvider = FutureProvider<QuestionRepository>((ref) async {
   return QuestionLocalDb(db.questionDao);
 });
 
+
 final answerRepoProvider = FutureProvider<AnswerRepository>((ref) async {
   final db = await ref.watch(databaseProvider.future);
   return AnswerLocalDb(db.answerDao);
