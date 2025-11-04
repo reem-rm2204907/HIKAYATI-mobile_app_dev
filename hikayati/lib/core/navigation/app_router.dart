@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hikayati/core/presentation/pages/profile_screen.dart';
 import 'package:hikayati/core/widget/main_scaffold.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quizesByTeacher.dart';
@@ -51,10 +52,11 @@ class AppRouter {
   );
 
   static final addStory = (
-    path: '/addEditStory',
-    name: 'addEditStoryDialog',
+    path: '/addStory',
+    name: 'addStoryDialog',
     screen: const AddStoryDialog(),
   );
+  static final editStory = (path: '/editStory', name: '/editStoryDialog');
 
   static final quizesByTeacher = (
     path: '/quizesBuTeacher',
@@ -84,6 +86,11 @@ class AppRouter {
             path: teacherStoriesPage.path,
             name: teacherStoriesPage.name,
             builder: (context, state) => teacherStoriesPage.screen,
+          ),
+          GoRoute(
+            path: "/profileScreenPage",
+            name: "Profile",
+            builder: (context, state) => ProfileScreen(),
           ),
         ],
       ),
@@ -117,22 +124,26 @@ class AppRouter {
         path: '/QuizPage',
         name: 'createQuiz',
         builder: (context, state) {
-        final extra = state.extra as Map<String, dynamic>?;
-        final title = extra?['title'] as String?;
-        return QuizPage(
-        title: title ?? 'Quiz',
-            );
-          },
-        ),
+          final extra = state.extra as Map<String, dynamic>?;
+          final title = extra?['title'] as String?;
+          return QuizPage(title: title ?? 'Quiz');
+        },
+      ),
       GoRoute(
         name: addStory.name,
-        builder: (context, state) => addStory.screen,
         path: addStory.path,
         pageBuilder: (context, state) {
-          final story = state.extra as Story?;
+          return MaterialPage(fullscreenDialog: true, child: addStory.screen);
+        },
+      ),
+      GoRoute(
+        name: editStory.name,
+        path: editStory.path,
+        pageBuilder: (context, state) {
+          final story = state.extra as Story;
           return MaterialPage(
             fullscreenDialog: true,
-            child: addStory.screen,
+            child: AddStoryDialog(story: story),
           );
         },
       ),
