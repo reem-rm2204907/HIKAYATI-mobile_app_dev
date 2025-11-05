@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 import 'package:go_router/go_router.dart';
 
@@ -121,7 +122,9 @@ class _StudentStoriesPageState extends ConsumerState<StudentStoriesPage> {
                                     onTap: () {
                                       context.push(
                                         '/storyDetailsPage',
-                                        extra: story,
+                                        extra: {'story': story,
+                                        'role': UserRole.student,
+                                        },
                                       );
                                     },
                                     child: Column(

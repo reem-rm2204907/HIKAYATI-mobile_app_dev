@@ -595,6 +595,16 @@ class _$QuestionDao extends QuestionDao {
   }
 
   @override
+  Future<List<Question>> getQuestionsForQuiz(int quizId) async {
+    return _queryAdapter.queryList('SELECT * FROM questions WHERE quizId=?1',
+        mapper: (Map<String, Object?> row) => Question(
+            questionId: row['questionId'] as int?,
+            quizId: row['quizId'] as int,
+            questionStatement: row['questionStatement'] as String),
+        arguments: [quizId]);
+  }
+
+  @override
   Future<void> addQuestion(Question question) async {
     await _questionInsertionAdapter.insert(question, OnConflictStrategy.abort);
   }

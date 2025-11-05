@@ -1,18 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hikayati/core/domain/enums/user_role.dart';
+import 'package:hikayati/core/navigation/app_router.dart';
+import 'package:hikayati/features/quiz/domain/entities/answer.dart';
+import 'package:hikayati/features/quiz/domain/entities/question.dart';
+import 'package:hikayati/features/quiz/domain/entities/story_quiz.dart';
+import 'package:hikayati/features/quiz/presentation/providers/answer_provider.dart';
+import 'package:hikayati/features/quiz/presentation/providers/question_provider.dart';
+import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 
-class StoryDetails extends StatelessWidget {
+class StoryDetails extends ConsumerWidget {
   final Story story;
+  final UserRole role;
 
-  const StoryDetails({super.key, required this.story});
+  const StoryDetails({super.key, required this.story, required this.role});
   //wait ill change it back later i'm testing something😭
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Story Details",
+          "Story Details: ${role.value}",
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: Colors.blue,
@@ -62,10 +72,83 @@ class StoryDetails extends StatelessWidget {
                   ),
                 ),
               ),
+              // check if quizId != null
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed: () => (role == UserRole.student)
+                      ? _takeQuiz(context,story,ref)
+                      : _editQuiz(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: Text(
+                    (role == UserRole.student) ? "Take Quiz" : "Edit Quiz",
+                    style: TextStyle(
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
       ),
     );
   }
+
+  _takeQuiz(BuildContext context, Story story, WidgetRef ref) async {
+    // if (story.quizId != null) {
+    // }
+    // remove later
+    if (story.quizId == null) {
+      final quiz = StoryQuiz(
+        quizId: 1,
+        storyId:  3 ,
+        title: 'test quiz', 
+        numberOfQuestions: 0
+        );
+      await ref.read(quizNotifierProvider.notifier).uploadQuiz(quiz);
+      final q = Question(
+        questionId: 1,
+        quizId: quiz.quizId!,
+        questionStatement: "What animal is in the hat?",
+      );
+      await ref.read(questionNotifierProvider.notifier).addQuestion(q);
+    
+        await ref
+            .read(answerNotifierProvider.notifier)
+            .addAnswer(
+              Answer(
+                questionId: q.questionId!,
+                answerText: "Dog",
+                isCorrectOption: false,
+              ),
+            );
+        await ref
+            .read(answerNotifierProvider.notifier)
+            .addAnswer(
+              Answer(
+                questionId: q.questionId!,
+                answerText: "Cat",
+                isCorrectOption: true,
+              ),
+            );
+      if (context.mounted) {
+        context.push(
+        AppRouter.studentQuiz.path,
+        extra: quiz
+        );
+      }
+
+    }
+  }
+
+  _editQuiz() {}
 }

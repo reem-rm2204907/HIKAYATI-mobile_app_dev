@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/core/navigation/app_router.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
@@ -227,7 +228,9 @@ class _TeacherStoriesPageState extends ConsumerState<TeacherStoriesPage> {
                                     onTap: () {
                                       context.push(
                                         '/storyDetailsPage',
-                                        extra: story,
+                                        extra: {'story': story,
+                                        'role': UserRole.teacher,
+                                        },
                                       );
                                     },
                                     child: Column(

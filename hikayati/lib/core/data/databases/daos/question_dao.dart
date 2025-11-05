@@ -19,4 +19,7 @@ Future<void> deleteQuestion(Question question);
 
 @Query("SELECT * FROM questions WHERE questionId=:questionId")
 Future<Question?> getQuestionById(int questionId);
+
+@Query("SELECT * FROM questions WHERE quizId=:quizId")
+Future<List<Question>> getQuestionsForQuiz(int quizId);
 }

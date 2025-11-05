@@ -53,6 +53,15 @@ class QuestionNotifier extends AsyncNotifier<List<Question>> {
     }
   }
 
+  Future<List<Question>> getQuestionsForQuiz(int quizId) async {
+    try {
+      return await questionRepo.getQuestionsForQuiz(quizId);
+    } catch (err, stackTrace) {
+      state = AsyncError(err, stackTrace);
+      return [];
+    }
+  }
+
   Future<void> editQuestion(Question question) async {
     state = const AsyncLoading();
     try {

@@ -52,4 +52,9 @@ class StoryRepoLocalDb implements StoryRepository {
   Future<void> publishStory(int id) async {
     return await _storyDao.publishStory(id);
   }
+  
+  @override
+  Future<Story?> getStoryById(int id) async {
+    return await _storyDao.getStoryById(id);
+  }
 }

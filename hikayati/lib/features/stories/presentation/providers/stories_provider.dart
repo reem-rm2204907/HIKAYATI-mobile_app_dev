@@ -107,6 +107,15 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
       state = AsyncError(err, st);
     }
   }
+
+  Future<Story?> getStoryById(int id) async {
+    try {
+      return await storyRepository.getStoryById(id);
+    } catch (err, st) {
+      state = AsyncError(err, st);
+      return null;
+    }
+  }
 }
 
 final storyNotifierProvider =

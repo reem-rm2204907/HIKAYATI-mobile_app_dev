@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/core/presentation/pages/profile_screen.dart';
 import 'package:hikayati/core/widget/main_scaffold.dart';
+import 'package:hikayati/features/quiz/domain/entities/story_quiz.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quizesByTeacher.dart';
+import 'package:hikayati/features/quiz/presentation/pages/students_quiz_page.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/pages/add_story_dialog.dart';
 import 'package:hikayati/features/stories/presentation/pages/story_details.dart';
@@ -30,10 +33,10 @@ class AppRouter {
   //   screen: const StoryDetails(),
   // );
 
-  // static final studentQuiz = (
-  //   path: '/learnerQuizPage',
-  //   name: 'quizForStudent',
-  // );
+  static final studentQuiz = (
+    path: '/learnerQuizPage',
+    name: 'quizForStudent',
+  );
 
   // static final teacherQuiz = (
   //   path: '/teacherQuizPage',
@@ -60,7 +63,7 @@ class AppRouter {
 
 
   static final router = GoRouter(
-    initialLocation: '/quizesByTeacher',
+    initialLocation: storiesPage.path,
     routes: [
       ShellRoute(
         builder: (context, state, child) {
@@ -91,11 +94,14 @@ class AppRouter {
         ],
       ),
 
-      // GoRoute(
-      //   path: studentQuiz.path,
-      //   name: studentQuiz.name,
-      //   builder: (context, state) => studentQuiz.screen,
-      // ),
+      GoRoute(
+        path: studentQuiz.path,
+        name: studentQuiz.name,
+        builder: (context, state) {
+          final quiz = state.extra as StoryQuiz;
+          return StudentsQuizPage(quiz: quiz);
+        },
+      ),
       // GoRoute(
       //   path: teacherQuiz.path,
       //   name: teacherQuiz.name,
@@ -171,8 +177,10 @@ class AppRouter {
         name: 'storyDetail',
 
         builder: (context, state) {
-          final story = state.extra as Story;
-          return StoryDetails(story: story);
+          final extra  = state.extra as Map<String, dynamic>;
+          final story = extra['story'] as Story;
+          final role = extra['role'] as UserRole;
+          return StoryDetails(story: story, role: role,);
         },
       ),
     ],
