@@ -9,7 +9,7 @@ abstract class QuizDao {
   Future<void> saveQuiz(StoryQuiz quiz);
 
   @insert
-  Future<void> uploadQuiz(StoryQuiz quiz);
+  Future<int> uploadQuiz(StoryQuiz quiz);
 
   @Query('SELECT * FROM StoryQuiz')
   Future<List<StoryQuiz>> getQuizes();

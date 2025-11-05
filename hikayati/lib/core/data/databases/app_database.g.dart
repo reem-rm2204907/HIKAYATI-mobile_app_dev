@@ -90,7 +90,7 @@ class _$AppDatabase extends AppDatabase {
     Callback? callback,
   ]) async {
     final databaseOptions = sqflite.OpenDatabaseOptions(
-      version: 4,
+      version: 3,
       onConfigure: (database) async {
         await database.execute('PRAGMA foreign_keys = ON');
         await callback?.onConfigure?.call(database);
@@ -525,8 +525,9 @@ class _$QuizDao extends QuizDao {
   }
 
   @override
-  Future<void> uploadQuiz(StoryQuiz quiz) async {
-    await _storyQuizInsertionAdapter.insert(quiz, OnConflictStrategy.abort);
+  Future<int> uploadQuiz(StoryQuiz quiz) {
+    return _storyQuizInsertionAdapter.insertAndReturnId(
+        quiz, OnConflictStrategy.abort);
   }
 
   @override
