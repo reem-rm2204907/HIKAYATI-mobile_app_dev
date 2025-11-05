@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:hikayati/core/data/databases/daos/answer_dao.dart';
 import 'package:hikayati/core/data/databases/daos/question_dao.dart';
 import 'package:hikayati/core/data/databases/daos/quiz_dao.dart';
+import 'package:hikayati/core/data/databases/daos/section_dao.dart';
 import 'package:hikayati/core/data/databases/daos/story_dao.dart';
 import 'package:hikayati/core/data/databases/daos/teacher_dao.dart';
 import 'package:hikayati/features/quiz/domain/entities/answer.dart';
@@ -21,4 +22,5 @@ abstract class AppDatabase extends FloorDatabase {
   QuizDao get quizDao;
   QuestionDao get questionDao;
   AnswerDao get answerDao;
+  SectionDao get sectionDao;
 }
