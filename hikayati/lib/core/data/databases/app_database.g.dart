@@ -82,13 +82,15 @@ class _$AppDatabase extends AppDatabase {
 
   AnswerDao? _answerDaoInstance;
 
+  SectionDao? _sectionDaoInstance;
+
   Future<sqflite.Database> open(
     String path,
     List<Migration> migrations, [
     Callback? callback,
   ]) async {
     final databaseOptions = sqflite.OpenDatabaseOptions(
-      version: 3,
+      version: 4,
       onConfigure: (database) async {
         await database.execute('PRAGMA foreign_keys = ON');
         await callback?.onConfigure?.call(database);
@@ -113,6 +115,8 @@ class _$AppDatabase extends AppDatabase {
             'CREATE TABLE IF NOT EXISTS `questions` (`questionId` INTEGER PRIMARY KEY AUTOINCREMENT, `quizId` INTEGER NOT NULL, `questionStatement` TEXT NOT NULL, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`quizId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Answers` (`answerId` INTEGER PRIMARY KEY AUTOINCREMENT, `questionId` INTEGER NOT NULL, `answerText` TEXT NOT NULL, `isCorrectOption` INTEGER NOT NULL, FOREIGN KEY (`questionId`) REFERENCES `questions` (`questionId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `storySections` (`sectionId` INTEGER PRIMARY KEY AUTOINCREMENT, `storyId` INTEGER NOT NULL, `imageUrl` TEXT, `text` TEXT NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -143,6 +147,11 @@ class _$AppDatabase extends AppDatabase {
   @override
   AnswerDao get answerDao {
     return _answerDaoInstance ??= _$AnswerDao(database, changeListener);
+  }
+
+  @override
+  SectionDao get sectionDao {
+    return _sectionDaoInstance ??= _$SectionDao(database, changeListener);
   }
 }
 
@@ -687,5 +696,81 @@ class _$AnswerDao extends AnswerDao {
   @override
   Future<void> updateAnswer(Answer answer) async {
     await _answerUpdateAdapter.update(answer, OnConflictStrategy.abort);
+  }
+}
+
+class _$SectionDao extends SectionDao {
+  _$SectionDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _storySectionInsertionAdapter = InsertionAdapter(
+            database,
+            'storySections',
+            (StorySection item) => <String, Object?>{
+                  'sectionId': item.sectionId,
+                  'storyId': item.storyId,
+                  'imageUrl': item.imageUrl,
+                  'text': item.text
+                }),
+        _storySectionUpdateAdapter = UpdateAdapter(
+            database,
+            'storySections',
+            ['sectionId'],
+            (StorySection item) => <String, Object?>{
+                  'sectionId': item.sectionId,
+                  'storyId': item.storyId,
+                  'imageUrl': item.imageUrl,
+                  'text': item.text
+                }),
+        _storySectionDeletionAdapter = DeletionAdapter(
+            database,
+            'storySections',
+            ['sectionId'],
+            (StorySection item) => <String, Object?>{
+                  'sectionId': item.sectionId,
+                  'storyId': item.storyId,
+                  'imageUrl': item.imageUrl,
+                  'text': item.text
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<StorySection> _storySectionInsertionAdapter;
+
+  final UpdateAdapter<StorySection> _storySectionUpdateAdapter;
+
+  final DeletionAdapter<StorySection> _storySectionDeletionAdapter;
+
+  @override
+  Future<List<StorySection>> getSectionsByStoryId(int storyId) async {
+    return _queryAdapter.queryList(
+        'SELECT * FROM storySections WHERE storyId = ?1',
+        mapper: (Map<String, Object?> row) => StorySection(
+            sectionId: row['sectionId'] as int?,
+            storyId: row['storyId'] as int,
+            imageUrl: row['imageUrl'] as String?,
+            text: row['text'] as String),
+        arguments: [storyId]);
+  }
+
+  @override
+  Future<void> addSection(StorySection section) async {
+    await _storySectionInsertionAdapter.insert(
+        section, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> updateSection(StorySection section) async {
+    await _storySectionUpdateAdapter.update(section, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> deleteSection(StorySection section) async {
+    await _storySectionDeletionAdapter.delete(section);
   }
 }
