@@ -30,11 +30,10 @@ class _StudentsQuizPageState extends ConsumerState<StudentsQuizPage> {
       final questions = await ref
           .read(questionNotifierProvider.notifier)
           .getQuestionsForQuiz(widget.quiz!.quizId!);
-
       questions.forEach((question) async {
         _answersMap[question] = await ref
             .read(answerNotifierProvider.notifier)
-            .getAnswersForQuestion(question.questionId!);
+            .getAnswersList(question.questionId!);
       });
       if (!mounted) return;
       setState(() {
@@ -92,7 +91,6 @@ class _StudentsQuizPageState extends ConsumerState<StudentsQuizPage> {
             children: [
               SizedBox(
                 width: double.infinity,
-                //height: 50,
                 child: Card(
                   margin: EdgeInsets.all(8.0),
                   child: Padding(

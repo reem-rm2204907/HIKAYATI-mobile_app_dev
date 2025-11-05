@@ -11,16 +11,15 @@ class AnswerNotifier extends AsyncNotifier<List<Answer>> {
     return [];
   }
 
-  Future<List<Answer>> getAnswersForQuestion(int questionId) async {
+  Future<void> getAnswersForQuestion(int questionId) async {
+    state = const AsyncLoading();
     try {
       final questionAnswers = await answerRepo.getAnswersForQuestion(
         questionId,
       );
-      return questionAnswers;
-
+      state = AsyncData(questionAnswers);
     } catch (err, stackTrace) {
       state = AsyncError(err, stackTrace);
-      return [];
     }
   }
 
@@ -54,6 +53,19 @@ class AnswerNotifier extends AsyncNotifier<List<Answer>> {
       );
     } catch (err, stackTrace) {
       state = AsyncError(err, stackTrace);
+    }
+  }
+  
+  Future<List<Answer>> getAnswersList(int questionId) async {
+    //state = const AsyncLoading();
+    try {
+      return await answerRepo.getAnswersForQuestion(
+        questionId,
+      );
+      //state = AsyncData(questionAnswers);
+    } catch (err, stackTrace) {
+      state = AsyncError(err, stackTrace);
+      return [];
     }
   }
 }
