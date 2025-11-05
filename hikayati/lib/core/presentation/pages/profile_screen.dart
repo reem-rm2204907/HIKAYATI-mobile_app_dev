@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
+import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 import 'package:hikayati/features/teacher/presentation/providers/current_logged_in_teacher_provider.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -46,8 +47,13 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ),
           ),
+          teacherInfoCard(teacherUser!)
         ],
       ),
     );
+  }
+
+  Widget teacherInfoCard(Teacher teacher){
+    return Card();
   }
 }
