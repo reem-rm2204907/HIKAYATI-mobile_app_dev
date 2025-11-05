@@ -46,7 +46,7 @@ class MainScaffold extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               onTap: () {
-                Navigator.pop(context);
+                context.pop();
                 context.go(AppRouter.storiesPage.path);
               },
             ),
@@ -57,7 +57,7 @@ class MainScaffold extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               onTap: () {
-                Navigator.pop(context);
+                context.pop();
                 context.go(AppRouter.teacherLogin.path);
               },
             ),
@@ -68,7 +68,7 @@ class MainScaffold extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               onTap: () {
-                Navigator.pop(context);
+                context.pop();
               },
             ),
             ListTile(
@@ -78,7 +78,7 @@ class MainScaffold extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               onTap: () {
-                Navigator.pop(context);
+                context.pop();
                 context.go("/profileScreenPage");
               },
             ),
