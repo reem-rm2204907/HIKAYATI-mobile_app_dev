@@ -11,15 +11,16 @@ class AnswerNotifier extends AsyncNotifier<List<Answer>> {
     return [];
   }
 
-  Future<void> getAnswersForQuestion(int questionId) async {
-    state = const AsyncLoading();
+  Future<List<Answer>> getAnswersForQuestion(int questionId) async {
     try {
       final questionAnswers = await answerRepo.getAnswersForQuestion(
         questionId,
       );
-      state = AsyncData(questionAnswers);
+      return questionAnswers;
+
     } catch (err, stackTrace) {
       state = AsyncError(err, stackTrace);
+      return [];
     }
   }
 

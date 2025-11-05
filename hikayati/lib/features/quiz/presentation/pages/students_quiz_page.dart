@@ -22,7 +22,7 @@ class _StudentsQuizPageState extends ConsumerState<StudentsQuizPage> {
   List<Question> _questions = [];
   StoryQuiz? _quiz;
   bool _isLoading = true;
-  String? _selectedAns;
+  final Map<Question, List<Answer>> _answersMap = {};
   Future<void> _getData() async {
     if (widget.quiz != null) {
       final story = await ref
@@ -31,6 +31,12 @@ class _StudentsQuizPageState extends ConsumerState<StudentsQuizPage> {
       final questions = await ref
           .read(questionNotifierProvider.notifier)
           .getQuestionsForQuiz(widget.quiz!.quizId!);
+
+      questions.forEach((question) async {
+        _answersMap[question] = await ref
+            .read(answerNotifierProvider.notifier)
+            .getAnswersForQuestion(question.questionId!);
+      });
       if (!mounted) return;
       setState(() {
         _story = story;
@@ -75,35 +81,102 @@ class _StudentsQuizPageState extends ConsumerState<StudentsQuizPage> {
     }
     return Scaffold(
       appBar: AppBar(title: Text("${_story!.title} Quiz"), centerTitle: true),
-      body: Column(
-        children: [
-          Center(child: Text("Student Quiz Page")),
-          Text("Quiz: ${_quiz!.title} "),
-          Text("Question: ${_questions[0].questionStatement}"),
-          RadioGroup<String>(
-            groupValue: _selectedAns,
-            onChanged: (value) => setState(() {
-              _selectedAns = value;
-            }),
-            child: Column(
-              children: [
-                ListTile(
-                  leading: Radio<String>(value: "A"),
-                  title: Text("A"),
+      body: ListView.builder(
+        itemCount: _questions.length,
+        itemBuilder: (context, index) {
+          final question = _questions[index];
+          final answers = _answersMap[question] ?? [];
+          String? selectedAns;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            spacing: 3,
+            children: [
+              SizedBox(
+                width: double.infinity,
+                //height: 50,
+                child: Card(
+                  margin: EdgeInsets.all(8.0),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Text(
+                      question.questionStatement,
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blue,
+                      ),
+                    ),
+                  ),
                 ),
-                ListTile(
-                  leading: Radio<String>(value: "B"),
-                  title: Text("B"),
+              ),
+              Card(
+                margin: EdgeInsets.all(8),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: RadioGroup<String>(
+                    groupValue: selectedAns,
+                    onChanged: (value) => setState(() {
+                      selectedAns = value;
+                    }),
+                    child: Column(
+                      children: answers
+                          .map(
+                            (answer) => ListTile(
+                              onTap: () => selectedAns = answer.answerText,
+                              leading: Radio<String>(
+                                activeColor: Colors.blue,
+                                value: answer.answerText,
+                              ),
+                              title: Text(
+                                answer.answerText,
+                                style: TextStyle(
+                                  fontSize: 23,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              textColor: Colors.blue,
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ),
                 ),
-                ListTile(
-                  leading: Radio<String>(value: "C"),
-                  title: Text("C"),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    onPressed: () =>
+                        _submitAnswer(question, answers, selectedAns),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: Text(
+                      "Submit Answer",
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
                 ),
-              ],
-            ),
-          ),
-        ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }
+
+  void _submitAnswer(
+    Question question,
+    List<Answer> answers,
+    String? selectedAns,
+  ) {}
 }
