@@ -33,26 +33,53 @@ class MainScaffold extends StatelessWidget {
                   'Hikayati Menu',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 20,
+                    fontSize: 25,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
             ),
             ListTile(
-              leading: Icon(Icons.home),
-              title: const Text('Home'),
+              leading: Icon(Icons.home, color: Colors.blue),
+              title: const Text(
+                'Home',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
               onTap: () {
                 Navigator.pop(context);
                 context.go(AppRouter.storiesPage.path);
               },
             ),
             ListTile(
-              leading: Icon(Icons.lock),
-              title: const Text('Teacher Login'),
+              leading: Icon(Icons.lock, color: Colors.blue),
+              title: const Text(
+                'Teacher Login',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
               onTap: () {
                 Navigator.pop(context);
                 context.go(AppRouter.teacherLogin.path);
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.settings, color: Colors.blue),
+              title: const Text(
+                'Settings',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.person, color: Colors.blue),
+              title: const Text(
+                'Profile',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              onTap: () {
+                Navigator.pop(context);
+                context.go("/profileScreenPage");
               },
             ),
           ],

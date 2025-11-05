@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/core/presentation/pages/profile_screen.dart';
-import 'package:hikayati/core/widget/main_scaffold.dart';
+import 'package:hikayati/core/presentation/widget/main_scaffold.dart';
 import 'package:hikayati/features/quiz/domain/entities/story_quiz.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quizesByTeacher.dart';
