@@ -1,5 +1,4 @@
 import 'package:hikayati/features/stories/domain/entities/story.dart';
-import 'package:hikayati/features/stories/domain/entities/story_section.dart';
 
 abstract class StoryRepository {
   Future<void> editStory(Story story);
