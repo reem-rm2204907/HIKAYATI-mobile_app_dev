@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/widgets.dart';
 import 'package:hikayati/features/quiz/domain/contracts/quiz_repository.dart';
 import 'package:hikayati/features/quiz/domain/entities/story_quiz.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,7 +14,7 @@ class QuizNotifier extends AsyncNotifier<List<StoryQuiz>> {
     return await quizRepository.getQuizes();
   }
 
-   Future<void> saveQuiz(StoryQuiz quiz) async{
+  Future<void> saveQuiz(StoryQuiz quiz) async {
     state = const AsyncLoading();
     try {
       await quizRepository.saveQuiz(quiz);
@@ -22,17 +23,19 @@ class QuizNotifier extends AsyncNotifier<List<StoryQuiz>> {
       state = AsyncError(err, stackTrace);
     }
   }
-  
-  Future<void> uploadQuiz(StoryQuiz quiz) async {
-       state = const AsyncLoading();
+
+  Future<int> uploadQuiz(StoryQuiz quiz) async {
+    state = const AsyncLoading();
     try {
-      await quizRepository.uploadQuiz(quiz);
+      final id = await quizRepository.uploadQuiz(quiz);
       state = AsyncData(await quizRepository.getQuizes());
+      return id;
     } catch (err, stackTrace) {
       state = AsyncError(err, stackTrace);
+      debugPrint(err.toString());
+      return -1;
     }
   }
-  
 }
 
 final quizNotifierProvider =

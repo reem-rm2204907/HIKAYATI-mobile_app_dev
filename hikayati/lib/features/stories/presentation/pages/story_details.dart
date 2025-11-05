@@ -14,7 +14,7 @@ import 'package:hikayati/features/stories/domain/entities/story.dart';
 class StoryDetails extends ConsumerWidget {
   final Story story;
   final UserRole role;
-  bool firstTest = true;
+  bool firstTest = false;
 
   StoryDetails({super.key, required this.story, required this.role});
   //wait ill change it back later i'm testing something😭
@@ -79,8 +79,8 @@ class StoryDetails extends ConsumerWidget {
                 height: 50,
                 child: ElevatedButton(
                   onPressed: () => (role == UserRole.student)
-                      ? _takeQuiz(context, story, ref)
-                      : _editQuiz(),
+                      ? _takeQuiz(context, ref)
+                      : _editQuiz(context, ref),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
                     shape: RoundedRectangleBorder(
@@ -104,7 +104,7 @@ class StoryDetails extends ConsumerWidget {
     );
   }
 
-  _takeQuiz(BuildContext context, Story story, WidgetRef ref) async {
+  _takeQuiz(BuildContext context, WidgetRef ref) async {
     // if (story.quizId != null) {
     // }
     // remove later
@@ -150,7 +150,23 @@ class StoryDetails extends ConsumerWidget {
     }
   }
 
-  _editQuiz() {
-    
+  _editQuiz(BuildContext context, WidgetRef ref) async {
+    if (story.quizId == null) {
+      // create new quiz
+      final quiz = StoryQuiz(storyId: story.storyId!, title: story.title);
+      final quizId = await ref
+          .read(quizNotifierProvider.notifier)
+          .uploadQuiz(quiz);
+      if (context.mounted) {
+        context.push(
+          '/quizesByTeacher',
+          extra: {
+            'quizId': quizId,
+            'storyId': quiz.storyId,
+            'title': story.title,
+          },
+        );
+      }
+    }
   }
 }
