@@ -58,7 +58,7 @@ class MainScaffold extends StatelessWidget {
               ),
               onTap: () {
                 context.pop();
-                context.go(AppRouter.teacherLogin.path);
+                context.push(AppRouter.teacherLogin.path);
               },
             ),
             ListTile(
@@ -68,7 +68,7 @@ class MainScaffold extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               onTap: () {
-                context.pop();
+                context.pop();//add settings screen
               },
             ),
             ListTile(
@@ -79,7 +79,7 @@ class MainScaffold extends StatelessWidget {
               ),
               onTap: () {
                 context.pop();
-                context.go("/profileScreenPage");
+                context.push("/profileScreenPage");
               },
             ),
           ],

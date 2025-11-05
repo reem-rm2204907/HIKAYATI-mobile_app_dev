@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
+import 'package:hikayati/core/navigation/app_router.dart';
 import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 import 'package:hikayati/features/teacher/presentation/providers/current_logged_in_teacher_provider.dart';
 
@@ -47,7 +49,22 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ),
           ),
+          SizedBox(height: 10,),
+          if (userRole == UserRole.teacher)
+            ElevatedButton.icon(
+              onPressed: () {},
+              label: const Text("Edit Profile"),
+              icon: const Icon(Icons.edit),
+            ),
           if (userRole == UserRole.teacher) teacherInfoCard(teacherUser!),
+          if (userRole == UserRole.teacher)
+            TextButton.icon(
+              onPressed: () {
+                context.go(AppRouter.storiesPage.path);
+              },
+              icon: Icon(Icons.logout, color: Colors.red),
+              label: const Text("Logout", style: TextStyle(color: Colors.red)),
+            ),
         ],
       ),
     );
@@ -96,7 +113,7 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ],
           ),
-           Row(
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
@@ -120,7 +137,7 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ],
           ),
-           Row(
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
@@ -144,7 +161,7 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ],
           ),
-           Row(
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
