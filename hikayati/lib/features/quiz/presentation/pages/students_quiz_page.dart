@@ -5,7 +5,6 @@ import 'package:hikayati/features/quiz/domain/entities/question.dart';
 import 'package:hikayati/features/quiz/domain/entities/story_quiz.dart';
 import 'package:hikayati/features/quiz/presentation/providers/answer_provider.dart';
 import 'package:hikayati/features/quiz/presentation/providers/question_provider.dart';
-import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 

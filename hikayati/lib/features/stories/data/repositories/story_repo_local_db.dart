@@ -1,9 +1,7 @@
-import 'package:flutter/cupertino.dart';
-import 'package:hikayati/core/data/databases/daos/section_dao.dart';
+
 import 'package:hikayati/core/data/databases/daos/story_dao.dart';
 import 'package:hikayati/features/stories/domain/contracts/story_repository.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
-import 'package:hikayati/features/stories/domain/entities/story_section.dart';
 
 class StoryRepoLocalDb implements StoryRepository {
   final StoryDao _storyDao;
