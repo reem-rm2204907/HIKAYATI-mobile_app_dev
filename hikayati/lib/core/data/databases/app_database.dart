@@ -9,13 +9,14 @@ import 'package:hikayati/features/quiz/domain/entities/answer.dart';
 import 'package:hikayati/features/quiz/domain/entities/question.dart';
 import 'package:hikayati/features/quiz/domain/entities/story_quiz.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
+import 'package:hikayati/features/stories/domain/entities/story_section.dart';
 import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 import 'package:sqflite/sqflite.dart' as sqflite;
 import 'package:floor/floor.dart';
 
 part 'app_database.g.dart'; // Generated code
 
-@Database(version: 3, entities: [Story, StoryQuiz, Teacher, Question, Answer])
+@Database(version: 4, entities: [Story, StoryQuiz, Teacher, Question, Answer, StorySection] )
 abstract class AppDatabase extends FloorDatabase {
   TeacherDao get teacherDao;
   StoryDao get storyDao;
