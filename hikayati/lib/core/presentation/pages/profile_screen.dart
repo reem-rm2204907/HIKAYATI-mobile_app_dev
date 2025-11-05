@@ -10,9 +10,9 @@ class ProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final teacherUser = ref.watch(currentLoggedTeacherProvider);
     final userRole = teacherUser != null ? UserRole.teacher : UserRole.student;
-    return Scaffold(
-      appBar: AppBar(title: Text("Profile"), backgroundColor: Colors.blue, centerTitle: true,),
-
-    );
-  }
+   return Padding(padding: const EdgeInsets.all(13), child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+    SizedBox(height: 15,),
+    CircleAvatar(radius: 45, backgroundColor: Colors.blue.shade300,child: const Icon(Icons.person, size: 60,color: Colors.white,),)
+   ],),);
+}
 }
