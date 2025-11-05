@@ -14,8 +14,9 @@ import 'package:hikayati/features/stories/domain/entities/story.dart';
 class StoryDetails extends ConsumerWidget {
   final Story story;
   final UserRole role;
+  bool firstTest = true;
 
-  const StoryDetails({super.key, required this.story, required this.role});
+  StoryDetails({super.key, required this.story, required this.role});
   //wait ill change it back later i'm testing something😭
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -78,7 +79,7 @@ class StoryDetails extends ConsumerWidget {
                 height: 50,
                 child: ElevatedButton(
                   onPressed: () => (role == UserRole.student)
-                      ? _takeQuiz(context,story,ref)
+                      ? _takeQuiz(context, story, ref)
                       : _editQuiz(),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
@@ -107,13 +108,13 @@ class StoryDetails extends ConsumerWidget {
     // if (story.quizId != null) {
     // }
     // remove later
-    if (story.quizId == null) {
+    if (firstTest) {
       final quiz = StoryQuiz(
         quizId: 1,
-        storyId:  3 ,
-        title: 'test quiz', 
-        numberOfQuestions: 0
-        );
+        storyId: 1,
+        title: 'test quiz',
+        numberOfQuestions: 0,
+      );
       await ref.read(quizNotifierProvider.notifier).uploadQuiz(quiz);
       final q = Question(
         questionId: 1,
@@ -121,32 +122,31 @@ class StoryDetails extends ConsumerWidget {
         questionStatement: "What animal is in the hat?",
       );
       await ref.read(questionNotifierProvider.notifier).addQuestion(q);
-    
-        await ref
-            .read(answerNotifierProvider.notifier)
-            .addAnswer(
-              Answer(
-                questionId: q.questionId!,
-                answerText: "Dog",
-                isCorrectOption: false,
-              ),
-            );
-        await ref
-            .read(answerNotifierProvider.notifier)
-            .addAnswer(
-              Answer(
-                questionId: q.questionId!,
-                answerText: "Cat",
-                isCorrectOption: true,
-              ),
-            );
-      if (context.mounted) {
-        context.push(
-        AppRouter.studentQuiz.path,
-        extra: quiz
-        );
-      }
 
+      await ref
+          .read(answerNotifierProvider.notifier)
+          .addAnswer(
+            Answer(
+              answerId: 1,
+              questionId: q.questionId!,
+              answerText: "Dog",
+              isCorrectOption: false,
+            ),
+          );
+      await ref
+          .read(answerNotifierProvider.notifier)
+          .addAnswer(
+            Answer(
+              answerId: 2,
+              questionId: q.questionId!,
+              answerText: "Cat",
+              isCorrectOption: true,
+            ),
+          );
+      firstTest = false;
+      if (context.mounted) {
+        context.push(AppRouter.studentQuiz.path, extra: quiz);
+      }
     }
   }
 

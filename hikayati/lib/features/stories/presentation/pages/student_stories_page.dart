@@ -69,6 +69,7 @@ class _StudentStoriesPageState extends ConsumerState<StudentStoriesPage> {
                   itemCount: stories.length,
                   itemBuilder: (context, index) {
                     final story = stories[index];
+                    debugPrint("Id: ${story.storyId}");
                     return Card(
                       elevation: 4,
                       shape: RoundedRectangleBorder(
