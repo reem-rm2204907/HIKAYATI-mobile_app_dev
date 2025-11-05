@@ -22,6 +22,9 @@ class _StudentsQuizPageState extends ConsumerState<StudentsQuizPage> {
   StoryQuiz? _quiz;
   bool _isLoading = true;
   final Map<Question, List<Answer>> _answersMap = {};
+  String? selectedAns;
+  bool _isCorrect = false;
+  bool _submitted = false;
   Future<void> _getData() async {
     if (widget.quiz != null) {
       final story = await ref
@@ -84,7 +87,7 @@ class _StudentsQuizPageState extends ConsumerState<StudentsQuizPage> {
         itemBuilder: (context, index) {
           final question = _questions[index];
           final answers = _answersMap[question] ?? [];
-          String? selectedAns;
+
           return Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             spacing: 3,
@@ -93,60 +96,83 @@ class _StudentsQuizPageState extends ConsumerState<StudentsQuizPage> {
                 width: double.infinity,
                 child: Card(
                   margin: EdgeInsets.all(8.0),
+                  color: Colors.white,
+                  elevation: 15.0,
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
-                    child: Text(
-                      question.questionStatement,
-                      style: TextStyle(
-                        fontSize: 25,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.blue,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Card(
-                margin: EdgeInsets.all(8),
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: RadioGroup<String>(
-                    groupValue: selectedAns,
-                    onChanged: (value) => setState(() {
-                      selectedAns = value;
-                    }),
                     child: Column(
-                      children: answers
-                          .map(
-                            (answer) => ListTile(
-                              onTap: () => selectedAns = answer.answerText,
-                              leading: Radio<String>(
-                                activeColor: Colors.blue,
-                                value: answer.answerText,
-                              ),
-                              title: Text(
-                                answer.answerText,
-                                style: TextStyle(
-                                  fontSize: 23,
-                                  fontWeight: FontWeight.bold,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Q${index + 1}: ${question.questionStatement}",
+                          style: TextStyle(
+                            fontSize: 25,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 20),
+                        ...answers.map(
+                          (answer) => InkWell(
+                            onTap: () {
+                              setState(() {
+                                selectedAns = answer.answerText;
+                              });
+                            },
+                            child: SizedBox(
+                              width: double.infinity,
+                              child: Card(
+                                margin: EdgeInsets.all(8.0),
+                                color: (selectedAns == answer.answerText)
+                                    ? Colors.blue
+                                    : Colors.white,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: Text(
+                                    answer.answerText,
+                                    style: TextStyle(
+                                      color: (selectedAns == answer.answerText)
+                                          ? Colors.white
+                                          : Colors.black,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 25,
+                                    ),
+                                  ),
                                 ),
                               ),
-                              textColor: Colors.blue,
                             ),
-                          )
-                          .toList(),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
+
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: SizedBox(
                   width: double.infinity,
                   height: 50,
                   child: ElevatedButton(
-                    onPressed: () =>
-                        _submitAnswer(question, answers, selectedAns),
+                    onPressed: () {
+                      if (selectedAns == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text("please select an answer"),
+                            backgroundColor: Colors.red,
+                            duration: Durations.long1,
+                          ),
+                        );
+                      } else {
+                        _submitted = true;
+                        _isCorrect =
+                            answers
+                                .firstWhere((answer) => answer.isCorrectOption)
+                                .answerText ==
+                            selectedAns;
+                        setState(() {});
+                      }
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue,
                       shape: RoundedRectangleBorder(
@@ -164,16 +190,20 @@ class _StudentsQuizPageState extends ConsumerState<StudentsQuizPage> {
                   ),
                 ),
               ),
+              if (_isCorrect && _submitted)
+                Text(
+                  "your answer is correct",
+                  style: TextStyle(color: Colors.green, fontSize: 18),
+                ),
+              if (!_isCorrect && _submitted)
+                Text(
+                  "your answer is incorrect",
+                  style: TextStyle(color: Colors.red, fontSize: 18),
+                ),
             ],
           );
         },
       ),
     );
   }
-
-  void _submitAnswer(
-    Question question,
-    List<Answer> answers,
-    String? selectedAns,
-  ) {}
 }

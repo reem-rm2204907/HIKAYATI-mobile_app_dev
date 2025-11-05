@@ -150,5 +150,7 @@ class StoryDetails extends ConsumerWidget {
     }
   }
 
-  _editQuiz() {}
+  _editQuiz() {
+    
+  }
 }
