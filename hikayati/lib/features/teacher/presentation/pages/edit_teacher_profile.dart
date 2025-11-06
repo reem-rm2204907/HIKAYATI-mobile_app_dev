@@ -39,7 +39,14 @@ class _EditTeacherProfileScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Edit Profile", style: TextStyle(color: Colors.white)), centerTitle: true, backgroundColor: Colors.blue,),
+      appBar: AppBar(
+        title: const Text(
+          "Edit Profile",
+          style: TextStyle(color: Colors.white),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.blue,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -75,8 +82,45 @@ class _EditTeacherProfileScreenState
             ),
             const SizedBox(height: 32),
             ElevatedButton(
-              onPressed: () {
-                //ref.read(teacherNotifierProvider.notifier).updateTeacher(teacher);
+              onPressed: () async {
+                final name = _nameController.text.trim();
+                final email = _emailController.text.trim();
+                final department = _departmentController.text.trim();
+
+                if (name.isEmpty || email.isEmpty || department.isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text("All fields must be filled to be updated."),
+                    ),
+                  );
+                  return;
+                }
+                if (email != widget.teacher.email) {
+                  final existing = await ref
+                      .read(teacherNotifierProvider.notifier)
+                      .getTeacherByEmail(email);
+
+                  if (existing != null) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text("Email already in use.")),
+                    );
+                    return;
+                  }
+                }
+                final updatedTeacher = widget.teacher.copyWith(
+                  name: name,
+                  email: email,
+                  department: department,
+                );
+                await ref
+                    .read(teacherNotifierProvider.notifier)
+                    .updateTeacher(updatedTeacher);
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text("Updated successfully!")),
+                );
+
+                Navigator.pop(context);
               },
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 50),

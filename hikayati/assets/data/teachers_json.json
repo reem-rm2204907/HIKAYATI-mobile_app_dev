@@ -1,0 +1,30 @@
+[
+    {
+        "teacherId": 1,
+        "name": "Reem Mohammed",
+        "email": "Reem@gmail.com",
+        "department": "Computer Engineering",
+        "password": "Reem1234"
+    },
+    {
+        "teacherId": 2,
+        "name": "Latifa AlEmadi",
+        "email": "latifa@gmail.com",
+        "department": "Computer Engineering",
+        "password": "Latifa123"
+    },
+    {
+        "teacherId": 3,
+        "name": "Sara Namshan",
+        "email": "sara@gmail.com",
+        "department": "Computer Engineering",
+        "password": "sara1234"
+    },
+    {
+        "teacherId": 4,
+        "name": "Safia",
+        "email": "safia@gmail.com",
+        "department": "Computer Engineering",
+        "password": "safia1234"
+    }
+]
