@@ -212,7 +212,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                           : const Icon(Icons.image_not_supported),
                       title: Text(section.text),
                       trailing: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
                             icon: const Icon(
