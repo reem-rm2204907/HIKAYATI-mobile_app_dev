@@ -43,11 +43,11 @@ class Quizesbyteacher extends ConsumerWidget {
           }
           return ListView.builder(
             itemCount: questions.length,
-            itemBuilder: (context, i) {
-              final q = questions[i];
+            itemBuilder: (context, index) {
+              final q = questions[index];
               final qId = q.questionId!;
-              answersAsync.getAnswersForQuestion(qId);
-              final answersState = ref.watch(answerNotifierProvider);
+              final ans=answersAsync.getAnswersForQuestion(qId);
+              
               return Card(
                 child: Padding(
                   padding: const EdgeInsets.all(12),
@@ -56,17 +56,8 @@ class Quizesbyteacher extends ConsumerWidget {
                     children: [
                       Text(q.questionStatement, style: const TextStyle(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 5),
-                      answersState.when(
-                        loading: () => const Text("Loading answers..."),
-                        error: (e, _) => Text("Error loading answers: $e"),
-                        data: (answers) {
-                          if (answers.isEmpty) return const Text("No answers");
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: answers.map((a) => Text("- ${a.answerText}")).toList(),
-                          );
-                        },
-                      ),
+                      Text("$ans"),
+
                     ],
                   ),
                 ),

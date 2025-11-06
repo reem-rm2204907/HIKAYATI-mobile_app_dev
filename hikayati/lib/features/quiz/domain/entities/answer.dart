@@ -24,6 +24,24 @@ class Answer {
     required this.answerText,
     required this.isCorrectOption,
   });
+
+  factory Answer.fromJson(Map<String, dynamic> json) {
+    return Answer(
+      answerId: json['answerId'] as int?,
+      questionId: json['questionId'] as int,
+      answerText: json['answerText'] as String,
+      isCorrectOption: json['isCorrectOption'] as bool,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'answerId': answerId,
+      'questionId': questionId,
+      'answerText': answerText,
+      'isCorrectOption': isCorrectOption,
+    };
+  }
 }
 
 

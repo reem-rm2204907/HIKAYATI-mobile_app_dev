@@ -26,4 +26,21 @@ class StoryQuiz {
     this.numberOfQuestions = 1,
     });
 
+  factory StoryQuiz.fromJson(Map<String, dynamic> json) {
+    return StoryQuiz(
+      quizId: json['quizId'] as int?,
+      title: json['title'] as String,
+      storyId: json['storyId'] as int,
+      numberOfQuestions: json['numberOfQuestions'] as int,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'quizId': quizId,
+      'title': title,
+      'storyId': storyId,
+      'numberOfQuestions': numberOfQuestions,
+    };
+  }
 }
