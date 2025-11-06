@@ -106,7 +106,7 @@ class _$AppDatabase extends AppDatabase {
       },
       onCreate: (database, version) async {
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `quizId` INTEGER, `teacherId` INTEGER NOT NULL, `imageUrl` TEXT, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`quizId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY (`teacherId`) REFERENCES `teachers` (`teacherId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `teacherId` INTEGER NOT NULL, `imageUrl` TEXT, FOREIGN KEY (`teacherId`) REFERENCES `teachers` (`teacherId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `storyId` INTEGER NOT NULL, `numberOfQuestions` INTEGER NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
@@ -280,7 +280,6 @@ class _$StoryDao extends StoryDao {
                   'numberOfPages': item.numberOfPages,
                   'publishedYear': item.publishedYear,
                   'isPublished': item.isPublished ? 1 : 0,
-                  'quizId': item.quizId,
                   'teacherId': item.teacherId,
                   'imageUrl': item.imageUrl
                 }),
@@ -298,7 +297,6 @@ class _$StoryDao extends StoryDao {
                   'numberOfPages': item.numberOfPages,
                   'publishedYear': item.publishedYear,
                   'isPublished': item.isPublished ? 1 : 0,
-                  'quizId': item.quizId,
                   'teacherId': item.teacherId,
                   'imageUrl': item.imageUrl
                 }),
@@ -316,7 +314,6 @@ class _$StoryDao extends StoryDao {
                   'numberOfPages': item.numberOfPages,
                   'publishedYear': item.publishedYear,
                   'isPublished': item.isPublished ? 1 : 0,
-                  'quizId': item.quizId,
                   'teacherId': item.teacherId,
                   'imageUrl': item.imageUrl
                 });
@@ -338,7 +335,6 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.queryList('SELECT * FROM stories',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
-            quizId: row['quizId'] as int?,
             teacherId: row['teacherId'] as int,
             imageUrl: row['imageUrl'] as String?,
             isPublished: (row['isPublished'] as int) != 0,
@@ -356,7 +352,6 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.query('SELECT * FROM stories WHERE storyId =?1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
-            quizId: row['quizId'] as int?,
             teacherId: row['teacherId'] as int,
             imageUrl: row['imageUrl'] as String?,
             isPublished: (row['isPublished'] as int) != 0,
@@ -375,7 +370,6 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.queryList('SELECT * FROM stories WHERE level=?1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
-            quizId: row['quizId'] as int?,
             teacherId: row['teacherId'] as int,
             imageUrl: row['imageUrl'] as String?,
             isPublished: (row['isPublished'] as int) != 0,
@@ -394,7 +388,6 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.queryList('SELECT * FROM stories WHERE isPublished=1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
-            quizId: row['quizId'] as int?,
             teacherId: row['teacherId'] as int,
             imageUrl: row['imageUrl'] as String?,
             isPublished: (row['isPublished'] as int) != 0,
@@ -412,7 +405,6 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.queryList('SELECT * FROM stories WHERE language=?1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
-            quizId: row['quizId'] as int?,
             teacherId: row['teacherId'] as int,
             imageUrl: row['imageUrl'] as String?,
             isPublished: (row['isPublished'] as int) != 0,
@@ -431,7 +423,6 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.queryList('SELECT * FROM stories WHERE title=?1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
-            quizId: row['quizId'] as int?,
             teacherId: row['teacherId'] as int,
             imageUrl: row['imageUrl'] as String?,
             isPublished: (row['isPublished'] as int) != 0,
@@ -450,16 +441,6 @@ class _$StoryDao extends StoryDao {
     await _queryAdapter.queryNoReturn(
         'UPDATE stories SET isPublished=1 WHERE storyId=?1',
         arguments: [id]);
-  }
-
-  @override
-  Future<void> attachQuizToStory(
-    int quizId,
-    int storyId,
-  ) async {
-    await _queryAdapter.queryNoReturn(
-        'UPDATE stories SET quizId=?1 WHERE storyId=?2',
-        arguments: [quizId, storyId]);
   }
 
   @override

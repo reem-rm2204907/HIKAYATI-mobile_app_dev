@@ -16,7 +16,7 @@ void main() async {
     final database = await container.read(databaseProvider.future);
 
     // Seed the database (will only seed if empty)
-    //await DatabaseSeeder.seedDatabase(database);
+    await DatabaseSeeder.seedDatabase(database);
 
     debugPrint('Database initialized and seeded successfully');
   } catch (e) {
