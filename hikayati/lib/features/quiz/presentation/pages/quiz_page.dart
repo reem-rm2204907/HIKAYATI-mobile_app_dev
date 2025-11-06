@@ -18,14 +18,14 @@ class QuizPage extends ConsumerStatefulWidget {
   final int? quizId;
   final Story? story;
   final StoryQuiz? storyQuiz;
-  final String storyTitle;
+  final String? storyTitle;
   final int? questionId;
 
   const QuizPage({
     super.key,
     // required this.role,
     this.story,
-    required this.storyTitle,
+     this.storyTitle,
     this.storyId,
     this.ans,
     this.q,
@@ -91,17 +91,17 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     // });
 
     try {
-      final quizNotifier = ref.read(quizNotifierProvider.notifier);
-      _questionCount++;
+      // final quizNotifier = ref.read(quizNotifierProvider.notifier);
+      // _questionCount++;
 
-      await quizNotifier.uploadQuiz(
-        StoryQuiz(
-          quizId: widget.storyQuiz?.quizId,
-          title: widget.storyTitle,
-          storyId: _selectedStoryId!,               
-          numberOfQuestions: _questionCount,
-        ),
-      );
+      // await quizNotifier.uploadQuiz(
+      //   StoryQuiz(
+      //     quizId: widget.storyQuiz?.quizId,
+      //     title: widget.storyTitle,
+      //     storyId: _selectedStoryId!,               
+      //     numberOfQuestions: _questionCount,
+      //   ),
+      // );
 
       final questionNotifier = ref.read(questionNotifierProvider.notifier);
       await questionNotifier.addQuestion(
@@ -227,18 +227,50 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                   const SizedBox(height: 16),
 
                   //storyId
-                  // TextFormField(
-                  //   initialValue:  _selectedStoryId?.toString() ?? '',
-                  //   readOnly: true,
-                  //   decoration: InputDecoration(
-                  //     labelText: "StoryId",
-                  //     prefixIcon: const Icon(Icons.badge, color: Colors.blue),
-                  //     border: OutlineInputBorder(
-                  //       borderRadius: BorderRadius.circular(12),
-                  //       borderSide: const BorderSide(color: Colors.grey, width: 3),
-                  //     ),
-                  //   ),
-                  // ),
+                  TextFormField(
+                    initialValue:  _selectedStoryId.toString() ,
+                    readOnly: true,
+                    decoration: InputDecoration(
+                      labelText: "StoryId",
+                      prefixIcon: const Icon(Icons.badge, color: Colors.blue),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(color: Colors.grey, width: 3),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  //storyId
+                  TextFormField(
+                    initialValue:  _selectedQuizId.toString() ,
+                    readOnly: true,
+                    decoration: InputDecoration(
+                      labelText: "QuizId",
+                      prefixIcon: const Icon(Icons.badge, color: Colors.blue),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(color: Colors.grey, width: 3),
+                      ),
+                    ),
+                  ),
+                  
+                   const SizedBox(height: 16),
+                
+                  //storyId
+                  TextFormField(
+                    initialValue:  _selectedQuestionId.toString() ,
+                    readOnly: true,
+                    decoration: InputDecoration(
+                      labelText: "QUESTIONId",
+                      prefixIcon: const Icon(Icons.badge, color: Colors.blue),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(color: Colors.grey, width: 3),
+                      ),
+                    ),
+                  ),
 
                   const SizedBox(height: 32),
                   ElevatedButton(

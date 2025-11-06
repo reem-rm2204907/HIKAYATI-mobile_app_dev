@@ -24,16 +24,13 @@ class QuizNotifier extends AsyncNotifier<List<StoryQuiz>> {
     }
   }
 
-  Future<int> uploadQuiz(StoryQuiz quiz) async {
+  Future<void> uploadQuiz(StoryQuiz quiz) async {
     state = const AsyncLoading();
     try {
-      final id = await quizRepository.uploadQuiz(quiz);
       state = AsyncData(await quizRepository.getQuizes());
-      return id;
     } catch (err, stackTrace) {
       state = AsyncError(err, stackTrace);
-      debugPrint(err.toString());
-      return -1;
+     
     }
   }
 }

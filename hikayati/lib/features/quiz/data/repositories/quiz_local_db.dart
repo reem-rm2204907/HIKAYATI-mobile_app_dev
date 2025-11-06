@@ -12,7 +12,7 @@ class QuizLocalDb implements QuizRepository {
   }
 
   @override
-  Future<int> uploadQuiz(StoryQuiz quiz) async {
+  Future<void> uploadQuiz(StoryQuiz quiz) async {
     return await _quizDao.uploadQuiz(quiz);
   }
 

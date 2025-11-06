@@ -6,23 +6,21 @@ import 'package:hikayati/features/quiz/presentation/providers/answer_provider.da
 
 class Quizesbyteacher extends ConsumerWidget {
   final int quizId;
-  final String storyTitle;
   final int storyId;
+  final String storyTitle;
 
   const Quizesbyteacher({
     super.key,
     required this.quizId,
-    required this.storyTitle,
     required this.storyId,
+    required this.storyTitle,
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(questionNotifierProvider, (previous, next) {});
-
     Future.microtask(() {
       final state = ref.read(questionNotifierProvider);
-      if (state is AsyncData && state.value!.isEmpty) {
+      if (state is AsyncData && (state.value ?? const []).isEmpty) {
         ref.read(questionNotifierProvider.notifier).allQuestion();
       }
     });
@@ -40,13 +38,9 @@ class Quizesbyteacher extends ConsumerWidget {
         error: (err, _) => Center(child: Text("Error: $err")),
         data: (data) {
           final questions = data.where((q) => q.quizId == quizId).toList();
-
           if (questions.isEmpty) {
-            return const Center(
-              child: Text('No Questions yet.\nTap + to add one.'),
-            );
+            return const Center(child: Text('No Questions yet.\nTap + to add one.'));
           }
-
           return ListView.builder(
             itemCount: questions.length,
             itemBuilder: (context, i) {
@@ -54,31 +48,22 @@ class Quizesbyteacher extends ConsumerWidget {
               final qId = q.questionId!;
               answersAsync.getAnswersForQuestion(qId);
               final answersState = ref.watch(answerNotifierProvider);
-
               return Card(
                 child: Padding(
-                  padding: EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        q.questionStatement,
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      
+                      Text(q.questionStatement, style: const TextStyle(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 5),
                       answersState.when(
-                        loading: () => Text("Loading answers..."),
+                        loading: () => const Text("Loading answers..."),
                         error: (e, _) => Text("Error loading answers: $e"),
                         data: (answers) {
-                          if (answers.isEmpty) return Text("No answers");
-
-                          //the list of options
+                          if (answers.isEmpty) return const Text("No answers");
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            children: answers
-                                .map((a) => Text("- ${a.answerText}"))
-                                .toList(),
+                            children: answers.map((a) => Text("- ${a.answerText}")).toList(),
                           );
                         },
                       ),
@@ -92,17 +77,15 @@ class Quizesbyteacher extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          await context.push('/QuizPage', extra: {
-            'quizId': quizId,
-            'title': storyTitle,
+          await context.pushNamed('QuizPage', extra: {
+            'quizId' : quizId,
             'storyId': storyId,
           });
-
           ref.invalidate(questionNotifierProvider);
           await ref.read(questionNotifierProvider.notifier).allQuestion();
         },
-        icon: Icon(Icons.add, color: Colors.white,),
-        label: Text("Add Questions", style: TextStyle(color: Colors.white),),
+        icon: const Icon(Icons.add, color: Colors.white),
+        label: const Text("Add Questions", style: TextStyle(color: Colors.white)),
         backgroundColor: Colors.blue,
       ),
     );

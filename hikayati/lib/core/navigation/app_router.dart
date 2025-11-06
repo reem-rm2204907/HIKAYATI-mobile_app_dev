@@ -118,41 +118,36 @@ class AppRouter {
         builder: (context, state) => teacherSignUp.screen,
       ),
      
-      GoRoute(
-      path: '/QuizPage',
-      name: 'QuizPage',
-      builder: (context, state) {
-      final extra   = state.extra as Map<String, dynamic>?;
-
-      final title = extra?['title'] as String?;
-      final quizId = extra?['quizId']  as int?;
-      final storyId = extra?['storyId'] as int?;
-
-    return QuizPage(
-      storyTitle: title ?? '',
-      quizId: quizId,
+     GoRoute(
+  path: '/QuizPage',
+  name: 'QuizPage',
+  builder: (context, state) {
+    final extra   = state.extra as Map<String, dynamic>? ?? const {};
+    final quizId  = extra['quizId']  as int?;
+    final storyId = extra['storyId'] as int?;
+    // final title=extra['storyTitle'] as String;
+    return QuizPage( 
+      quizId : quizId,
       storyId: storyId,
+      // storyTitle: title,
     );
   },
 ),
 
       GoRoute(
-      path: '/quizesByTeacher',  
-      name: 'quizesByTeacher',
-      builder: (context, state) {
-      final extra  = state.extra as Map<String, dynamic>?;
-
-      final qId = extra?['quizId']  as int?;
-      final sId = extra?['storyId'] as int?;
-      final title = extra?['title'] as String?;
-
-      return Quizesbyteacher(
-        storyTitle: title ?? '',
-        quizId: qId ?? 0,
-        storyId: sId ?? 0,
-          );
-        },
-      ),
+  path: '/quizesByTeacher',
+  name: 'quizesByTeacher',
+  builder: (context, state) {
+    final extra   = state.extra as Map<String, dynamic>? ?? const {};
+    final quizId  = extra['quizId']  as int;
+    final storyId = extra['storyId'] as int;
+    final title   = extra['title']   as String;
+    
+    return Quizesbyteacher(quizId: quizId, storyId: storyId, storyTitle: title);
+    
+   
+  },
+),
       GoRoute(
         name: addStory.name,
         path: addStory.path,

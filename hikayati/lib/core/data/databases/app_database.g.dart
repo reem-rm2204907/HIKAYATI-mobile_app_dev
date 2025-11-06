@@ -525,9 +525,8 @@ class _$QuizDao extends QuizDao {
   }
 
   @override
-  Future<int> uploadQuiz(StoryQuiz quiz) {
-    return _storyQuizInsertionAdapter.insertAndReturnId(
-        quiz, OnConflictStrategy.abort);
+  Future<void> uploadQuiz(StoryQuiz quiz) async {
+    await _storyQuizInsertionAdapter.insert(quiz, OnConflictStrategy.abort);
   }
 
   @override
