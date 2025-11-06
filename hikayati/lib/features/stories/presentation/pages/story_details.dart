@@ -10,14 +10,14 @@ import 'package:hikayati/features/quiz/presentation/providers/answer_provider.da
 import 'package:hikayati/features/quiz/presentation/providers/question_provider.dart';
 import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
-
+//i'll change the edit section button in a little bit :(
 class StoryDetails extends ConsumerWidget {
   final Story story;
   final UserRole role;
   bool firstTest = false;
 
   StoryDetails({super.key, required this.story, required this.role});
-  //wait ill change it back later i'm testing something😭
+  
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
@@ -97,6 +97,39 @@ class StoryDetails extends ConsumerWidget {
                   ),
                 ),
               ),
+
+              const SizedBox(height: 12),
+
+              // === NEW: EDIT SECTIONS BUTTON (Teacher Only) ===
+              if (role == UserRole.teacher)
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      context.push(
+                        AppRouter
+                            .editSection
+                            .path, // adjust this route name if needed
+                        extra: story, // pass the story to edit its sections
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    label: const Text(
+                      "Edit Sections",
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
