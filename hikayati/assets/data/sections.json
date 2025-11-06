@@ -1,0 +1,92 @@
+[
+  {
+    "sectionId": 1,
+    "storyId": 1,
+    "imageUrl": "https://tuxpaint.org/gallery/images/a/an-imaginary-planet-by-shrestha.png",
+    "text": "A group of explorers discovers an uncharted planet."
+  },
+  {
+    "sectionId": 2,
+    "storyId": 1,
+    "imageUrl": "https://tuxpaint.org/gallery/images/a/an-imaginary-planet-by-shrestha.png",
+    "text": "They encounter strange signals coming from beneath the surface."
+  },
+  {
+    "sectionId": 3,
+    "storyId": 1,
+    "imageUrl": "https://tuxpaint.org/gallery/images/a/an-imaginary-planet-by-shrestha.png",
+    "text": "The team realizes the planet holds remnants of an ancient civilization."
+  },
+  {
+    "sectionId": 4,
+    "storyId": 2,
+    "imageUrl": "https://img.freepik.com/free-photo/pixel-art-style-floral-garden-illustration_23-2151503924.jpg?semt=ais_hybrid&w=740&q=80",
+    "text": "Layla stumbles upon a mysterious locked gate in her backyard."
+  },
+  {
+    "sectionId": 5,
+    "storyId": 2,
+    "imageUrl": "https://img.freepik.com/free-photo/pixel-art-style-floral-garden-illustration_23-2151503924.jpg?semt=ais_hybrid&w=740&q=80",
+    "text": "Inside, she finds a garden that changes with her emotions."
+  },
+  {
+    "sectionId": 6,
+    "storyId": 2,
+    "imageUrl": "https://img.freepik.com/free-photo/pixel-art-style-floral-garden-illustration_23-2151503924.jpg?semt=ais_hybrid&w=740&q=80",
+    "text": "The garden teaches her about the value of kindness and growth."
+  },
+  {
+    "sectionId": 7,
+    "storyId": 3,
+    "imageUrl": "https://b2-backblaze-stackpath.b-cdn.net/1773603/md_7w2zim_d2e91b5402650ecf21a710f0b8581b007870c163.jpg",
+    "text": "Captain Omar leads a dive to explore the ocean’s deepest trench."
+  },
+  {
+    "sectionId": 8,
+    "storyId": 3,
+    "imageUrl": "https://b2-backblaze-stackpath.b-cdn.net/1773603/md_7w2zim_d2e91b5402650ecf21a710f0b8581b007870c163.jpg",
+    "text": "The crew faces pressure hazards and glowing sea creatures."
+  },
+  {
+    "sectionId": 9,
+    "storyId": 3,
+    "imageUrl": "https://b2-backblaze-stackpath.b-cdn.net/1773603/md_7w2zim_d2e91b5402650ecf21a710f0b8581b007870c163.jpg",
+    "text": "They uncover a lost underwater city powered by crystals."
+  },
+  {
+    "sectionId": 10,
+    "storyId": 4,
+    "imageUrl": "https://cdn.displate.com/artwork/380x270/2024-01-04/6478ad234252c1d83b8effebe180db47_ae823dbb9b8c6e86faadf2a04d09cb78.jpg",
+    "text": "In a forest where trees whisper secrets, a boy named Leo listens."
+  },
+  {
+    "sectionId": 11,
+    "storyId": 4,
+    "imageUrl": "https://cdn.displate.com/artwork/380x270/2024-01-04/6478ad234252c1d83b8effebe180db47_ae823dbb9b8c6e86faadf2a04d09cb78.jpg",
+    "text": "He befriends magical animals who need his help."
+  },
+  {
+    "sectionId": 12,
+    "storyId": 4,
+    "imageUrl": "https://cdn.displate.com/artwork/380x270/2024-01-04/6478ad234252c1d83b8effebe180db47_ae823dbb9b8c6e86faadf2a04d09cb78.jpg",
+    "text": "Leo learns that the forest’s magic depends on honesty and courage."
+  },
+  {
+    "sectionId": 13,
+    "storyId": 5,
+    "imageUrl": "https://i.pinimg.com/1200x/7f/de/ca/7fdeca223988fa07d852be6439275694.jpg",
+    "text": "In a futuristic city, robots assist humans in everyday life."
+  },
+  {
+    "sectionId": 14,
+    "storyId": 5,
+    "imageUrl": "https://i.pinimg.com/1200x/7f/de/ca/7fdeca223988fa07d852be6439275694.jpg",
+    "text": "One robot, Ava, begins to question her purpose."
+  },
+  {
+    "sectionId": 15,
+    "storyId": 5,
+    "imageUrl": "https://i.pinimg.com/1200x/7f/de/ca/7fdeca223988fa07d852be6439275694.jpg",
+    "text": "Ava’s journey sparks a revolution for AI rights."
+  }
+]

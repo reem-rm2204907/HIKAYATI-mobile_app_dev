@@ -1,0 +1,77 @@
+[
+  {
+    "questionId": 1,
+    "quizId": 1,
+    "questionStatement": "What did the explorers discover?"
+  },
+  {
+    "questionId": 2,
+    "quizId": 1,
+    "questionStatement": "What was beneath the planet’s surface?"
+  },
+  {
+    "questionId": 3,
+    "quizId": 1,
+    "questionStatement": "What did the civilization leave behind?"
+  },
+  {
+    "questionId": 4,
+    "quizId": 2,
+    "questionStatement": "Where did Layla find the garden?"
+  },
+  {
+    "questionId": 5,
+    "quizId": 2,
+    "questionStatement": "How did the garden react to her emotions?"
+  },
+  {
+    "questionId": 6,
+    "quizId": 2,
+    "questionStatement": "What did Layla learn from the garden?"
+  },
+  {
+    "questionId": 7,
+    "quizId": 3,
+    "questionStatement": "Who led the deep-sea dive?"
+  },
+  {
+    "questionId": 8,
+    "quizId": 3,
+    "questionStatement": "What did the crew encounter underwater?"
+  },
+  {
+    "questionId": 9,
+    "quizId": 3,
+    "questionStatement": "What was powering the lost city?"
+  },
+  {
+    "questionId": 10,
+    "quizId": 4,
+    "questionStatement": "Who could hear the forest’s whispers?"
+  },
+  {
+    "questionId": 11,
+    "quizId": 4,
+    "questionStatement": "What did Leo learn about the forest’s magic?"
+  },
+  {
+    "questionId": 12,
+    "quizId": 4,
+    "questionStatement": "Who helped Leo on his quest?"
+  },
+  {
+    "questionId": 13,
+    "quizId": 5,
+    "questionStatement": "Where did the story take place?"
+  },
+  {
+    "questionId": 14,
+    "quizId": 5,
+    "questionStatement": "What did Ava begin to question?"
+  },
+  {
+    "questionId": 15,
+    "quizId": 5,
+    "questionStatement": "What did Ava’s journey inspire?"
+  }
+]
