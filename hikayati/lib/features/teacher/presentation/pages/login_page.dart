@@ -51,7 +51,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               SizedBox(
                 height: 200,
                 child: Image.asset(
-                  "assets/images/login_image.png",
+                  "assets/images/login_image.PNG",
                   fit: BoxFit.contain,
                 ),
               ),
