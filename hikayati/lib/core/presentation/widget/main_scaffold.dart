@@ -62,9 +62,9 @@ class MainScaffold extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: Icon(Icons.settings, color: Colors.blue),
+              leading: Icon(Icons.language, color: Colors.blue),
               title: const Text(
-                'Settings',
+                'Change Language',
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               onTap: () {

@@ -49,7 +49,7 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ),
           ),
-          SizedBox(height: 10,),
+          SizedBox(height: 10),
           if (userRole == UserRole.teacher)
             ElevatedButton.icon(
               onPressed: () {},
@@ -65,6 +65,63 @@ class ProfileScreen extends ConsumerWidget {
               icon: Icon(Icons.logout, color: Colors.red),
               label: const Text("Logout", style: TextStyle(color: Colors.red)),
             ),
+          if (userRole == UserRole.student)
+            Card(
+              elevation: 3,
+              margin: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12, left: 12),
+                    child: Center(
+                      child: Text(
+                        "Welcome Guest",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Divider(height: 1, thickness: 1),
+                  ),
+
+                  Padding(
+                    padding: const EdgeInsets.all(15),
+                    child: Center(
+                      child: Center(
+                        child: Text(
+                          "Start your learning journey!",
+                          style: TextStyle(
+                            color: Colors.blue,
+                            fontWeight: FontWeight.w600,
+                            fontSize:18,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 20),
+              SizedBox(
+                height: 200,
+                child: Center(
+                  child: Image.asset(
+                    "assets/images/guest_profile.PNG",
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+                SizedBox(height:20),
+                ],
+              ),
+            ),
+          
         ],
       ),
     );
