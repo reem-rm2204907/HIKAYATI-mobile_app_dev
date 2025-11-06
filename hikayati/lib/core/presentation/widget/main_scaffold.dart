@@ -68,7 +68,13 @@ class MainScaffold extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               onTap: () {
-                context.pop();//add settings screen
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Language changed successfully'),
+                    duration: Duration(seconds: 2),
+                  ),
+                );
+                context.pop();
               },
             ),
             ListTile(

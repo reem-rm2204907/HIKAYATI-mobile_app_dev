@@ -38,17 +38,18 @@ class Teacher {
   }
 
   Teacher copyWith({
-    int? int,
+    int? id,
     String? name,
     String? email,
     String? department,
-    String? password,
+  
   }) {
     return Teacher(
       department: department ?? this.department,
       name: name ?? this.name,
       email: email ?? this.email,
-      password: password ?? this.password,
+      password: password,
+      teacherId: teacherId
     );
   }
 }
