@@ -371,7 +371,6 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
       _isPublished = null;
       _yearController.clear();
       _pagesController.clear();
-      _imageController.clear();
       _language = null;
       _level = null;
     });

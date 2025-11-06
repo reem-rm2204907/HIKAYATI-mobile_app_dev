@@ -9,6 +9,7 @@ import 'package:hikayati/features/quiz/presentation/pages/quizesByTeacher.dart';
 import 'package:hikayati/features/quiz/presentation/pages/students_quiz_page.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/pages/add_story_dialog.dart';
+import 'package:hikayati/features/stories/presentation/pages/edit_section.dart';
 import 'package:hikayati/features/stories/presentation/pages/story_details.dart';
 import 'package:hikayati/features/stories/presentation/pages/student_stories_page.dart';
 import 'package:hikayati/features/stories/presentation/pages/teacher_Stories_page.dart';
@@ -59,6 +60,13 @@ class AppRouter {
     screen: const AddStoryDialog(),
   );
   static final editStory = (path: '/editStory', name: '/editStoryDialog');
+
+  static final editSection = (path: '/editSection', name: 'editSectionPage');
+  // static final editSection = (
+  //   path: '/editSection',
+  //   name: 'editStorySection',
+  //   screen: const EditSection(),
+  // );
 
   static final router = GoRouter(
     initialLocation: storiesPage.path,
@@ -198,6 +206,13 @@ class AppRouter {
       //     return EditSection(story: story, role: role);
       //   },
       // ),
+      GoRoute(
+        path: editSection.path,
+        builder: (context, state) {
+          final story = state.extra as Story;
+          return EditStorySectionsPage(story: story);
+        },
+      ),
     ],
   );
 }
