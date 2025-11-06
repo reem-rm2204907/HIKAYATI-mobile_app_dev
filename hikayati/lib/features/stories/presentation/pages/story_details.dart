@@ -10,6 +10,7 @@ import 'package:hikayati/features/quiz/presentation/providers/answer_provider.da
 import 'package:hikayati/features/quiz/presentation/providers/question_provider.dart';
 import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
+import 'package:hikayati/features/stories/presentation/providers/sections_provider.dart';
 
 //i'll change the edit section button in a little bit :(
 class StoryDetails extends ConsumerWidget {
@@ -21,6 +22,8 @@ class StoryDetails extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final sectionsAsync = ref.watch(sectionsNotifierProvider);
+
     return Scaffold(
       appBar: AppBar(
         title: Text(

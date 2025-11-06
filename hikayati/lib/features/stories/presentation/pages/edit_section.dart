@@ -19,6 +19,13 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
   final _imageController = TextEditingController();
   final _textController = TextEditingController();
 
+  @override
+  void initState() {
+    super.initState();
+    // Load sections for the current story
+    ref.read(sectionsNotifierProvider.notifier).loadSections(widget.story.storyId!);
+  }
+
   void _addOrEditSection({StorySection? section}) {
     final isEdit = section != null;
     if (isEdit) {
@@ -35,6 +42,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
         title: Text(isEdit ? 'Edit Section' : 'Add Section'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             TextField(
               controller: _imageController,
@@ -97,9 +105,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(
-                      isEdit ? 'Section updated!' : 'Section added!',
-                    ),
+                    content: Text(isEdit ? 'Section updated!' : 'Section added!'),
                     backgroundColor: Colors.green,
                   ),
                 );
@@ -131,8 +137,10 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
         ],
       ),
     );
+
     if (confirmed == true) {
-      await ref.read(sectionsNotifierProvider.notifier).deleteSection(section);
+      final repo = ref.read(sectionsNotifierProvider.notifier);
+      await repo.deleteSection(section);
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -148,16 +156,24 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
   Widget build(BuildContext context) {
     final sectionsAsync = ref.watch(sectionsNotifierProvider);
 
+    // Only show sections for the current story
+    List<StorySection> sectionsForCurrentStory = [];
+    if (sectionsAsync is AsyncData<List<StorySection>>) {
+      sectionsForCurrentStory = sectionsAsync.value
+          .where((s) => s.storyId == widget.story.storyId!)
+          .toList();
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Edit Sections — ${widget.story.title}'),
         centerTitle: true,
       ),
       body: sectionsAsync.when(
-        data: (sections) => sections.isEmpty
+        data: (_) => sectionsForCurrentStory.isEmpty
             ? Center(
                 child: Column(
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Text(
                       'No sections yet.',
@@ -172,20 +188,16 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                   ],
                 ),
               )
-            : ListView.separated(
+            : ListView(
                 padding: const EdgeInsets.all(12),
-                itemCount: sections.length,
-                separatorBuilder: (_, __) => const Divider(),
-                itemBuilder: (context, index) {
-                  final section = sections[index];
+                children: sectionsForCurrentStory.map((section) {
                   return Card(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                     elevation: 2,
                     child: ListTile(
-                      leading:
-                          section.imageUrl != null &&
+                      leading: section.imageUrl != null &&
                               section.imageUrl!.isNotEmpty
                           ? Image.network(
                               section.imageUrl!,
@@ -193,18 +205,13 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                               fit: BoxFit.cover,
                             )
                           : const Icon(Icons.image_not_supported),
-                      title: Text(
-                        section.text,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      title: Text(section.text),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
                             icon: const Icon(Icons.edit, color: Colors.blue),
-                            onPressed: () =>
-                                _addOrEditSection(section: section),
+                            onPressed: () => _addOrEditSection(section: section),
                           ),
                           IconButton(
                             icon: const Icon(Icons.delete, color: Colors.red),
@@ -214,7 +221,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                       ),
                     ),
                   );
-                },
+                }).toList(),
               ),
         error: (e, _) => Center(child: Text('Error: $e')),
         loading: () => const Center(child: CircularProgressIndicator()),
