@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/language.dart';
@@ -190,9 +191,18 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(color: Colors.grey, width: 3),
                   ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.blue, width: 2),
+                  suffixIcon: IconButton(
+                    icon: Icon(Icons.paste, color: Colors.blue),
+                    onPressed: () async {
+                      final data = await Clipboard.getData(
+                        Clipboard.kTextPlain,
+                      );
+                      if (data?.text != null) {
+                        setState(
+                          () => _imageController.text = data!.text!.trim(),
+                        );
+                      }
+                    },
                   ),
                 ),
               ),
