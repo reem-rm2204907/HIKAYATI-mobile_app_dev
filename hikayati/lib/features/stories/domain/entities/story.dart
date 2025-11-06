@@ -47,4 +47,40 @@ class Story {
     required this.level,
     required this.keywords,
   });
-}
+
+  factory Story.fromJson(Map<String, dynamic> json) {
+    return Story(
+      storyId: json['storyId'] as int?,
+      quizId: json['quizId'] as int?,
+      teacherId: json['teacherId'] as int,
+      title: json['title'] as String,
+      language: json['language'] as String,
+      level: json['level'] as String,
+      keywords: json['keywords'] as String,
+      author: json['author'] as String,
+      numberOfPages: json['numberOfPages'] as int,
+      publishedYear: json['publishedYear'] as int,
+      isPublished: json['isPublished'] as bool,
+      imageUrl: json['imageUrl'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'storyId': storyId,
+      'quizId': quizId,
+      'teacherId': teacherId,
+      'title': title,
+      'language': language,
+      'level': level,
+      'keywords': keywords,
+      'author': author,
+      'numberOfPages': numberOfPages,
+      'publishedYear': publishedYear,
+      'isPublished': isPublished,
+      'imageUrl': imageUrl,
+    };
+    }
+    
+  }
+

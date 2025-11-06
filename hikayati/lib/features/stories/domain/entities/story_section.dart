@@ -25,4 +25,22 @@ class StorySection {
     this.imageUrl,
     required this.text,
   });
+
+  factory StorySection.fromJson(Map<String, dynamic> json) {
+    return StorySection(
+      sectionId: json['sectionId'] as int?,
+      imageUrl: json['imageUrl'] as String?,
+      storyId: json['storyId'] as int,
+      text: json['text'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'storyId': storyId,
+      'imageUrl': imageUrl,
+      'text': text,
+      'sectionId': sectionId,
+    };
+    }
 }

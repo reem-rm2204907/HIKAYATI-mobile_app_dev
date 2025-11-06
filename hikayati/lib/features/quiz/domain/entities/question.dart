@@ -22,4 +22,20 @@ class Question {
     required this.quizId,
     required this.questionStatement,
   });
+
+   factory Question.fromJson(Map<String, dynamic> json) {
+    return Question(
+      quizId: json['quizId'] as int,
+      questionStatement: json['questionStatement'] as String,
+      questionId: json['questionId'] as int?,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'quizId': quizId,
+      'questionStatement': questionStatement,
+      'questionId': questionId,
+    };
+  }
 }
