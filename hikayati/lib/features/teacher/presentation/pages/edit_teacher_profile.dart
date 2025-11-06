@@ -1,11 +1,91 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
+import 'package:hikayati/features/teacher/presentation/providers/teacher_provider.dart';
 
-class EditTeacherProfile extends ConsumerStatefulWidget {
-  const EditTeacherProfile({super.key});
+class EditTeacherProfileScreen extends ConsumerStatefulWidget {
+  final Teacher teacher;
+  const EditTeacherProfileScreen({super.key, required this.teacher});
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() {
-    // TODO: implement createState
-    throw UnimplementedError();
+  ConsumerState<EditTeacherProfileScreen> createState() =>
+      _EditTeacherProfileScreenState();
+}
+
+class _EditTeacherProfileScreenState
+    extends ConsumerState<EditTeacherProfileScreen> {
+  late TextEditingController _nameController;
+  late TextEditingController _emailController;
+  late TextEditingController _departmentController;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _departmentController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController(text: widget.teacher.name);
+    _emailController = TextEditingController(text: widget.teacher.email);
+    _departmentController = TextEditingController(
+      text: widget.teacher.department,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Edit Profile", style: TextStyle(color: Colors.white)), centerTitle: true, backgroundColor: Colors.blue,),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            TextField(
+              controller: _nameController,
+              decoration: InputDecoration(
+                labelText: "Name",
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _emailController,
+              decoration: InputDecoration(
+                labelText: "Email",
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _departmentController,
+              decoration: InputDecoration(
+                labelText: "Department",
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+            const SizedBox(height: 32),
+            ElevatedButton(
+              onPressed: () {
+                //ref.read(teacherNotifierProvider.notifier).updateTeacher(teacher);
+              },
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(double.infinity, 50),
+              ),
+              child: const Text("Update Changes"),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

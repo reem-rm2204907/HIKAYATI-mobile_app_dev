@@ -52,7 +52,9 @@ class ProfileScreen extends ConsumerWidget {
           SizedBox(height: 10),
           if (userRole == UserRole.teacher)
             ElevatedButton.icon(
-              onPressed: () {},
+              onPressed: () {
+                context.go('/editTeacherProfile', extra: teacherUser);
+              },
               label: const Text("Edit Profile"),
               icon: const Icon(Icons.edit),
             ),
@@ -101,27 +103,26 @@ class ProfileScreen extends ConsumerWidget {
                           style: TextStyle(
                             color: Colors.blue,
                             fontWeight: FontWeight.w600,
-                            fontSize:18,
+                            fontSize: 18,
                           ),
                         ),
                       ),
                     ),
                   ),
-                const SizedBox(height: 20),
-              SizedBox(
-                height: 200,
-                child: Center(
-                  child: Image.asset(
-                    "assets/images/guest_profile.PNG",
-                    fit: BoxFit.contain,
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    height: 200,
+                    child: Center(
+                      child: Image.asset(
+                        "assets/images/guest_profile.PNG",
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                   ),
-                ),
-              ),
-                SizedBox(height:20),
+                  SizedBox(height: 20),
                 ],
               ),
             ),
-          
         ],
       ),
     );

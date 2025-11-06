@@ -12,6 +12,8 @@ import 'package:hikayati/features/stories/presentation/pages/add_story_dialog.da
 import 'package:hikayati/features/stories/presentation/pages/story_details.dart';
 import 'package:hikayati/features/stories/presentation/pages/student_stories_page.dart';
 import 'package:hikayati/features/stories/presentation/pages/teacher_Stories_page.dart';
+import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
+import 'package:hikayati/features/teacher/presentation/pages/edit_teacher_profile.dart';
 import 'package:hikayati/features/teacher/presentation/pages/login_page.dart';
 import 'package:hikayati/features/teacher/presentation/pages/sign_up_page.dart';
 
@@ -57,12 +59,6 @@ class AppRouter {
     screen: const AddStoryDialog(),
   );
   static final editStory = (path: '/editStory', name: '/editStoryDialog');
-
-  // static final editSection = (
-  //   path: '/editSection',
-  //   name: 'editStorySection',
-  //   screen: const EditSection(),
-  // );
 
   static final router = GoRouter(
     initialLocation: storiesPage.path,
@@ -180,6 +176,14 @@ class AppRouter {
           final story = extra['story'] as Story;
           final role = extra['role'] as UserRole;
           return StoryDetails(story: story, role: role);
+        },
+      ),
+      GoRoute(
+        path: '/editTeacherProfile',
+        name: 'Teacher Profile',
+        builder: (context, state) {
+          final teacher = state.extra as Teacher;
+          return EditTeacherProfileScreen(teacher: teacher);
         },
       ),
 
