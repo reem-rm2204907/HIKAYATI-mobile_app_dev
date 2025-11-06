@@ -11,7 +11,8 @@ class EditStorySectionsPage extends ConsumerStatefulWidget {
   const EditStorySectionsPage({super.key, required this.story});
 
   @override
-  ConsumerState<EditStorySectionsPage> createState() => _EditStorySectionsPageState();
+  ConsumerState<EditStorySectionsPage> createState() =>
+      _EditStorySectionsPageState();
 }
 
 class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
@@ -38,7 +39,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
             TextField(
               controller: _imageController,
               decoration: const InputDecoration(
-                labelText: 'Image URL (optional)',
+                labelText: 'Image URL',
                 prefixIcon: Icon(Icons.image),
               ),
             ),
@@ -131,7 +132,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
       ),
     );
     if (confirmed == true) {
-      await ref.read(sectionsNotifierProvider.notifier).deleteSection(section.sectionId! as StorySection);
+      await ref.read(sectionsNotifierProvider.notifier).deleteSection(section);
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -183,8 +184,14 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                     ),
                     elevation: 2,
                     child: ListTile(
-                      leading: section.imageUrl != null && section.imageUrl!.isNotEmpty
-                          ? Image.network(section.imageUrl!, width: 50, fit: BoxFit.cover)
+                      leading:
+                          section.imageUrl != null &&
+                              section.imageUrl!.isNotEmpty
+                          ? Image.network(
+                              section.imageUrl!,
+                              width: 50,
+                              fit: BoxFit.cover,
+                            )
                           : const Icon(Icons.image_not_supported),
                       title: Text(
                         section.text,
@@ -196,7 +203,8 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                         children: [
                           IconButton(
                             icon: const Icon(Icons.edit, color: Colors.blue),
-                            onPressed: () => _addOrEditSection(section: section),
+                            onPressed: () =>
+                                _addOrEditSection(section: section),
                           ),
                           IconButton(
                             icon: const Icon(Icons.delete, color: Colors.red),
