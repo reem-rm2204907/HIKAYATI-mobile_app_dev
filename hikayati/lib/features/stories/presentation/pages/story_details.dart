@@ -10,6 +10,7 @@ import 'package:hikayati/features/quiz/presentation/providers/answer_provider.da
 import 'package:hikayati/features/quiz/presentation/providers/question_provider.dart';
 import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
+
 //i'll change the edit section button in a little bit :(
 class StoryDetails extends ConsumerWidget {
   final Story story;
@@ -17,7 +18,7 @@ class StoryDetails extends ConsumerWidget {
   bool firstTest = false;
 
   StoryDetails({super.key, required this.story, required this.role});
-  
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
@@ -45,26 +46,147 @@ class StoryDetails extends ConsumerWidget {
                         "Information\n",
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: Colors.grey,
-                          fontSize: 16,
+                          color: const Color.fromARGB(255, 81, 81, 81),
+                          fontSize: 18,
                         ),
                         textAlign: TextAlign.left,
                       ),
+                      Divider(),
                       Row(
                         children: [
                           Text(
                             "Title",
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Colors.grey,
-                              fontSize: 14,
+                              color: const Color.fromARGB(255, 81, 81, 81),
+                              fontSize: 16,
                             ),
                             textAlign: TextAlign.left,
                           ),
                           SizedBox(width: 10),
                           Text(
                             story.title,
-                            style: TextStyle(color: Colors.black, fontSize: 14),
+                            style: TextStyle(color: Colors.black, fontSize: 16),
+                            textAlign: TextAlign.left,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text(
+                            "Author",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: const Color.fromARGB(255, 81, 81, 81),
+                              fontSize: 16,
+                            ),
+                            textAlign: TextAlign.left,
+                          ),
+                          SizedBox(width: 10),
+                          Text(
+                            story.author,
+                            style: TextStyle(color: Colors.black, fontSize: 16),
+                            textAlign: TextAlign.left,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text(
+                            "Language",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: const Color.fromARGB(255, 81, 81, 81),
+                              fontSize: 16,
+                            ),
+                            textAlign: TextAlign.left,
+                          ),
+                          SizedBox(width: 10),
+                          Text(
+                            story.language,
+                            style: TextStyle(color: Colors.black, fontSize: 16),
+                            textAlign: TextAlign.left,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text(
+                            "Level",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: const Color.fromARGB(255, 81, 81, 81),
+                              fontSize: 16,
+                            ),
+                            textAlign: TextAlign.left,
+                          ),
+                          SizedBox(width: 10),
+                          Text(
+                            story.level,
+                            style: TextStyle(color: Colors.black, fontSize: 16),
+                            textAlign: TextAlign.left,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text(
+                            "Keywords",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: const Color.fromARGB(255, 81, 81, 81),
+                              fontSize: 16,
+                            ),
+                            textAlign: TextAlign.left,
+                          ),
+                          SizedBox(width: 10),
+                          Text(
+                            story.keywords,
+                            style: TextStyle(color: Colors.black, fontSize: 16),
+                            textAlign: TextAlign.left,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text(
+                            "Number of Pages",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: const Color.fromARGB(255, 81, 81, 81),
+                              fontSize: 16,
+                            ),
+                            textAlign: TextAlign.left,
+                          ),
+                          SizedBox(width: 10),
+                          Text(
+                            story.numberOfPages.toString(),
+                            style: TextStyle(color: Colors.black, fontSize: 16),
+                            textAlign: TextAlign.left,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text(
+                            "Publication Year",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: const Color.fromARGB(255, 81, 81, 81),
+                              fontSize: 16,
+                            ),
+                            textAlign: TextAlign.left,
+                          ),
+                          SizedBox(width: 10),
+                          Text(
+                            story.publishedYear.toString(),
+                            style: TextStyle(color: Colors.black, fontSize: 16),
                             textAlign: TextAlign.left,
                           ),
                         ],
@@ -73,7 +195,7 @@ class StoryDetails extends ConsumerWidget {
                   ),
                 ),
               ),
-              // check if quizId != null
+              SizedBox(height: 10),
               SizedBox(
                 width: double.infinity,
                 height: 50,
@@ -100,19 +222,13 @@ class StoryDetails extends ConsumerWidget {
 
               const SizedBox(height: 12),
 
-              // === NEW: EDIT SECTIONS BUTTON (Teacher Only) ===
               if (role == UserRole.teacher)
                 SizedBox(
                   width: double.infinity,
                   height: 50,
                   child: ElevatedButton.icon(
                     onPressed: () {
-                      context.push(
-                        AppRouter
-                            .editSection
-                            .path, // adjust this route name if needed
-                        extra: story, // pass the story to edit its sections
-                      );
+                      context.push(AppRouter.editSection.path, extra: story);
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue,
@@ -138,9 +254,6 @@ class StoryDetails extends ConsumerWidget {
   }
 
   _takeQuiz(BuildContext context, WidgetRef ref) async {
-    // if (story.quizId != null) {
-    // }
-    // remove later
     if (firstTest) {
       final quiz = StoryQuiz(
         quizId: 1,
