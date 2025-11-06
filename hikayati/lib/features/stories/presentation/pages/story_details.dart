@@ -10,12 +10,12 @@ import 'package:hikayati/features/quiz/presentation/providers/answer_provider.da
 import 'package:hikayati/features/quiz/presentation/providers/question_provider.dart';
 import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
+import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 
 //i'll change the edit section button in a little bit :(
 class StoryDetails extends ConsumerWidget {
   final Story story;
   final UserRole role;
-  bool firstTest = false;
 
   StoryDetails({super.key, required this.story, required this.role});
 
@@ -254,65 +254,11 @@ class StoryDetails extends ConsumerWidget {
   }
 
   _takeQuiz(BuildContext context, WidgetRef ref) async {
-    if (firstTest) {
-      final quiz = StoryQuiz(
-        quizId: 1,
-        storyId: 1,
-        title: 'test quiz',
-        numberOfQuestions: 0,
-      );
-      await ref.read(quizNotifierProvider.notifier).uploadQuiz(quiz);
-      final q = Question(
-        questionId: 1,
-        quizId: quiz.quizId!,
-        questionStatement: "What animal is in the hat?",
-      );
-      await ref.read(questionNotifierProvider.notifier).addQuestion(q);
-
-      await ref
-          .read(answerNotifierProvider.notifier)
-          .addAnswer(
-            Answer(
-              answerId: 1,
-              questionId: q.questionId!,
-              answerText: "Dog",
-              isCorrectOption: false,
-            ),
-          );
-      await ref
-          .read(answerNotifierProvider.notifier)
-          .addAnswer(
-            Answer(
-              answerId: 2,
-              questionId: q.questionId!,
-              answerText: "Cat",
-              isCorrectOption: true,
-            ),
-          );
-      firstTest = false;
-      if (context.mounted) {
-        context.push(AppRouter.studentQuiz.path, extra: quiz);
-      }
-    }
+    
   }
 
   _editQuiz(BuildContext context, WidgetRef ref) async {
-    if (story.quizId == null) {
-      // create new quiz
-      final quiz = StoryQuiz(storyId: story.storyId!, title: story.title);
-      final quizId = await ref
-          .read(quizNotifierProvider.notifier)
-          .uploadQuiz(quiz);
-      // if (context.mounted) {
-      //   context.push(
-      //     '/quizesByTeacher',
-      //     extra: {
-      //       'quizId': quizId,
-      //       'storyId': quiz.storyId,
-      //       'title': story.title,
-      //     },
-      //   );
-      // }
+    
     }
-  }
+  
 }
