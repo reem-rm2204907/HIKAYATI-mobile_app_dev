@@ -57,5 +57,10 @@ class StoryRepoLocalDb implements StoryRepository {
   Future<Story?> getStoryById(int id) async {
     return await _storyDao.getStoryById(id);
   }
+  
+  @override
+  Future<void> attachQuizToStory(int quizId, int storyId) async {
+    await _storyDao.attachQuizToStory(quizId, storyId);
+  }
 
 }
