@@ -157,16 +157,16 @@ class StoryDetails extends ConsumerWidget {
       final quizId = await ref
           .read(quizNotifierProvider.notifier)
           .uploadQuiz(quiz);
-      // if (context.mounted) {
-      //   context.push(
-      //     '/quizesByTeacher',
-      //     extra: {
-      //       'quizId': quizId,
-      //       'storyId': quiz.storyId,
-      //       'title': story.title,
-      //     },
-      //   );
-      // }
+      if (context.mounted) {
+        context.push(
+          '/quizesByTeacher',
+          extra: {
+            'quizId': quizId,
+            'storyId': quiz.storyId,
+            'title': story.title,
+          },
+        );
+      }
     }
   }
 }
