@@ -116,7 +116,20 @@ class StoriesNotifier extends AsyncNotifier<List<Story>> {
       return null;
     }
   }
+
+  Future<void> attachQuizToStory(int quizId, int storyId) async {
+  state = const AsyncLoading();
+    try {
+      await storyRepository.attachQuizToStory(quizId,storyId);
+      state = AsyncData(await storyRepository.getStories());
+    } catch (err, st) {
+      state = AsyncError(err, st);
+    }
+    
+  }
 }
+
+
 
 final storyNotifierProvider =
     AsyncNotifierProvider<StoriesNotifier, List<Story>>(

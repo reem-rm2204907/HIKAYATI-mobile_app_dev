@@ -11,4 +11,5 @@ abstract class StoryRepository {
   Future<List<Story>> getPublishedStories();
   Future<List<Story>> getStoriesByLanguage(String language);
   Future<Story?> getStoryById(int id);
+  Future<void> attachQuizToStory(int quizId, int storyId);
 }
