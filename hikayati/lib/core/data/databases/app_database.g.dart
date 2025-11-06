@@ -448,8 +448,18 @@ class _$StoryDao extends StoryDao {
   @override
   Future<void> publishStory(int id) async {
     await _queryAdapter.queryNoReturn(
-        'UPDATE stories SET isPublished=1 WHERE id=?1',
+        'UPDATE stories SET isPublished=1 WHERE storyId=?1',
         arguments: [id]);
+  }
+
+  @override
+  Future<void> attachQuizToStory(
+    int quizId,
+    int storyId,
+  ) async {
+    await _queryAdapter.queryNoReturn(
+        'UPDATE stories SET quizId=?1 WHERE storyId=?2',
+        arguments: [quizId, storyId]);
   }
 
   @override
