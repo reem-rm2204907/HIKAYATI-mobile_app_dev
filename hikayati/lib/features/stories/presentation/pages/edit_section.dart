@@ -23,7 +23,9 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
   void initState() {
     super.initState();
     // Load sections for the current story
-    ref.read(sectionsNotifierProvider.notifier).loadSections(widget.story.storyId!);
+    ref
+        .read(sectionsNotifierProvider.notifier)
+        .loadSections(widget.story.storyId!);
   }
 
   void _addOrEditSection({StorySection? section}) {
@@ -105,7 +107,9 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(isEdit ? 'Section updated!' : 'Section added!'),
+                    content: Text(
+                      isEdit ? 'Section updated!' : 'Section added!',
+                    ),
                     backgroundColor: Colors.green,
                   ),
                 );
@@ -176,14 +180,14 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Text(
-                      'No sections yet.',
+                      "Empty: Add Sections to complete your story!",
                       style: TextStyle(fontSize: 16),
                     ),
                     const SizedBox(height: 12),
                     ElevatedButton.icon(
                       onPressed: () => _addOrEditSection(),
                       icon: const Icon(Icons.add),
-                      label: const Text('Add Section'),
+                      label: const Text("Add Section"),
                     ),
                   ],
                 ),
@@ -197,7 +201,8 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                     ),
                     elevation: 2,
                     child: ListTile(
-                      leading: section.imageUrl != null &&
+                      leading:
+                          section.imageUrl != null &&
                               section.imageUrl!.isNotEmpty
                           ? Image.network(
                               section.imageUrl!,
@@ -207,14 +212,21 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                           : const Icon(Icons.image_not_supported),
                       title: Text(section.text),
                       trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           IconButton(
-                            icon: const Icon(Icons.edit, color: Colors.blue),
-                            onPressed: () => _addOrEditSection(section: section),
+                            icon: const Icon(
+                              Icons.edit_outlined,
+                              color: Colors.blue,
+                            ),
+                            onPressed: () =>
+                                _addOrEditSection(section: section),
                           ),
                           IconButton(
-                            icon: const Icon(Icons.delete, color: Colors.red),
+                            icon: const Icon(
+                              Icons.delete_outlined,
+                              color: Colors.red,
+                            ),
                             onPressed: () => _deleteSection(section),
                           ),
                         ],
@@ -223,7 +235,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                   );
                 }).toList(),
               ),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text("Error: $e")),
         loading: () => const Center(child: CircularProgressIndicator()),
       ),
       bottomNavigationBar: Padding(
@@ -231,10 +243,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
         child: ElevatedButton.icon(
           onPressed: () => _addOrEditSection(),
           icon: const Icon(Icons.add),
-          label: const Text('Add New Section'),
-          style: ElevatedButton.styleFrom(
-            minimumSize: const Size(double.infinity, 50),
-          ),
+          label: const Text("Add New Section"),
         ),
       ),
     );
