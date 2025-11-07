@@ -33,7 +33,22 @@ class MainScaffold extends ConsumerWidget {
               onPressed: () {
                 showDialog(
                   context: context,
-                  builder: (context) => AlertDialog(),
+                  builder: (context) => AlertDialog(
+                    title: Text(
+                      "Logout",
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    content: Text(
+                      "Are you sure you want to logout?",
+                      style: TextStyle(color: Colors.grey[600]),
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        child: Text("Cancel", style: TextStyle(color: Colors.grey[600]),),
+                      ),
+                    ],
+                  ),
                 );
               },
             ),
