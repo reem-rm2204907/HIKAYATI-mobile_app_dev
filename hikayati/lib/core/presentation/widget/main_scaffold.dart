@@ -26,6 +26,18 @@ class MainScaffold extends ConsumerWidget {
         ),
         backgroundColor: Colors.blue,
         centerTitle: true,
+        actions: [
+          if (teacherstate != null)
+            IconButton(
+              icon: Icon(Icons.logout, color: Colors.red),
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(),
+                );
+              },
+            ),
+        ],
       ),
       drawer: Drawer(
         child: ListView(
@@ -55,18 +67,18 @@ class MainScaffold extends ConsumerWidget {
                 context.go(AppRouter.storiesPage.path);
               },
             ),
-            if(teacherstate==null)
-            ListTile(
-              leading: Icon(Icons.lock, color: Colors.blue),
-              title: const Text(
-                'Teacher Login',
-                style: TextStyle(fontWeight: FontWeight.bold),
+            if (teacherstate == null)
+              ListTile(
+                leading: Icon(Icons.lock, color: Colors.blue),
+                title: const Text(
+                  'Teacher Login',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                onTap: () {
+                  context.pop();
+                  context.push(AppRouter.teacherLogin.path);
+                },
               ),
-              onTap: () {
-                context.pop();
-                context.push(AppRouter.teacherLogin.path);
-              },
-            ),
             ListTile(
               leading: Icon(Icons.language, color: Colors.blue),
               title: const Text(
