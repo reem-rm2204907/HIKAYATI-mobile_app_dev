@@ -12,20 +12,36 @@ import "package:hikayati/features/quiz/presentation/providers/quiz_provider.dart
 import "package:hikayati/features/stories/domain/entities/story.dart";
 import "package:hikayati/features/stories/presentation/providers/sections_provider.dart";
 
-class StoryDetails extends ConsumerWidget {
+class StoryDetails extends ConsumerStatefulWidget {
   final Story story;
   final UserRole role;
 
   StoryDetails({super.key, required this.story, required this.role});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _StoryDetailsState();
+}
+
+class _StoryDetailsState extends ConsumerState<StoryDetails> {
+  @override
+  void initState() {
+    super.initState();
+    // Ensure sections load when the screen opens
+    Future(() {
+      ref
+          .read(sectionsNotifierProvider.notifier)
+          .loadSections(widget.story.storyId!);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final sectionsAsync = ref.watch(sectionsNotifierProvider);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Story Details: ${story.title}",
+          "Story Details: ${widget.story.title}",
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: Colors.blue,
@@ -51,7 +67,7 @@ class StoryDetails extends ConsumerWidget {
                         "Title:",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      Text(story.title),
+                      Text(widget.story.title),
                     ],
                   ),
                 ),
@@ -66,7 +82,7 @@ class StoryDetails extends ConsumerWidget {
                         "Author: ",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      Text(story.author),
+                      Text(widget.story.author),
                     ],
                   ),
                 ),
@@ -81,7 +97,7 @@ class StoryDetails extends ConsumerWidget {
                         "Language: ",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      Text(story.language),
+                      Text(widget.story.language),
                     ],
                   ),
                 ),
@@ -96,7 +112,7 @@ class StoryDetails extends ConsumerWidget {
                         "Level: ",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      Text(story.level),
+                      Text(widget.story.level),
                     ],
                   ),
                 ),
@@ -111,7 +127,7 @@ class StoryDetails extends ConsumerWidget {
                         "Keywords: ",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      Text(story.keywords),
+                      Text(widget.story.keywords),
                     ],
                   ),
                 ),
@@ -126,7 +142,7 @@ class StoryDetails extends ConsumerWidget {
                         "Number of Pages: ",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      Text(story.numberOfPages.toString()),
+                      Text(widget.story.numberOfPages.toString()),
                     ],
                   ),
                 ),
@@ -141,7 +157,7 @@ class StoryDetails extends ConsumerWidget {
                         "Publication Year: ",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      Text(story.publishedYear.toString()),
+                      Text(widget.story.publishedYear.toString()),
                     ],
                   ),
                 ),
@@ -149,7 +165,7 @@ class StoryDetails extends ConsumerWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              "Read ${story.title} by ${story.author}",
+              "Read ${widget.story.title} by ${widget.story.author}",
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: const Color.fromARGB(255, 81, 81, 81),
@@ -161,7 +177,7 @@ class StoryDetails extends ConsumerWidget {
             sectionsAsync.when(
               data: (sections) {
                 final sectionsForCurrentStory = sections
-                    .where((s) => s.storyId == story.storyId!)
+                    .where((s) => s.storyId == widget.story.storyId!)
                     .toList();
                 if (sectionsForCurrentStory.isEmpty) {
                   return Center(
@@ -218,7 +234,7 @@ class StoryDetails extends ConsumerWidget {
               width: double.infinity,
               height: 50,
               child: ElevatedButton(
-                onPressed: () => (role == UserRole.student)
+                onPressed: () => (widget.role == UserRole.student)
                     ? _takeQuiz(context, ref)
                     : _editQuiz(context, ref),
                 style: ElevatedButton.styleFrom(
@@ -228,7 +244,7 @@ class StoryDetails extends ConsumerWidget {
                   ),
                 ),
                 child: Text(
-                  (role == UserRole.student) ? "Take Quiz" : "Edit Quiz",
+                  (widget.role == UserRole.student) ? "Take Quiz" : "Edit Quiz",
                   style: TextStyle(
                     fontSize: 25,
                     fontWeight: FontWeight.bold,
@@ -238,13 +254,13 @@ class StoryDetails extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
-            if (role == UserRole.teacher)
+            if (widget.role == UserRole.teacher)
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton.icon(
                   onPressed: () {
-                    context.push(AppRouter.editSection.path, extra: story);
+                    context.push(AppRouter.editSection.path, extra: widget.story);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
