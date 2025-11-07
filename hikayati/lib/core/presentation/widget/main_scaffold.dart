@@ -17,6 +17,7 @@ class MainScaffold extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final teacherstate = ref.watch(currentLoggedTeacherProvider);
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -54,6 +55,7 @@ class MainScaffold extends ConsumerWidget {
                 context.go(AppRouter.storiesPage.path);
               },
             ),
+            if(teacherstate==null)
             ListTile(
               leading: Icon(Icons.lock, color: Colors.blue),
               title: const Text(
