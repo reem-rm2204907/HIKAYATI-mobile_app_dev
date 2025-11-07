@@ -149,7 +149,7 @@ class StoryDetails extends ConsumerWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              "Raed ${story.title} by ${story.author}",
+              "Read ${story.title} by ${story.author}",
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: const Color.fromARGB(255, 81, 81, 81),
