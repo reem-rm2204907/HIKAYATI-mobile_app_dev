@@ -287,5 +287,21 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
 
   _takeQuiz(BuildContext context, WidgetRef ref) async {}
 
-  _editQuiz(BuildContext context, WidgetRef ref) async {}
+  _editQuiz(BuildContext context, WidgetRef ref) async {
+    // final quiz = await ref
+    //   .read(quizNotifierProvider.notifier)
+    //   .getQuizById(widget.story.storyId!); // implement this if you don't have it
+
+  // final quizId = quiz?.quizId!;
+
+  context.pushNamed(
+    'quizesByTeacher',
+    extra: {
+      // 'quizId': quizId,
+      'storyId': widget.story.storyId!,
+      'title'  : widget.story.title,
+      'story'  : widget.story,
+    },
+  );
+  }
 }

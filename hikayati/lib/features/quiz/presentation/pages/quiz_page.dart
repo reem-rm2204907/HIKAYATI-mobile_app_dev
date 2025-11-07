@@ -76,7 +76,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     if (!_formKey.currentState!.validate()) {
       return;
     }
-    if (_selectedQuizId == null) {
+    if (_selectedStoryId == null) {
   ScaffoldMessenger.of(context).showSnackBar(
     const SnackBar(
       content: Text("No Story Available "),
@@ -91,17 +91,17 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     // });
 
     try {
-      // final quizNotifier = ref.read(quizNotifierProvider.notifier);
+      final quizNotifier = ref.read(quizNotifierProvider.notifier);
       // _questionCount++;
 
-      // await quizNotifier.uploadQuiz(
-      //   StoryQuiz(
-      //     quizId: widget.storyQuiz?.quizId,
-      //     title: widget.storyTitle,
-      //     storyId: _selectedStoryId!,               
-      //     numberOfQuestions: _questionCount,
-      //   ),
-      // );
+      await quizNotifier.uploadQuiz(
+        StoryQuiz(
+          quizId: widget.storyQuiz?.quizId,
+          title: "storyTitle",
+          storyId: _selectedStoryId!,               
+          numberOfQuestions: 4,
+        ),
+      );
 
       final questionNotifier = ref.read(questionNotifierProvider.notifier);
       await questionNotifier.addQuestion(
@@ -156,7 +156,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Center(child: Text(_isEditing ? 'Edit Book' : 'Add New Book')),
+        title: Center(child: Text(_isEditing ? 'Edit Quiz' : 'Add New Quiz')),
         backgroundColor: Colors.blue,
       ),
       body: storiesAsyncVale.when(
@@ -218,9 +218,14 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       prefixIcon: Icon(Icons.person),
                     ),
                     validator: (value) {
+                      final choices=_choices.map((choice)=>choice.text.trim()).toList();
                       if (value == null || value.trim().isEmpty) {
                         return 'Please enter the correct answer';
+                      }if (!choices.contains(value.trim())){
+                        _isCorrect=false;
+                        return 'Correct answers must match one of the intered choices';
                       }
+                      _isCorrect=true;
                       return null;
                     },
                   ),

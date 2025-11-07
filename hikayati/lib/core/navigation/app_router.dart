@@ -145,14 +145,16 @@ class AppRouter {
         name: 'quizesByTeacher',
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? const {};
-          final quizId = extra['quizId'] as int;
+          // final quizId = extra['quizId'] as int;
           final storyId = extra['storyId'] as int;
           final title = extra['title'] as String;
+          final story=extra['story'] as Story;
 
           return Quizesbyteacher(
-            quizId: quizId,
+            // quizId: quizId,
             storyId: storyId,
             storyTitle: title,
+            story: story,
           );
         },
       ),
