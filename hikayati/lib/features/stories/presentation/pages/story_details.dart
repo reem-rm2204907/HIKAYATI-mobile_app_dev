@@ -36,166 +36,118 @@ class StoryDetails extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Information\n",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: const Color.fromARGB(255, 81, 81, 81),
-                        fontSize: 18,
+            ExpansionTile(
+              title: Text("Story Information"),
+              leading: Icon(Icons.info_outline),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        "Title:",
+                        style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      textAlign: TextAlign.left,
-                    ),
-                    Divider(),
-                    Row(
-                      children: [
-                        Text(
-                          "Title",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: const Color.fromARGB(255, 81, 81, 81),
-                            fontSize: 16,
-                          ),
-                          textAlign: TextAlign.left,
-                        ),
-                        SizedBox(width: 10),
-                        Text(
-                          story.title,
-                          style: TextStyle(color: Colors.black, fontSize: 16),
-                          textAlign: TextAlign.left,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Text(
-                          "Author",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: const Color.fromARGB(255, 81, 81, 81),
-                            fontSize: 16,
-                          ),
-                          textAlign: TextAlign.left,
-                        ),
-                        SizedBox(width: 10),
-                        Text(
-                          story.author,
-                          style: TextStyle(color: Colors.black, fontSize: 16),
-                          textAlign: TextAlign.left,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Text(
-                          "Language",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: const Color.fromARGB(255, 81, 81, 81),
-                            fontSize: 16,
-                          ),
-                          textAlign: TextAlign.left,
-                        ),
-                        SizedBox(width: 10),
-                        Text(
-                          story.language,
-                          style: TextStyle(color: Colors.black, fontSize: 16),
-                          textAlign: TextAlign.left,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Text(
-                          "Level",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: const Color.fromARGB(255, 81, 81, 81),
-                            fontSize: 16,
-                          ),
-                          textAlign: TextAlign.left,
-                        ),
-                        SizedBox(width: 10),
-                        Text(
-                          story.level,
-                          style: TextStyle(color: Colors.black, fontSize: 16),
-                          textAlign: TextAlign.left,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Text(
-                          "Keywords",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: const Color.fromARGB(255, 81, 81, 81),
-                            fontSize: 16,
-                          ),
-                          textAlign: TextAlign.left,
-                        ),
-                        SizedBox(width: 10),
-                        Text(
-                          story.keywords,
-                          style: TextStyle(color: Colors.black, fontSize: 16),
-                          textAlign: TextAlign.left,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Text(
-                          "Number of Pages",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: const Color.fromARGB(255, 81, 81, 81),
-                            fontSize: 16,
-                          ),
-                          textAlign: TextAlign.left,
-                        ),
-                        SizedBox(width: 10),
-                        Text(
-                          story.numberOfPages.toString(),
-                          style: TextStyle(color: Colors.black, fontSize: 16),
-                          textAlign: TextAlign.left,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Text(
-                          "Publication Year",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: const Color.fromARGB(255, 81, 81, 81),
-                            fontSize: 16,
-                          ),
-                          textAlign: TextAlign.left,
-                        ),
-                        SizedBox(width: 10),
-                        Text(
-                          story.publishedYear.toString(),
-                          style: TextStyle(color: Colors.black, fontSize: 16),
-                          textAlign: TextAlign.left,
-                        ),
-                      ],
-                    ),
-                  ],
+                      Text(story.title),
+                    ],
+                  ),
                 ),
-              ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        "Author: ",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text(story.author),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        "Language: ",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text(story.language),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        "Level: ",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text(story.level),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        "Keywords: ",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text(story.keywords),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        "Number of Pages: ",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text(story.numberOfPages.toString()),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        "Publication Year: ",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text(story.publishedYear.toString()),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 20),
             Text(
               "Raed ${story.title} by ${story.author}",
               style: TextStyle(
@@ -205,6 +157,7 @@ class StoryDetails extends ConsumerWidget {
               ),
               textAlign: TextAlign.left,
             ),
+            const SizedBox(height: 10),
             sectionsAsync.when(
               data: (sections) {
                 final sectionsForCurrentStory = sections
@@ -218,34 +171,49 @@ class StoryDetails extends ConsumerWidget {
                     ),
                   );
                 }
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: sectionsForCurrentStory.map((section) {
-                    return Column(
+                return Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  elevation: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (section.imageUrl != null &&
-                            section.imageUrl!.isNotEmpty)
-                          Image.network(section.imageUrl!, fit: BoxFit.cover),
-                        if (section.text.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(
-                              section.text,
-                              style: TextStyle(fontSize: 16),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        const SizedBox(height: 12),
-                      ],
-                    );
-                  }).toList(),
+                      children: sectionsForCurrentStory.map((section) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (section.imageUrl != null &&
+                                section.imageUrl!.isNotEmpty)
+                              Image.network(
+                                section.imageUrl!,
+                                fit: BoxFit.cover,
+                              ),
+                            if (section.text.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8.0,
+                                ),
+                                child: Text(
+                                  section.text,
+                                  style: TextStyle(fontSize: 16),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            Divider(),
+                          ],
+                        );
+                      }).toList(),
+                    ),
+                  ),
                 );
               },
               error: (e, _) => Center(child: Text("Error: $e")),
               loading: () => const Center(child: CircularProgressIndicator()),
             ),
 
+            const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
               height: 50,
