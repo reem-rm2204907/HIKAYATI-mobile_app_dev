@@ -6,6 +6,11 @@ import 'package:hikayati/features/stories/presentation/providers/sections_repo_p
 
 class SectionsNotifier extends AsyncNotifier<List<StorySection>> {
   late SectionRepository sectionRepository;
+  late int myStoryId;
+
+  void setStoryId(int storyId) {
+    myStoryId = storyId;
+  }
 
   @override
   Future<List<StorySection>> build() async {
@@ -60,5 +65,5 @@ class SectionsNotifier extends AsyncNotifier<List<StorySection>> {
 
 final sectionsNotifierProvider =
     AsyncNotifierProvider<SectionsNotifier, List<StorySection>>(
-  () => SectionsNotifier(),
-);
+      () => SectionsNotifier(),
+    );

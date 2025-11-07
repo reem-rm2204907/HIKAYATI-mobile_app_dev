@@ -27,7 +27,7 @@ class StoryDetails extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Story Details: ${role.value}",
+          "Story Details: ${story.title}",
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: Colors.blue,

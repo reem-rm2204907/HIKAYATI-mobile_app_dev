@@ -19,19 +19,10 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
   final _imageController = TextEditingController();
   final _textController = TextEditingController();
 
-  @override
-  void initState() {
-    super.initState();
-    // Load sections for the current story
-    ref
-        .read(sectionsNotifierProvider.notifier)
-        .loadSections(widget.story.storyId!);
-  }
-
   void _addOrEditSection({StorySection? section}) {
     final isEdit = section != null;
     if (isEdit) {
-      _imageController.text = section.imageUrl ?? '';
+      _imageController.text = section.imageUrl ?? "";
       _textController.text = section.text;
     } else {
       _imageController.clear();
@@ -41,15 +32,14 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text(isEdit ? 'Edit Section' : 'Add Section'),
+        title: Text(isEdit ? "Edit Section" : "Add Section"),
         content: Column(
-          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             TextField(
               controller: _imageController,
               decoration: const InputDecoration(
-                labelText: 'Image URL',
+                labelText: "Image URL",
                 prefixIcon: Icon(Icons.image),
               ),
             ),
@@ -58,7 +48,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
               controller: _textController,
               maxLines: 4,
               decoration: const InputDecoration(
-                labelText: 'Story Text',
+                labelText: "Story Text",
                 prefixIcon: Icon(Icons.text_fields),
               ),
             ),
@@ -67,7 +57,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: const Text("Cancel"),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -76,18 +66,17 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
               if (text.isEmpty) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('Section text cannot be empty'),
+                    content: Text("Section text cannot be empty"),
                     backgroundColor: Colors.red,
                   ),
                 );
                 return;
               }
-
               final repo = ref.read(sectionsNotifierProvider.notifier);
               if (isEdit) {
                 await repo.updateSection(
                   StorySection(
-                    sectionId: section!.sectionId,
+                    sectionId: section.sectionId,
                     storyId: widget.story.storyId!,
                     text: text,
                     imageUrl: imageUrl.isNotEmpty ? imageUrl : null,
@@ -102,20 +91,19 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                   ),
                 );
               }
-
               if (context.mounted) {
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(
-                      isEdit ? 'Section updated!' : 'Section added!',
+                      isEdit ? "Section updated!" : "Section added!",
                     ),
                     backgroundColor: Colors.green,
                   ),
                 );
               }
             },
-            child: Text(isEdit ? 'Save Changes' : 'Add'),
+            child: Text(isEdit ? "Save Changes" : "Add"),
           ),
         ],
       ),
@@ -126,29 +114,28 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Delete Section'),
-        content: Text('Are you sure you want to delete this section?'),
+        title: const Text("Delete Section"),
+        content: const Text("Are you sure you want to delete this section?"),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: const Text("Cancel"),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Delete'),
+            child: const Text("Delete"),
           ),
         ],
       ),
     );
-
     if (confirmed == true) {
       final repo = ref.read(sectionsNotifierProvider.notifier);
       await repo.deleteSection(section);
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Section deleted'),
+            content: Text("Section deleted"),
             backgroundColor: Colors.green,
           ),
         );
@@ -157,84 +144,90 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    Future(() {
+      ref
+          .read(sectionsNotifierProvider.notifier)
+          .loadSections(widget.story.storyId!);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final sectionsAsync = ref.watch(sectionsNotifierProvider);
 
-    // Only show sections for the current story
-    List<StorySection> sectionsForCurrentStory = [];
-    if (sectionsAsync is AsyncData<List<StorySection>>) {
-      sectionsForCurrentStory = sectionsAsync.value
-          .where((s) => s.storyId == widget.story.storyId!)
-          .toList();
-    }
-
     return Scaffold(
       appBar: AppBar(
-        title: Text('Edit Sections — ${widget.story.title}'),
+        title: Text("Edit Sections: ${widget.story.title}"),
         centerTitle: true,
       ),
       body: sectionsAsync.when(
-        data: (_) => sectionsForCurrentStory.isEmpty
-            ? Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text(
-                      "Empty: Add Sections to complete your story!",
-                      style: TextStyle(fontSize: 16),
-                    ),
-                    const SizedBox(height: 12),
-                    ElevatedButton.icon(
-                      onPressed: () => _addOrEditSection(),
-                      icon: const Icon(Icons.add),
-                      label: const Text("Add Section"),
-                    ),
-                  ],
-                ),
-              )
-            : ListView(
-                padding: const EdgeInsets.all(12),
-                children: sectionsForCurrentStory.map((section) {
-                  return Card(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    elevation: 2,
-                    child: ListTile(
-                      leading:
-                          section.imageUrl != null &&
-                              section.imageUrl!.isNotEmpty
-                          ? Image.network(
-                              section.imageUrl!,
-                              width: 50,
-                              fit: BoxFit.cover,
-                            )
-                          : const Icon(Icons.image_not_supported),
-                      title: Text(section.text),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            icon: const Icon(
-                              Icons.edit_outlined,
-                              color: Colors.blue,
-                            ),
-                            onPressed: () =>
-                                _addOrEditSection(section: section),
-                          ),
-                          IconButton(
-                            icon: const Icon(
-                              Icons.delete_outlined,
-                              color: Colors.red,
-                            ),
-                            onPressed: () => _deleteSection(section),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }).toList(),
+        data: (sections) {
+          final sectionsForCurrentStory = sections
+              .where((s) => s.storyId == widget.story.storyId!)
+              .toList();
+          if (sectionsForCurrentStory.isEmpty) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    "Empty: Add Sections to complete your story!",
+                    style: TextStyle(fontSize: 16),
+                  ),
+                  const SizedBox(height: 12),
+                  ElevatedButton.icon(
+                    onPressed: () => _addOrEditSection(),
+                    icon: const Icon(Icons.add),
+                    label: const Text("Add Section"),
+                  ),
+                ],
               ),
+            );
+          }
+          return ListView(
+            padding: const EdgeInsets.all(12),
+            children: sectionsForCurrentStory.map((section) {
+              return Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                elevation: 2,
+                child: ListTile(
+                  leading:
+                      section.imageUrl != null && section.imageUrl!.isNotEmpty
+                      ? Image.network(
+                          section.imageUrl!,
+                          width: 50,
+                          fit: BoxFit.cover,
+                        )
+                      : const Icon(Icons.image_not_supported),
+                  title: Text(section.text),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        icon: const Icon(
+                          Icons.edit_outlined,
+                          color: Colors.blue,
+                        ),
+                        onPressed: () => _addOrEditSection(section: section),
+                      ),
+                      IconButton(
+                        icon: const Icon(
+                          Icons.delete_outlined,
+                          color: Colors.red,
+                        ),
+                        onPressed: () => _deleteSection(section),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }).toList(),
+          );
+        },
         error: (e, _) => Center(child: Text("Error: $e")),
         loading: () => const Center(child: CircularProgressIndicator()),
       ),
