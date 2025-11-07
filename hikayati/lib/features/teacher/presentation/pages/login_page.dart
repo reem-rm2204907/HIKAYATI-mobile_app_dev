@@ -102,6 +102,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 height: 50,
                 child: ElevatedButton(
                   onPressed: () async {
+                    FocusScope.of(context).unfocus(); //to avoid double tap for login button, close keyboard 
                     final email = _emailController.text.trim();
                     final password = _passwordController.text.trim();
 
