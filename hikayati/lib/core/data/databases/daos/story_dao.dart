@@ -33,6 +33,4 @@ abstract class StoryDao {
   @Query("UPDATE stories SET isPublished=1 WHERE storyId=:id")
   Future<void> publishStory(int id);
 
-  @Query("UPDATE stories SET quizId=:quizId WHERE storyId=:storyId")
-  Future<void> attachQuizToStory(int quizId, int storyId);
 }

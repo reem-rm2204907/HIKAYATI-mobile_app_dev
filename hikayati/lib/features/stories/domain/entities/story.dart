@@ -7,11 +7,6 @@ import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 
   foreignKeys: [
     ForeignKey(
-      childColumns: ["quizId"],
-      parentColumns: ["quizId"],
-      entity: StoryQuiz,
-    ),
-    ForeignKey(
       childColumns: ["teacherId"],
       parentColumns: ["teacherId"],
       entity: Teacher,
@@ -29,13 +24,11 @@ class Story {
   final int numberOfPages;
   final int publishedYear;
   final bool isPublished;
-  int? quizId;
   final int teacherId;
   String? imageUrl;
 
   Story({
     this.storyId,
-    this.quizId,
     required this.teacherId,
     required this.imageUrl,
     required this.isPublished,
@@ -51,7 +44,6 @@ class Story {
   factory Story.fromJson(Map<String, dynamic> json) {
     return Story(
       storyId: json['storyId'] as int?,
-      quizId: json['quizId'] as int?,
       teacherId: json['teacherId'] as int,
       title: json['title'] as String,
       language: json['language'] as String,
@@ -68,7 +60,6 @@ class Story {
   Map<String, dynamic> toJson() {
     return {
       'storyId': storyId,
-      'quizId': quizId,
       'teacherId': teacherId,
       'title': title,
       'language': language,

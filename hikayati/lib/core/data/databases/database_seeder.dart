@@ -1,6 +1,7 @@
 
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hikayati/core/data/databases/app_database.dart';
 import 'package:hikayati/features/quiz/domain/entities/answer.dart';
@@ -13,11 +14,12 @@ import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 class DatabaseSeeder {
   static Future<void> seedDatabase(AppDatabase database) async {
     final teachers = await database.teacherDao.getTeachers();
-    if (teachers.isNotEmpty){
+    final stories = await database.storyDao.getStories();
+    if (teachers.isNotEmpty && stories.isNotEmpty){
       return; // already initialized
     }
     await _initializeTeachers(database);
-    await _initializeStories(database); // error caused by quizId
+    await _initializeStories(database); 
     await _initializeQuizzes(database);
     await _initializeQuestions(database);
     await _initializeAnswers(database);
