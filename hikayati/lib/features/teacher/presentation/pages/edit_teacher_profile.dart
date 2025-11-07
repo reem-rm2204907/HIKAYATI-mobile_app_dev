@@ -125,7 +125,7 @@ class _EditTeacherProfileScreenState
                 ref.read(currentLoggedTeacherProvider.notifier).state =
                     updatedTeacher;
 
-                context.go(AppRouter.storiesPage.path);
+                context.go("/profileScreenPage");
               },
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 50),

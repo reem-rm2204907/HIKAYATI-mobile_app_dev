@@ -75,7 +75,7 @@ class AppRouter {
         builder: (context, state, child) {
           final path = state.uri.path;
           int index = 0;
-          if (path.contains("/teacherLogin")) {
+          if (path.contains("/profileScreenPage")) {
             index = 1;
           }
           String title = "";
