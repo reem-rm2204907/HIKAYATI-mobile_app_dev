@@ -75,10 +75,18 @@ class AppRouter {
         builder: (context, state, child) {
           final path = state.uri.path;
           int index = 0;
-          if (path.contains("/teacherLogin")) {
+          if (path.contains("/profileScreenPage")) {
             index = 1;
           }
-          return MainScaffold(currentIndex: index, child: child);
+          String title = "";
+          if (path == AppRouter.storiesPage.path) {
+            title = "Stories Dashboard";
+          } else if (path == AppRouter.teacherStoriesPage.path) {
+            title = "Stories Dashboard";
+          } else {
+            title = "Profile";
+          }
+          return MainScaffold(currentIndex: index, title: title, child: child);
         },
         routes: [
           GoRoute(

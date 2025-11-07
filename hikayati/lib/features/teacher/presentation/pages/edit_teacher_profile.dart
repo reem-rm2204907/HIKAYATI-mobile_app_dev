@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hikayati/core/navigation/app_router.dart';
 import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 import 'package:hikayati/features/teacher/presentation/providers/current_logged_in_teacher_provider.dart';
 import 'package:hikayati/features/teacher/presentation/providers/teacher_provider.dart';
@@ -125,7 +124,7 @@ class _EditTeacherProfileScreenState
                 ref.read(currentLoggedTeacherProvider.notifier).state =
                     updatedTeacher;
 
-                context.go(AppRouter.storiesPage.path);
+                context.go("/profileScreenPage");
               },
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 50),

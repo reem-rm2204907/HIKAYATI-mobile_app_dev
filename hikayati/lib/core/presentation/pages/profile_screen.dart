@@ -62,6 +62,7 @@ class ProfileScreen extends ConsumerWidget {
           if (userRole == UserRole.teacher)
             TextButton.icon(
               onPressed: () {
+                ref.read(currentLoggedTeacherProvider.notifier).state=null;
                 context.go(AppRouter.storiesPage.path);
               },
               icon: Icon(Icons.logout, color: Colors.red),

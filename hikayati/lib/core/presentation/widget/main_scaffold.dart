@@ -1,26 +1,75 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/navigation/app_router.dart';
+import 'package:hikayati/features/teacher/presentation/providers/current_logged_in_teacher_provider.dart';
 
-class MainScaffold extends StatelessWidget {
+class MainScaffold extends ConsumerWidget {
   final Widget child;
   final int currentIndex;
+  final String title;
   const MainScaffold({
     super.key,
     required this.child,
+    required this.title,
     required this.currentIndex,
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final teacherstate = ref.watch(currentLoggedTeacherProvider);
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Stories Dashboard",
+          title,
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: Colors.blue,
         centerTitle: true,
+        actions: [
+          if (teacherstate != null)
+            IconButton(
+              icon: Icon(Icons.logout, color: Colors.red),
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: Text(
+                      "Logout",
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    content: Text(
+                      "Are you sure you want to logout?",
+                      style: TextStyle(color: Colors.grey[600]),
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        child: Text(
+                          "Cancel",
+                          style: TextStyle(color: Colors.grey[600]),
+                        ),
+                      ),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          backgroundColor: Colors.red,
+                          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))
+                        ),
+                        onPressed: () {
+                          ref.read(currentLoggedTeacherProvider.notifier).state=null;
+                          Navigator.of(context).pop();
+                          context.go(AppRouter.storiesPage.path);
+                        },
+                        child: Text("Logout"),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+        ],
       ),
       drawer: Drawer(
         child: ListView(
@@ -50,17 +99,18 @@ class MainScaffold extends StatelessWidget {
                 context.go(AppRouter.storiesPage.path);
               },
             ),
-            ListTile(
-              leading: Icon(Icons.lock, color: Colors.blue),
-              title: const Text(
-                'Teacher Login',
-                style: TextStyle(fontWeight: FontWeight.bold),
+            if (teacherstate == null)
+              ListTile(
+                leading: Icon(Icons.lock, color: Colors.blue),
+                title: const Text(
+                  'Teacher Login',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                onTap: () {
+                  context.pop();
+                  context.push(AppRouter.teacherLogin.path);
+                },
               ),
-              onTap: () {
-                context.pop();
-                context.push(AppRouter.teacherLogin.path);
-              },
-            ),
             ListTile(
               leading: Icon(Icons.language, color: Colors.blue),
               title: const Text(
@@ -96,7 +146,13 @@ class MainScaffold extends StatelessWidget {
         currentIndex: currentIndex,
         onTap: (index) {
           if (index == 0) {
-            context.go(AppRouter.storiesPage.path);
+            //logged teacher
+            final teacher = ref.read(currentLoggedTeacherProvider);
+            if (teacher != null) {
+              context.go(AppRouter.teacherStoriesPage.path);
+            } else {
+              context.go(AppRouter.storiesPage.path);
+            }
           } else {
             context.go("/profileScreenPage");
           }
