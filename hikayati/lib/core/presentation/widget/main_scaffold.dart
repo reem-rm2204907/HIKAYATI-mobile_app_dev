@@ -45,7 +45,24 @@ class MainScaffold extends ConsumerWidget {
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        child: Text("Cancel", style: TextStyle(color: Colors.grey[600]),),
+                        child: Text(
+                          "Cancel",
+                          style: TextStyle(color: Colors.grey[600]),
+                        ),
+                      ),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          backgroundColor: Colors.red,
+                          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))
+                        ),
+                        onPressed: () {
+                          ref.read(currentLoggedTeacherProvider.notifier).state=null;
+                          Navigator.of(context).pop();
+                          context.go(AppRouter.storiesPage.path);
+                        },
+                        child: Text("Logout"),
                       ),
                     ],
                   ),
