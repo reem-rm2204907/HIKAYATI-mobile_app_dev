@@ -1,7 +1,4 @@
-
 import 'dart:convert';
-
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hikayati/core/data/databases/app_database.dart';
 import 'package:hikayati/features/quiz/domain/entities/answer.dart';
@@ -15,11 +12,11 @@ class DatabaseSeeder {
   static Future<void> seedDatabase(AppDatabase database) async {
     final teachers = await database.teacherDao.getTeachers();
     final stories = await database.storyDao.getStories();
-    if (teachers.isNotEmpty && stories.isNotEmpty){
+    if (teachers.isNotEmpty && stories.isNotEmpty) {
       return; // already initialized
     }
     await _initializeTeachers(database);
-    await _initializeStories(database); 
+    await _initializeStories(database);
     await _initializeQuizzes(database);
     await _initializeQuestions(database);
     await _initializeAnswers(database);
@@ -32,14 +29,16 @@ class DatabaseSeeder {
     final teachers = jsonList.map((j) => Teacher.fromJson(j)).toList();
     await database.teacherDao.insertTeachers(teachers);
   }
+
   static _initializeStories(AppDatabase database) async {
     final jsonRaw = await rootBundle.loadString('assets/data/stories.json');
     final List<dynamic> jsonList = json.decode(jsonRaw);
     final stories = jsonList.map((j) => Story.fromJson(j)).toList();
-    for (Story story in stories){
+    for (Story story in stories) {
       await database.storyDao.addStory(story);
     }
   }
+
   static _initializeQuizzes(AppDatabase database) async {
     final jsonRaw = await rootBundle.loadString('assets/data/quizzes.json');
     final List<dynamic> jsonList = json.decode(jsonRaw);
@@ -48,14 +47,16 @@ class DatabaseSeeder {
       await database.quizDao.uploadQuiz(quiz);
     }
   }
+
   static _initializeQuestions(AppDatabase database) async {
     final jsonRaw = await rootBundle.loadString('assets/data/questions.json');
     final List<dynamic> jsonList = json.decode(jsonRaw);
     final questions = jsonList.map((j) => Question.fromJson(j)).toList();
     for (Question question in questions) {
       await database.questionDao.addQuestion(question);
-    } 
+    }
   }
+
   static _initializeAnswers(AppDatabase database) async {
     final jsonRaw = await rootBundle.loadString('assets/data/answers.json');
     final List<dynamic> jsonList = json.decode(jsonRaw);
@@ -64,6 +65,7 @@ class DatabaseSeeder {
       await database.answerDao.addAnswer(answer);
     }
   }
+
   static _initializeSections(AppDatabase database) async {
     final jsonRaw = await rootBundle.loadString('assets/data/sections.json');
     final List<dynamic> jsonList = json.decode(jsonRaw);
