@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/navigation/app_router.dart';
+import 'package:hikayati/features/teacher/presentation/providers/current_logged_in_teacher_provider.dart';
 
-class MainScaffold extends StatelessWidget {
+class MainScaffold extends ConsumerWidget {
   final Widget child;
   final int currentIndex;
   final String title;
@@ -14,7 +16,7 @@ class MainScaffold extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -98,6 +100,8 @@ class MainScaffold extends StatelessWidget {
         currentIndex: currentIndex,
         onTap: (index) {
           if (index == 0) {
+            //logged teacher
+            final teacher =ref.read(currentLoggedTeacherProvider);
             context.go(AppRouter.storiesPage.path);
           } else {
             context.go("/profileScreenPage");
