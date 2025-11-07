@@ -5,9 +5,11 @@ import 'package:hikayati/core/navigation/app_router.dart';
 class MainScaffold extends StatelessWidget {
   final Widget child;
   final int currentIndex;
+  final String title;
   const MainScaffold({
     super.key,
     required this.child,
+    required this.title,
     required this.currentIndex,
   });
 
@@ -16,7 +18,7 @@ class MainScaffold extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Stories Dashboard",
+          title,
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: Colors.blue,
