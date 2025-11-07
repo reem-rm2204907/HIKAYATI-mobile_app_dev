@@ -18,17 +18,9 @@ abstract class StoryDao {
   @update
   Future<void> editStory(Story story);
 
-  @Query("SELECT * FROM stories WHERE level=:level")
-  Future<List<Story>> getStoriesByLevel(String level);
-
   @Query("SELECT * FROM stories WHERE isPublished=1")
   Future<List<Story>> getPublishedStories();
 
-  @Query("SELECT * FROM stories WHERE language=:language")
-  Future<List<Story>> getStoriesByLanguage(String language);
-
-  @Query("SELECT * FROM stories WHERE title=:title")
-  Future<List<Story>> getStoriesByTitle(String title);
 
   @Query("UPDATE stories SET isPublished=1 WHERE storyId=:id")
   Future<void> publishStory(int id);
