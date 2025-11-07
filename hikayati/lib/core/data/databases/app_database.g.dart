@@ -76,8 +76,6 @@ class _$AppDatabase extends AppDatabase {
 
   StoryDao? _storyDaoInstance;
 
-  QuizDao? _quizDaoInstance;
-
   QuestionDao? _questionDaoInstance;
 
   AnswerDao? _answerDaoInstance;
@@ -132,11 +130,6 @@ class _$AppDatabase extends AppDatabase {
   @override
   StoryDao get storyDao {
     return _storyDaoInstance ??= _$StoryDao(database, changeListener);
-  }
-
-  @override
-  QuizDao get quizDao {
-    return _quizDaoInstance ??= _$QuizDao(database, changeListener);
   }
 
   @override
@@ -456,78 +449,6 @@ class _$StoryDao extends StoryDao {
   @override
   Future<void> deleteStory(Story story) async {
     await _storyDeletionAdapter.delete(story);
-  }
-}
-
-class _$QuizDao extends QuizDao {
-  _$QuizDao(
-    this.database,
-    this.changeListener,
-  )   : _queryAdapter = QueryAdapter(database),
-        _storyQuizInsertionAdapter = InsertionAdapter(
-            database,
-            'StoryQuiz',
-            (StoryQuiz item) => <String, Object?>{
-                  'quizId': item.quizId,
-                  'title': item.title,
-                  'storyId': item.storyId,
-                  'numberOfQuestions': item.numberOfQuestions
-                }),
-        _storyQuizUpdateAdapter = UpdateAdapter(
-            database,
-            'StoryQuiz',
-            ['quizId'],
-            (StoryQuiz item) => <String, Object?>{
-                  'quizId': item.quizId,
-                  'title': item.title,
-                  'storyId': item.storyId,
-                  'numberOfQuestions': item.numberOfQuestions
-                });
-
-  final sqflite.DatabaseExecutor database;
-
-  final StreamController<String> changeListener;
-
-  final QueryAdapter _queryAdapter;
-
-  final InsertionAdapter<StoryQuiz> _storyQuizInsertionAdapter;
-
-  final UpdateAdapter<StoryQuiz> _storyQuizUpdateAdapter;
-
-  @override
-  Future<List<StoryQuiz>> getQuizes() async {
-    return _queryAdapter.queryList('SELECT * FROM StoryQuiz',
-        mapper: (Map<String, Object?> row) => StoryQuiz(
-            quizId: row['quizId'] as int?,
-            storyId: row['storyId'] as int,
-            title: row['title'] as String,
-            numberOfQuestions: row['numberOfQuestions'] as int));
-  }
-
-  @override
-  Future<StoryQuiz?> getQuizById(int quizId) async {
-    return _queryAdapter.query('SELECT * FROM StoryQuiz WHERE quizId = ?1',
-        mapper: (Map<String, Object?> row) => StoryQuiz(
-            quizId: row['quizId'] as int?,
-            storyId: row['storyId'] as int,
-            title: row['title'] as String,
-            numberOfQuestions: row['numberOfQuestions'] as int),
-        arguments: [quizId]);
-  }
-
-  @override
-  Future<void> uploadQuiz(StoryQuiz quiz) async {
-    await _storyQuizInsertionAdapter.insert(quiz, OnConflictStrategy.abort);
-  }
-
-  @override
-  Future<void> saveQuiz(StoryQuiz quiz) async {
-    await _storyQuizUpdateAdapter.update(quiz, OnConflictStrategy.abort);
-  }
-
-  @override
-  Future<void> editQuiz(StoryQuiz quiz) async {
-    await _storyQuizUpdateAdapter.update(quiz, OnConflictStrategy.abort);
   }
 }
 

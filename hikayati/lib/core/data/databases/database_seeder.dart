@@ -17,7 +17,7 @@ class DatabaseSeeder {
     }
     await _initializeTeachers(database);
     await _initializeStories(database);
-    await _initializeQuizzes(database);
+    //await _initializeQuizzes(database);
     await _initializeQuestions(database);
     await _initializeAnswers(database);
     await _initializeSections(database);
@@ -39,14 +39,14 @@ class DatabaseSeeder {
     }
   }
 
-  static _initializeQuizzes(AppDatabase database) async {
-    final jsonRaw = await rootBundle.loadString('assets/data/quizzes.json');
-    final List<dynamic> jsonList = json.decode(jsonRaw);
-    final quizzes = jsonList.map((j) => StoryQuiz.fromJson(j)).toList();
-    for (StoryQuiz quiz in quizzes) {
-      await database.quizDao.uploadQuiz(quiz);
-    }
-  }
+  // static _initializeQuizzes(AppDatabase database) async {
+  //   final jsonRaw = await rootBundle.loadString('assets/data/quizzes.json');
+  //   final List<dynamic> jsonList = json.decode(jsonRaw);
+  //   final quizzes = jsonList.map((j) => StoryQuiz.fromJson(j)).toList();
+  //   for (StoryQuiz quiz in quizzes) {
+  //     await database.quizDao.uploadQuiz(quiz);
+  //   }
+  // }
 
   static _initializeQuestions(AppDatabase database) async {
     final jsonRaw = await rootBundle.loadString('assets/data/questions.json');

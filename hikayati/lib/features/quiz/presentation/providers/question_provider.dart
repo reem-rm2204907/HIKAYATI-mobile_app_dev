@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hikayati/features/quiz/domain/contracts/question_repository.dart';
 import 'package:hikayati/features/quiz/domain/entities/question.dart';
-import 'package:hikayati/features/quiz/presentation/providers/quiz_repo_provider.dart';
+import 'package:hikayati/features/quiz/presentation/providers/question_repo_provider.dart';
 
 class QuestionNotifier extends AsyncNotifier<List<Question>> {
   late QuestionRepository questionRepo;

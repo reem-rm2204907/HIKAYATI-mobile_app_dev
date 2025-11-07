@@ -228,7 +228,6 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
               error: (e, _) => Center(child: Text("Error: $e")),
               loading: () => const Center(child: CircularProgressIndicator()),
             ),
-
             const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
@@ -260,7 +259,10 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
                 height: 50,
                 child: ElevatedButton.icon(
                   onPressed: () {
-                    context.push(AppRouter.editSection.path, extra: widget.story);
+                    context.push(
+                      AppRouter.editSection.path,
+                      extra: widget.story,
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
@@ -292,16 +294,16 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
     //   .read(quizNotifierProvider.notifier)
     //   .getQuizById(widget.story.storyId!); // implement this if you don't have it
 
-  // final quizId = quiz?.quizId!;
+    // final quizId = quiz?.quizId!;
 
-  context.pushNamed(
-    'quizesByTeacher',
-    extra: {
-      // 'quizId': quizId,
-      'storyId': widget.story.storyId!,
-      'title'  : widget.story.title,
-      'story'  : widget.story,
-    },
-  );
+    context.pushNamed(
+      'quizesByTeacher',
+      extra: {
+        // 'quizId': quizId,
+        'storyId': widget.story.storyId!,
+        'title': widget.story.title,
+        'story': widget.story,
+      },
+    );
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hikayati/features/quiz/domain/contracts/answer_repository.dart';
 import 'package:hikayati/features/quiz/domain/entities/answer.dart';
-import 'package:hikayati/features/quiz/presentation/providers/quiz_repo_provider.dart';
+import 'package:hikayati/features/quiz/presentation/providers/answer_repo_provider.dart';
 
 class AnswerNotifier extends AsyncNotifier<List<Answer>> {
   late AnswerRepository answerRepo;
@@ -55,13 +55,11 @@ class AnswerNotifier extends AsyncNotifier<List<Answer>> {
       state = AsyncError(err, stackTrace);
     }
   }
-  
+
   Future<List<Answer>> getAnswersList(int questionId) async {
     //state = const AsyncLoading();
     try {
-      return await answerRepo.getAnswersForQuestion(
-        questionId,
-      );
+      return await answerRepo.getAnswersForQuestion(questionId);
       //state = AsyncData(questionAnswers);
     } catch (err, stackTrace) {
       state = AsyncError(err, stackTrace);

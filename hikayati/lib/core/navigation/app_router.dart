@@ -132,40 +132,40 @@ class AppRouter {
         builder: (context, state) => teacherSignUp.screen,
       ),
 
-      GoRoute(
-        path: '/QuizPage',
-        name: 'QuizPage',
-        builder: (context, state) {
-          final extra = state.extra as Map<String, dynamic>? ?? const {};
-          final quizId = extra['quizId'] as int?;
-          final storyId = extra['storyId'] as int?;
-          // final title=extra['storyTitle'] as String;
-          return QuizPage(
-            quizId: quizId,
-            storyId: storyId,
-            // storyTitle: title,
-          );
-        },
-      ),
+      // GoRoute(
+      //   path: '/QuizPage',
+      //   name: 'QuizPage',
+      //   builder: (context, state) {
+      //     final extra = state.extra as Map<String, dynamic>? ?? const {};
+      //     final quizId = extra['quizId'] as int?;
+      //     final storyId = extra['storyId'] as int?;
+      //     // final title=extra['storyTitle'] as String;
+      //     return QuizPage(
+      //       quizId: quizId,
+      //       storyId: storyId,
+      //       // storyTitle: title,
+      //     );
+      //   },
+      // ),
 
-      GoRoute(
-        path: '/quizesByTeacher',
-        name: 'quizesByTeacher',
-        builder: (context, state) {
-          final extra = state.extra as Map<String, dynamic>? ?? const {};
-          // final quizId = extra['quizId'] as int;
-          final storyId = extra['storyId'] as int;
-          final title = extra['title'] as String;
-          final story=extra['story'] as Story;
+      // GoRoute(
+      //   path: '/quizesByTeacher',
+      //   name: 'quizesByTeacher',
+      //   builder: (context, state) {
+      //     final extra = state.extra as Map<String, dynamic>? ?? const {};
+      //     // final quizId = extra['quizId'] as int;
+      //     final storyId = extra['storyId'] as int;
+      //     final title = extra['title'] as String;
+      //     final story=extra['story'] as Story;
 
-          return Quizesbyteacher(
-            // quizId: quizId,
-            storyId: storyId,
-            storyTitle: title,
-            story: story,
-          );
-        },
-      ),
+      //     return Quizesbyteacher(
+      //       // quizId: quizId,
+      //       storyId: storyId,
+      //       storyTitle: title,
+      //       story: story,
+      //     );
+      //   },
+      // ),
       GoRoute(
         name: addStory.name,
         path: addStory.path,

@@ -20,7 +20,7 @@ part 'app_database.g.dart'; // Generated code
 abstract class AppDatabase extends FloorDatabase {
   TeacherDao get teacherDao;
   StoryDao get storyDao;
-  QuizDao get quizDao;
+  //QuizDao get quizDao;
   QuestionDao get questionDao;
   AnswerDao get answerDao;
   SectionDao get sectionDao;
