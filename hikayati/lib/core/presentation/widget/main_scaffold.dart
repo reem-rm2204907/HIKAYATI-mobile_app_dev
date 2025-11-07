@@ -101,8 +101,12 @@ class MainScaffold extends ConsumerWidget {
         onTap: (index) {
           if (index == 0) {
             //logged teacher
-            final teacher =ref.read(currentLoggedTeacherProvider);
-            context.go(AppRouter.storiesPage.path);
+            final teacher = ref.read(currentLoggedTeacherProvider);
+            if (teacher != null) {
+              context.go(AppRouter.teacherStoriesPage.path);
+            } else {
+              context.go(AppRouter.storiesPage.path);
+            }
           } else {
             context.go("/profileScreenPage");
           }
