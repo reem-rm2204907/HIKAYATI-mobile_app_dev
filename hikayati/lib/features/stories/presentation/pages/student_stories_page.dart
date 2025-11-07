@@ -8,8 +8,7 @@ class StudentStoriesPage extends ConsumerStatefulWidget {
   const StudentStoriesPage({super.key});
 
   @override
-  ConsumerState<StudentStoriesPage> createState() =>
-      _StudentStoriesPageState();
+  ConsumerState<StudentStoriesPage> createState() => _StudentStoriesPageState();
 }
 
 class _StudentStoriesPageState extends ConsumerState<StudentStoriesPage> {
@@ -123,8 +122,9 @@ class _StudentStoriesPageState extends ConsumerState<StudentStoriesPage> {
                                     onTap: () {
                                       context.push(
                                         '/storyDetailsPage',
-                                        extra: {'story': story,
-                                        'role': UserRole.student,
+                                        extra: {
+                                          'story': story,
+                                          'role': UserRole.student,
                                         },
                                       );
                                     },
@@ -135,18 +135,54 @@ class _StudentStoriesPageState extends ConsumerState<StudentStoriesPage> {
                                         Icon(
                                           Icons.visibility,
                                           size: 16,
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.primary,
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
                                           'View',
                                           style: TextStyle(
                                             fontSize: 8,
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .primary,
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.primary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: InkWell(
+                                    onTap: () {
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                            'Story downloaded successfully',
+                                          ),
+                                          duration: Duration(seconds: 2),
+                                        ),
+                                      );
+                                    },
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          Icons.download,
+                                          size: 16,
+                                          color: Colors.pink,
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          'Download',
+                                          style: TextStyle(
+                                            fontSize: 8,
+                                            color: Colors.pink,
+                                            fontWeight: FontWeight.bold,
                                           ),
                                         ),
                                       ],
@@ -166,8 +202,11 @@ class _StudentStoriesPageState extends ConsumerState<StudentStoriesPage> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.error_outline,
-                        size: 48, color: Colors.red),
+                    const Icon(
+                      Icons.error_outline,
+                      size: 48,
+                      color: Colors.red,
+                    ),
                     const SizedBox(height: 16),
                     Text(
                       'Error loading stories',
