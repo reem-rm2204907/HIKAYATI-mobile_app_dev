@@ -50,8 +50,6 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final storiesAsync = ref.read(storyNotifierProvider);
-
     return Scaffold(
       appBar: AppBar(
         title: isEdit ? Text("Edit Story") : Text("Add New Story"),
