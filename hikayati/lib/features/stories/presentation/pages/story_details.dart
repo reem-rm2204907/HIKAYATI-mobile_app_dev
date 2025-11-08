@@ -3,12 +3,6 @@ import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:go_router/go_router.dart";
 import "package:hikayati/core/domain/enums/user_role.dart";
 import "package:hikayati/core/navigation/app_router.dart";
-import "package:hikayati/features/quiz/domain/entities/answer.dart";
-import "package:hikayati/features/quiz/domain/entities/question.dart";
-import "package:hikayati/features/quiz/domain/entities/story_quiz.dart";
-import "package:hikayati/features/quiz/presentation/providers/answer_provider.dart";
-import "package:hikayati/features/quiz/presentation/providers/question_provider.dart";
-import "package:hikayati/features/quiz/presentation/providers/quiz_provider.dart";
 import "package:hikayati/features/stories/domain/entities/story.dart";
 import "package:hikayati/features/stories/presentation/providers/sections_provider.dart";
 
@@ -16,7 +10,7 @@ class StoryDetails extends ConsumerStatefulWidget {
   final Story story;
   final UserRole role;
 
-  StoryDetails({super.key, required this.story, required this.role});
+  const StoryDetails({super.key, required this.story, required this.role});
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _StoryDetailsState();
@@ -228,7 +222,6 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
               error: (e, _) => Center(child: Text("Error: $e")),
               loading: () => const Center(child: CircularProgressIndicator()),
             ),
-
             const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
@@ -260,7 +253,10 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
                 height: 50,
                 child: ElevatedButton.icon(
                   onPressed: () {
-                    context.push(AppRouter.editSection.path, extra: widget.story);
+                    context.push(
+                      AppRouter.editSection.path,
+                      extra: widget.story,
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
@@ -285,23 +281,25 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
     );
   }
 
-  _takeQuiz(BuildContext context, WidgetRef ref) async {}
+  _takeQuiz(BuildContext context, WidgetRef ref) async {
+    context.push("/studentsQuizPage",
+      extra: {
+        'storyId': widget.story.storyId,
+        'title': widget.story.title,
+        'story': widget.story,
+      },
+    );
+  }
 
   _editQuiz(BuildContext context, WidgetRef ref) async {
-    // final quiz = await ref
-    //   .read(quizNotifierProvider.notifier)
-    //   .getQuizById(widget.story.storyId!); // implement this if you don't have it
-
-  // final quizId = quiz?.quizId!;
-
-  context.pushNamed(
-    'quizesByTeacher',
-    extra: {
-      // 'quizId': quizId,
-      'storyId': widget.story.storyId!,
-      'title'  : widget.story.title,
-      'story'  : widget.story,
-    },
-  );
+    context.pushNamed(
+      'quizesByTeacher',
+      extra: {
+        'storyId': widget.story.storyId,
+        'title': widget.story.title,
+        'story': widget.story,
+        'role'   : widget.role,
+      },
+    );
   }
 }

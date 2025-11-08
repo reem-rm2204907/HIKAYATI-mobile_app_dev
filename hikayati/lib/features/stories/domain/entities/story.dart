@@ -1,5 +1,5 @@
 import 'package:floor/floor.dart';
-import 'package:hikayati/features/quiz/domain/entities/story_quiz.dart';
+import 'package:hikayati/features/quiz/domain/entities/question.dart';
 import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
 
 @Entity(
@@ -11,11 +11,17 @@ import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
       parentColumns: ["teacherId"],
       entity: Teacher,
     ),
+    ForeignKey(
+      childColumns: ["questionId"],
+      parentColumns: ["questionId"],
+      entity: Question,
+    ),
   ],
 )
 class Story {
   @PrimaryKey(autoGenerate: true)
   int? storyId;
+  final int? questionId;
   final String title;
   final String author;
   final String language;
@@ -30,6 +36,7 @@ class Story {
 
   Story({
     this.storyId,
+    this.questionId,
     required this.teacherId,
     required this.imageUrl,
     required this.isPublished,
@@ -46,6 +53,7 @@ class Story {
   factory Story.fromJson(Map<String, dynamic> json) {
     return Story(
       storyId: json['storyId'] as int?,
+      questionId: json["questionId"] as int?,
       teacherId: json['teacherId'] as int,
       title: json['title'] as String,
       language: json['language'] as String,
@@ -75,7 +83,5 @@ class Story {
       'imageUrl': imageUrl,
       'audioUrl' : audioUrl,
     };
-    }
-    
   }
-
+}

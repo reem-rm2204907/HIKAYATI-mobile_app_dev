@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 import 'package:go_router/go_router.dart';
 
+
+final selectedFilterTypeProvider = StateProvider<String?>((ref) => null);
 class StudentStoriesPage extends ConsumerStatefulWidget {
   const StudentStoriesPage({super.key});
 
@@ -23,26 +26,79 @@ class _StudentStoriesPageState extends ConsumerState<StudentStoriesPage> {
   @override
   Widget build(BuildContext context) {
     final storiesData = ref.watch(storyNotifierProvider);
+    final selectedFilterType = ref.watch(selectedFilterTypeProvider);
 
     return Scaffold(
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.all(10),
-            child: SearchBar(
-              controller: searchController,
-              leading: const Icon(Icons.search),
-              hintText: "Search by title or author...",
-              onChanged: (value) {
-                final story = ref.read(storyNotifierProvider.notifier);
+            child: Row(
+              children: [
+                Expanded(
+                  child: SearchBar(
+                    controller: searchController,
+                    leading: const Icon(Icons.search),
+                    hintText: selectedFilterType == null
+                        ? "Select the type filter to search..."
+                        : "Search $selectedFilterType...",
+                    onChanged: (value) {
+                      final story = ref.read(storyNotifierProvider.notifier);
 
-                if (value.isEmpty) {
-                  story.allStories();
-                  return;
-                }
+                      if (selectedFilterType == null) {
+                        return;
+                      }
 
-                story.filterByTitle(value);
-              },
+                      if (value.isEmpty) {
+                        story.allStories();
+                        return;
+                      }
+
+                      switch (selectedFilterType) {
+                        case "Level":
+                          story.filterByLevel(value);
+                          break;
+                        case "Title":
+                          story.filterByTitle(value);
+                          break;
+                        case "Language":
+                          story.filterByLanguage(value);
+                          break;
+                      }
+                    },
+                    trailing: [
+                      DropdownButtonHideUnderline(
+                        child: DropdownButton<String>(
+                          icon: const Icon(Icons.arrow_drop_down),
+                          value: selectedFilterType,
+                          items: const [
+                            DropdownMenuItem(
+                              value: "Title",
+                              child: Text("Title"),
+                            ),
+                            DropdownMenuItem(
+                              value: "Level",
+                              child: Text("Level"),
+                            ),
+                            DropdownMenuItem(
+                              value: "Language",
+                              child: Text("Language"),
+                            ),
+                          ],
+                          onChanged: (value) {
+                            if (value != null) {
+                              ref
+                                      .read(selectedFilterTypeProvider.notifier)
+                                      .state =
+                                  value;
+                            }
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
           Expanded(

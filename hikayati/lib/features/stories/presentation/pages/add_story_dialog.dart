@@ -278,6 +278,76 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                   ),
                 ],
               ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      final story = Story(
+                        storyId: _storyId,
+                        title: _titleController.text.trim(),
+                        author: _authorController.text.trim(),
+                        language: _language?.value ?? "",
+                        level: _level?.value ?? "",
+                        keywords: _keywordController.text.trim(),
+                        numberOfPages:
+                            int.tryParse(_pagesController.text.trim()) ?? 0,
+                        publishedYear:
+                            int.tryParse(_yearController.text.trim()) ?? 0,
+                        isPublished: _isPublished ?? false,
+                        teacherId: teacher?.teacherId ?? 0,
+                        imageUrl: _imageController.text.trim(),
+                      );
+                      context.push('/editSection', extra: story);
+                    },
+                    icon: const Icon(Icons.menu_book_sharp, color: Colors.white),
+                    label: const Text(
+                      "Edit Sections",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      minimumSize: const Size(150, 45),
+                    ),
+                  ),
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      final story = Story(
+                        storyId: _storyId,
+                        title: _titleController.text.trim(),
+                        author: _authorController.text.trim(),
+                        language: _language?.value ?? "",
+                        level: _level?.value ?? "",
+                        keywords: _keywordController.text.trim(),
+                        numberOfPages:
+                            int.tryParse(_pagesController.text.trim()) ?? 0,
+                        publishedYear:
+                            int.tryParse(_yearController.text.trim()) ?? 0,
+                        isPublished: _isPublished ?? false,
+                        teacherId: teacher?.teacherId ?? 0,
+                        imageUrl: _imageController.text.trim(),
+                      );
+                      context.push('/QuizPage', extra: story);
+                    },
+                    icon: const Icon(Icons.question_mark_sharp, color: Colors.white),
+                    label: const Text(
+                      "Edit Quiz",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      minimumSize: const Size(150, 45),
+                    ),
+                  ),
+                ],
+              ),
+
               RadioGroup<bool>(
                 groupValue: _isPublished,
                 onChanged: (value) => setState(() {
@@ -287,11 +357,11 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                   children: [
                     ListTile(
                       leading: Radio<bool>(value: true),
-                      title: Text("publish"),
+                      title: Text("Publish"),
                     ),
                     ListTile(
                       leading: Radio<bool>(value: false),
-                      title: Text("do not publish"),
+                      title: Text("Do not publish"),
                     ),
                   ],
                 ),

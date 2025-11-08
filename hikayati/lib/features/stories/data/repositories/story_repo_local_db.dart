@@ -1,4 +1,3 @@
-
 import 'package:hikayati/core/data/databases/daos/story_dao.dart';
 import 'package:hikayati/features/stories/domain/contracts/story_repository.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
@@ -35,28 +34,35 @@ class StoryRepoLocalDb implements StoryRepository {
 
   @override
   Future<List<Story>> getStoriesByLanguage(String language) async {
-    return await _storyDao.getStoriesByLanguage(language);
+    final stories = await _storyDao.getStories();
+    return stories
+        .where((s) => s.language.toLowerCase().contains(language.toLowerCase()))
+        .toList();
   }
 
   @override
   Future<List<Story>> getStoriesByLevel(String level) async {
-    return await _storyDao.getStoriesByLevel(level);
+    final stories = await _storyDao.getStories();
+    return stories
+        .where((s) => s.level.toLowerCase().contains(level.toLowerCase()))
+        .toList();
   }
 
   @override
   Future<List<Story>> getStoriesByTitle(String title) async {
-    return await _storyDao.getStoriesByTitle(title);
+    final stories = await _storyDao.getStories();
+    return stories
+        .where((s) => s.title.toLowerCase().contains(title.toLowerCase()))
+        .toList();
   }
 
   @override
   Future<void> publishStory(int id) async {
     return await _storyDao.publishStory(id);
   }
-  
+
   @override
   Future<Story?> getStoryById(int id) async {
     return await _storyDao.getStoryById(id);
   }
-  
-
 }
