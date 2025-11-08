@@ -104,15 +104,15 @@ class _$AppDatabase extends AppDatabase {
       },
       onCreate: (database, version) async {
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `questionId` INTEGER, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `teacherId` INTEGER NOT NULL, `imageUrl` TEXT, `audioUrl` TEXT, FOREIGN KEY (`teacherId`) REFERENCES `teachers` (`teacherId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY (`questionId`) REFERENCES `questions` (`questionId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `questionId` INTEGER, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `teacherId` INTEGER NOT NULL, `imageUrl` TEXT, `audioUrl` TEXT, FOREIGN KEY (`teacherId`) REFERENCES `teachers` (`teacherId`) ON UPDATE CASCADE ON DELETE CASCADE, FOREIGN KEY (`questionId`) REFERENCES `questions` (`questionId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `teachers` (`teacherId` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL, `password` TEXT NOT NULL)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `questions` (`questionId` INTEGER PRIMARY KEY AUTOINCREMENT, `storyId` INTEGER NOT NULL, `questionStatement` TEXT NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+            'CREATE TABLE IF NOT EXISTS `questions` (`questionId` INTEGER PRIMARY KEY AUTOINCREMENT, `storyId` INTEGER NOT NULL, `questionStatement` TEXT NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE CASCADE ON DELETE CASCADE)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `Answers` (`answerId` INTEGER PRIMARY KEY AUTOINCREMENT, `questionId` INTEGER NOT NULL, `answerText` TEXT NOT NULL, `isCorrectOption` INTEGER NOT NULL, FOREIGN KEY (`questionId`) REFERENCES `questions` (`questionId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+            'CREATE TABLE IF NOT EXISTS `Answers` (`answerId` INTEGER PRIMARY KEY AUTOINCREMENT, `questionId` INTEGER NOT NULL, `answerText` TEXT NOT NULL, `isCorrectOption` INTEGER NOT NULL, FOREIGN KEY (`questionId`) REFERENCES `questions` (`questionId`) ON UPDATE CASCADE ON DELETE CASCADE)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `storySections` (`sectionId` INTEGER PRIMARY KEY AUTOINCREMENT, `storyId` INTEGER NOT NULL, `imageUrl` TEXT, `text` TEXT NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+            'CREATE TABLE IF NOT EXISTS `storySections` (`sectionId` INTEGER PRIMARY KEY AUTOINCREMENT, `storyId` INTEGER NOT NULL, `imageUrl` TEXT, `text` TEXT NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE CASCADE ON DELETE CASCADE)');
 
         await callback?.onCreate?.call(database, version);
       },
