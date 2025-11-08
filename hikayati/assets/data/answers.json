@@ -2,271 +2,181 @@
   {
     "answerId": 1,
     "questionId": 1,
-    "answerText": "An uncharted planet",
-    "isCorrectOption": true
+    "answerText": "He wants to find some friends",
+    "isCorrectOption": false
   },
   {
     "answerId": 2,
     "questionId": 1,
-    "answerText": "A lost city",
-    "isCorrectOption": false
+    "answerText": "He can't find any honey in his cupboard",
+    "isCorrectOption": true
   },
   {
     "answerId": 3,
     "questionId": 1,
-    "answerText": "A meteor field",
+    "answerText": "He wants to collect wood with a stick",
     "isCorrectOption": false
   },
   {
     "answerId": 4,
     "questionId": 2,
-    "answerText": "Alien signals",
+    "answerText": "Thousands of bees fly out and chase him",
     "isCorrectOption": true
   },
   {
     "answerId": 5,
     "questionId": 2,
-    "answerText": "Volcanic lava",
+    "answerText": "He finds all the honey he wanted",
     "isCorrectOption": false
   },
   {
     "answerId": 6,
     "questionId": 2,
-    "answerText": "Frozen water",
+    "answerText": "The bee apologizes and shares the honey",
     "isCorrectOption": false
   },
   {
     "answerId": 7,
     "questionId": 3,
-    "answerText": "Artifacts and symbols",
-    "isCorrectOption": true
+    "answerText": "Help the little red hen look for worms",
+    "isCorrectOption": false
   },
   {
     "answerId": 8,
     "questionId": 3,
-    "answerText": "New technology",
-    "isCorrectOption": false
+    "answerText": "Sleep and watch TV",
+    "isCorrectOption": true
   },
   {
     "answerId": 9,
     "questionId": 3,
-    "answerText": "Space crystals",
+    "answerText": "Pick raspberries from the bush",
     "isCorrectOption": false
   },
   {
     "answerId": 10,
     "questionId": 4,
-    "answerText": "In her backyard",
-    "isCorrectOption": true
+    "answerText": "She ate it too quickly and there was none left",
+    "isCorrectOption": false
   },
   {
     "answerId": 11,
     "questionId": 4,
-    "answerText": "At school",
+    "answerText": "The cake was too small to share",
     "isCorrectOption": false
   },
   {
     "answerId": 12,
     "questionId": 4,
-    "answerText": "At a park",
-    "isCorrectOption": false
+    "answerText": "They refused to help her make it",
+    "isCorrectOption": true
   },
   {
     "answerId": 13,
     "questionId": 5,
-    "answerText": "It changed color",
-    "isCorrectOption": true
+    "answerText": "A worm",
+    "isCorrectOption": false
   },
   {
     "answerId": 14,
     "questionId": 5,
-    "answerText": "It disappeared",
-    "isCorrectOption": false
+    "answerText": "A piece of cheese",
+    "isCorrectOption": true
   },
   {
     "answerId": 15,
     "questionId": 5,
-    "answerText": "It grew smaller",
+    "answerText": "A berry",
     "isCorrectOption": false
   },
   {
     "answerId": 16,
     "questionId": 6,
-    "answerText": "Kindness and growth",
-    "isCorrectOption": true
+    "answerText": "He shakes the tree until the cheese falls",
+    "isCorrectOption": false
   },
   {
     "answerId": 17,
     "questionId": 6,
-    "answerText": "Fear and pride",
+    "answerText": "He climbs up the tree and takes it",
     "isCorrectOption": false
   },
   {
     "answerId": 18,
     "questionId": 6,
-    "answerText": "Anger and greed",
-    "isCorrectOption": false
+    "answerText": "He flatters her and asks her to sing",
+    "isCorrectOption": true
   },
   {
     "answerId": 19,
     "questionId": 7,
-    "answerText": "Captain Omar",
-    "isCorrectOption": true
+    "answerText": "Her friends to come over",
+    "isCorrectOption": false
   },
   {
     "answerId": 20,
     "questionId": 7,
-    "answerText": "Dr. Layla",
-    "isCorrectOption": false
+    "answerText": "Summer to arrive",
+    "isCorrectOption": true
   },
   {
     "answerId": 21,
     "questionId": 7,
-    "answerText": "Professor Noor",
+    "answerText": "The school bus",
     "isCorrectOption": false
   },
   {
     "answerId": 22,
     "questionId": 8,
-    "answerText": "Glowing sea creatures",
-    "isCorrectOption": true
+    "answerText": "It was selling ice cream because summer had arrived",
+    "isCorrectOption": false
   },
   {
     "answerId": 23,
     "questionId": 8,
-    "answerText": "Underwater volcanoes",
-    "isCorrectOption": false
+    "answerText": "It was going to the auto repair shop",
+    "isCorrectOption": true
   },
   {
     "answerId": 24,
     "questionId": 8,
-    "answerText": "Lost ships",
+    "answerText": "It was looking for the girl's house",
     "isCorrectOption": false
   },
   {
     "answerId": 25,
     "questionId": 9,
-    "answerText": "Crystals",
-    "isCorrectOption": true
+    "answerText": "Acorns and nuts",
+    "isCorrectOption": false
   },
   {
     "answerId": 26,
     "questionId": 9,
-    "answerText": "Solar panels",
-    "isCorrectOption": false
+    "answerText": "Apples and pears",
+    "isCorrectOption": true
   },
   {
     "answerId": 27,
     "questionId": 9,
-    "answerText": "Seaweed energy",
+    "answerText": "Leaves for a bed",
     "isCorrectOption": false
   },
   {
     "answerId": 28,
     "questionId": 10,
-    "answerText": "Leo",
+    "answerText": "It shelters them from rain and provides wood and leaves",
     "isCorrectOption": true
   },
   {
     "answerId": 29,
     "questionId": 10,
-    "answerText": "Omar",
+    "answerText": "It gives them fruit to eat for dinner",
     "isCorrectOption": false
   },
   {
     "answerId": 30,
     "questionId": 10,
-    "answerText": "Nora",
-    "isCorrectOption": false
-  },
-  {
-    "answerId": 31,
-    "questionId": 11,
-    "answerText": "It relied on honesty",
-    "isCorrectOption": true
-  },
-  {
-    "answerId": 32,
-    "questionId": 11,
-    "answerText": "It came from fire",
-    "isCorrectOption": false
-  },
-  {
-    "answerId": 33,
-    "questionId": 11,
-    "answerText": "It was endless",
-    "isCorrectOption": false
-  },
-  {
-    "answerId": 34,
-    "questionId": 12,
-    "answerText": "Magical animals",
-    "isCorrectOption": true
-  },
-  {
-    "answerId": 35,
-    "questionId": 12,
-    "answerText": "Wizards",
-    "isCorrectOption": false
-  },
-  {
-    "answerId": 36,
-    "questionId": 12,
-    "answerText": "Elves",
-    "isCorrectOption": false
-  },
-  {
-    "answerId": 37,
-    "questionId": 13,
-    "answerText": "A futuristic city",
-    "isCorrectOption": true
-  },
-  {
-    "answerId": 38,
-    "questionId": 13,
-    "answerText": "An ancient village",
-    "isCorrectOption": false
-  },
-  {
-    "answerId": 39,
-    "questionId": 13,
-    "answerText": "A forest",
-    "isCorrectOption": false
-  },
-  {
-    "answerId": 40,
-    "questionId": 14,
-    "answerText": "Her purpose",
-    "isCorrectOption": true
-  },
-  {
-    "answerId": 41,
-    "questionId": 14,
-    "answerText": "Her battery life",
-    "isCorrectOption": false
-  },
-  {
-    "answerId": 42,
-    "questionId": 14,
-    "answerText": "Her location",
-    "isCorrectOption": false
-  },
-  {
-    "answerId": 43,
-    "questionId": 15,
-    "answerText": "A revolution for AI rights",
-    "isCorrectOption": true
-  },
-  {
-    "answerId": 44,
-    "questionId": 15,
-    "answerText": "A factory shutdown",
-    "isCorrectOption": false
-  },
-  {
-    "answerId": 45,
-    "questionId": 15,
-    "answerText": "A power outage",
+    "answerText": "It shows them the way out of the hills",
     "isCorrectOption": false
   }
 ]

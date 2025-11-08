@@ -297,6 +297,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                         isPublished: _isPublished ?? false,
                         teacherId: teacher?.teacherId ?? 0,
                         imageUrl: _imageController.text.trim(),
+                        audioUrl: _audioController.text.trim(),
                       );
                       context.push('/editSection', extra: story);
                     },
@@ -329,6 +330,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                         isPublished: _isPublished ?? false,
                         teacherId: teacher?.teacherId ?? 0,
                         imageUrl: _imageController.text.trim(),
+                        audioUrl: _audioController.text.trim(),
                       );
                       context.push('/QuizPage', extra: story);
                     },
