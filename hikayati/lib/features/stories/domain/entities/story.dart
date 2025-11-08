@@ -47,7 +47,7 @@ class Story {
     required this.language,
     required this.level,
     required this.keywords,
-    required this.audioUrl,
+    this.audioUrl,
   });
 
   factory Story.fromJson(Map<String, dynamic> json) {
