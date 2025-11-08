@@ -18,10 +18,10 @@ class StudentsQuizPage extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>
-      _StudentQuizPageDetailsState();
+      _StudentQuizPageState();
 }
 
-class _StudentQuizPageDetailsState extends ConsumerState<StudentsQuizPage> {
+class _StudentQuizPageState extends ConsumerState<StudentsQuizPage> {
 
   final Map<dynamic, dynamic> _selectedAnswer = {};
 
@@ -100,7 +100,10 @@ class _StudentQuizPageDetailsState extends ConsumerState<StudentsQuizPage> {
                 content: Text('You scored $correct out of $total'),
                 actions: [
                   TextButton(
-                    onPressed: () => Navigator.of(c).pop(),
+                    onPressed: () {
+                    Navigator.of(c).pop();
+                    context.go('/');
+                    },
                     child: const Text('OK'),
                   ),
                 ],
@@ -130,7 +133,8 @@ class _StudentQuizPageDetailsState extends ConsumerState<StudentsQuizPage> {
                                   child: Text("${index + 1}"),
                                 ),
                                 const SizedBox(width: 8),
-                                Expanded(
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
                                   child: Text(
                                     q.question.questionStatement,
                                     style: const TextStyle(

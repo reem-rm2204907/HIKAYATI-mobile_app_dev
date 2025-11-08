@@ -10,6 +10,8 @@ import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
       childColumns: ["teacherId"],
       parentColumns: ["teacherId"],
       entity: Teacher,
+      onDelete: ForeignKeyAction.cascade, 
+      onUpdate: ForeignKeyAction.cascade,
     ),
     ForeignKey(
       childColumns: ["questionId"],

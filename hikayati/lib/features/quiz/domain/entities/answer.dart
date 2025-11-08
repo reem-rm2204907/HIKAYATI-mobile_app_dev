@@ -8,6 +8,8 @@ import 'package:hikayati/features/quiz/domain/entities/question.dart';
       childColumns: ["questionId"],
       parentColumns: ["questionId"],
       entity: Question,
+      onDelete: ForeignKeyAction.cascade, 
+      onUpdate: ForeignKeyAction.cascade,
     ),
   ],
 )
