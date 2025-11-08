@@ -25,6 +25,10 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
   Duration? _audioDuration;
   Duration? _audioPosition;
   late AssetSource _audioSrc;
+  StreamSubscription? _durationSubscription;
+  StreamSubscription? _positionSubscription;
+  StreamSubscription? _playerCompleteSubscription;
+  StreamSubscription? _playerStateChangeSubscription;
 
   @override
   void initState() {
@@ -34,13 +38,34 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
     player = AudioPlayer();
     player.setVolume(1);
     _playerState = player.state;
-    player.setReleaseMode(ReleaseMode.stop); // remove?
+    player.setReleaseMode(ReleaseMode.stop);
+    player.getDuration().then(
+      (value) => setState(() {
+        _audioDuration = value;
+      }),
+    );
+    player.getCurrentPosition().then(
+      (value) => setState(() {
+        _audioPosition = value;
+      }),
+    );
+    _initializeStreams();
     // Ensure sections load when the screen opens
     Future(() {
       ref
           .read(sectionsNotifierProvider.notifier)
           .loadSections(widget.story.storyId!);
     });
+  }
+
+  @override
+  void dispose() {
+    _durationSubscription?.cancel();
+    _positionSubscription?.cancel();
+    _playerCompleteSubscription?.cancel();
+    _playerStateChangeSubscription?.cancel();
+    player.dispose();
+    super.dispose();
   }
 
   @override
@@ -184,50 +209,49 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
               textAlign: TextAlign.left,
             ),
             const SizedBox(height: 10),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // play button
-                    IconButton(
-                      onPressed: () async {
-                        if (_playerState != PlayerState.playing) {
-                          await player.play(_audioSrc);
-                          setState(() => _playerState = PlayerState.playing);
-                        }
-                      },
-                      //iconSize: 48.0,
-                      icon: const Icon(Icons.play_arrow),
-                      color: Colors.blue,
-                    ),
-                    // pause button
-                    IconButton(
-                      onPressed: () async {
-                        if (_playerState == PlayerState.playing) {
-                          await player.pause();
-                          setState(() => _playerState = PlayerState.paused);
-                        }
-                      },
-                      //iconSize: 48.0,
-                      icon: const Icon(Icons.pause),
-                      color: Colors.blue,
-                    ),
-                    // stop button
-                    IconButton(
-                      onPressed: () async {
-                        if (_playerState == PlayerState.playing ||
-                            _playerState == PlayerState.paused) {
-                          await player.stop();
-                          setState(() => _playerState = PlayerState.stopped);
-                        }
-                      },
-                      //iconSize: 48.0,
-                      icon: const Icon(Icons.stop),
-                      color: Colors.blue,
-                    ),
-                  ],
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(
+                  onPressed: () async {
+                    if (_playerState == PlayerState.playing) {
+                      await player.pause();
+                      setState(() => _playerState = PlayerState.paused);
+                    } else {
+                      await player.play(_audioSrc);
+                      setState(() => _playerState = PlayerState.playing);
+                    }
+                  },
+                  iconSize: 40.0,
+                  icon: (_playerState == PlayerState.playing)
+                      ? const Icon(Icons.pause)
+                      : const Icon(Icons.play_arrow),
+                  color: Colors.blue,
+                ),
+                Slider(
+                  onChanged: (value) {
+                    if (_audioDuration != null) {
+                      final position = value * _audioDuration!.inMilliseconds;
+                      player.seek(Duration(milliseconds: position.round()));
+                    }
+                  },
+                  value:
+                      (_audioPosition != null &&
+                          _audioDuration != null &&
+                          _audioPosition!.inMilliseconds > 0 &&
+                          _audioPosition!.inMilliseconds <
+                              _audioDuration!.inMilliseconds)
+                      ? _audioPosition!.inMilliseconds /
+                            _audioDuration!.inMilliseconds
+                      : 0.0,
+                ),
+                Text(
+                  _audioPosition != null
+                      ? '${_audioPosition.toString().split('.').first.substring(3)} / ${_audioDuration.toString().split('.').first.substring(3)}'
+                      : _audioDuration != null
+                      ? _audioDuration.toString().split('.').first
+                      : '',
+                  style: const TextStyle(fontSize: 16.0),
                 ),
               ],
             ),
@@ -366,5 +390,25 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
         'role': widget.role,
       },
     );
+  }
+
+  void _initializeStreams() {
+    _durationSubscription = player.onDurationChanged.listen((duration) {
+      setState(() => _audioDuration = duration);
+    });
+    _positionSubscription = player.onPositionChanged.listen((position) {
+      setState(() => _audioPosition = position);
+    });
+    _playerCompleteSubscription = player.onPlayerComplete.listen((event) {
+      setState(() {
+        _playerState = PlayerState.stopped;
+        _audioPosition = Duration.zero;
+      });
+    });
+    _playerStateChangeSubscription = player.onPlayerStateChanged.listen((
+      state,
+    ) {
+      setState(() => _playerState = state);
+    });
   }
 }
