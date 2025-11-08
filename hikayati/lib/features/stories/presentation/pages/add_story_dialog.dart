@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/language.dart';
 import 'package:hikayati/core/domain/enums/level.dart';
+import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/teacher/presentation/providers/current_logged_in_teacher_provider.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
@@ -106,7 +107,6 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(color: Colors.blue, width: 2),
                   ),
-
                   labelText: "Language",
                   prefixIcon: Icon(Icons.language, color: Colors.blue),
                 ),
@@ -133,7 +133,6 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(color: Colors.blue, width: 2),
                   ),
-
                   labelText: "Level",
                   prefixIcon: Icon(Icons.school, color: Colors.blue),
                 ),
@@ -252,7 +251,6 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                 readOnly: true,
                 decoration: InputDecoration(
                   labelText: "TeacherId",
-
                   prefixIcon: Icon(Icons.badge, color: Colors.blue),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -278,78 +276,6 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                   ),
                 ],
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      final story = Story(
-                        storyId: _storyId,
-                        title: _titleController.text.trim(),
-                        author: _authorController.text.trim(),
-                        language: _language?.value ?? "",
-                        level: _level?.value ?? "",
-                        keywords: _keywordController.text.trim(),
-                        numberOfPages:
-                            int.tryParse(_pagesController.text.trim()) ?? 0,
-                        publishedYear:
-                            int.tryParse(_yearController.text.trim()) ?? 0,
-                        isPublished: _isPublished ?? false,
-                        teacherId: teacher?.teacherId ?? 0,
-                        imageUrl: _imageController.text.trim(),
-                        audioUrl: _audioController.text.trim(),
-                      );
-                      context.push('/editSection', extra: story);
-                    },
-                    icon: const Icon(Icons.menu_book_sharp, color: Colors.white),
-                    label: const Text(
-                      "Edit Sections",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
-                      minimumSize: const Size(150, 45),
-                    ),
-                  ),
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      final story = Story(
-                        storyId: _storyId,
-                        title: _titleController.text.trim(),
-                        author: _authorController.text.trim(),
-                        language: _language?.value ?? "",
-                        level: _level?.value ?? "",
-                        keywords: _keywordController.text.trim(),
-                        numberOfPages:
-                            int.tryParse(_pagesController.text.trim()) ?? 0,
-                        publishedYear:
-                            int.tryParse(_yearController.text.trim()) ?? 0,
-                        isPublished: _isPublished ?? false,
-                        teacherId: teacher?.teacherId ?? 0,
-                        imageUrl: _imageController.text.trim(),
-                        audioUrl: _audioController.text.trim(),
-                      );
-                      context.push('/QuizPage', extra: story);
-                    },
-                    icon: const Icon(Icons.question_mark_sharp, color: Colors.white),
-                    label: const Text(
-                      "Edit Quiz",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
-                      minimumSize: const Size(150, 45),
-                    ),
-                  ),
-                ],
-              ),
-
               RadioGroup<bool>(
                 groupValue: _isPublished,
                 onChanged: (value) => setState(() {
@@ -367,6 +293,63 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                     ),
                   ],
                 ),
+              ),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      final story = _buildStoryFromInputs();
+                      context.push('/editSection', extra: story);
+                    },
+                    icon: const Icon(
+                      Icons.menu_book_sharp,
+                      color: Colors.white,
+                    ),
+                    label: const Text(
+                      "Edit Sections",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      minimumSize: const Size(150, 45),
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      final storyObj = _buildStoryFromInputs();
+                      final extraMap = {
+                        'storyId':
+                            storyObj.storyId ??
+                            DateTime.now().millisecondsSinceEpoch,
+                        'title': storyObj.title,
+                        'story': storyObj,
+                        'role': UserRole.teacher, // or whichever role
+                      };
+                      context.push('/quizesByTeacher', extra: extraMap);
+                    },
+                    icon: const Icon(
+                      Icons.question_mark_sharp,
+                      color: Colors.white,
+                    ),
+                    label: const Text(
+                      "Edit Quiz",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      minimumSize: const Size(150, 45),
+                    ),
+                  ),
+                ],
               ),
               SizedBox(
                 width: double.infinity,
@@ -399,9 +382,12 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   void _addStory() async {
     final story = _validateInputs();
     if (story != null) {
-      isEdit
-          ? await ref.read(storyNotifierProvider.notifier).editStory(story)
-          : await ref.read(storyNotifierProvider.notifier).addStory(story);
+      if (isEdit) {
+        await ref.read(storyNotifierProvider.notifier).editStory(story);
+      } else {
+        await ref.read(storyNotifierProvider.notifier).addStory(story);
+      }
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -411,7 +397,11 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
           duration: Duration(seconds: 2),
         ),
       );
-      isEdit ? context.pop() : _refresh();
+
+      context.push(
+        '/storyDetailsPage',
+        extra: {'story': story, 'role': UserRole.teacher},
+      );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -469,8 +459,23 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
             keywords: keywords,
             teacherId: teacherId,
             imageUrl: imageUrl,
-            audioUrl: audioUrl,
           );
+  }
+
+  Story _buildStoryFromInputs() {
+    return Story(
+      storyId: _storyId,
+      title: _titleController.text.trim(),
+      author: _authorController.text.trim(),
+      language: _language?.value ?? "",
+      level: _level?.value ?? "",
+      keywords: _keywordController.text.trim(),
+      numberOfPages: int.tryParse(_pagesController.text.trim()) ?? 0,
+      publishedYear: int.tryParse(_yearController.text.trim()) ?? 0,
+      isPublished: _isPublished ?? false,
+      teacherId: teacher?.teacherId ?? 0,
+      imageUrl: _imageController.text.trim(),
+    );
   }
 
   void _refresh() {
