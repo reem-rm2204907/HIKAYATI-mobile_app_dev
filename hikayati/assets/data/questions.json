@@ -2,76 +2,51 @@
   {
     "questionId": 1,
     "storyId": 1,
-    "questionStatement": "What did the explorers discover?"
+    "questionStatement": "Why does Mr Bear go into the forest?"
   },
   {
     "questionId": 2,
     "storyId": 1,
-    "questionStatement": "What was beneath the planet’s surface?"
+    "questionStatement": "What happens when Mr Bear smashes the beehive?"
   },
   {
     "questionId": 3,
-    "storyId": 1,
-    "questionStatement": "What did the civilization leave behind?"
+    "storyId": 2,
+    "questionStatement": "What do the cat, dog, and horse like to do instead of working?"
   },
   {
     "questionId": 4,
     "storyId": 2,
-    "questionStatement": "Where did Layla find the garden?"
+    "questionStatement": "Why doesn't the little red hen share the cake with her friends?"
   },
   {
     "questionId": 5,
-    "storyId": 2,
-    "questionStatement": "How did the garden react to her emotions?"
+    "storyId": 3,
+    "questionStatement": "What does the crow have in her beak?"
   },
   {
     "questionId": 6,
-    "storyId": 2,
-    "questionStatement": "What did Layla learn from the garden?"
+    "storyId": 3,
+    "questionStatement": "How does the fox trick the crow into dropping the cheese?"
   },
   {
     "questionId": 7,
-    "storyId": 3,
-    "questionStatement": "Who led the deep-sea dive?"
+    "storyId": 4,
+    "questionStatement": "What is the girl waiting for at her bedroom window?"
   },
   {
     "questionId": 8,
-    "storyId": 3,
-    "questionStatement": "What did the crew encounter underwater?"
+    "storyId": 4,
+    "questionStatement": "Why was the ice cream truck driving down the street?"
   },
   {
     "questionId": 9,
-    "storyId": 3,
-    "questionStatement": "What was powering the lost city?"
+    "storyId": 5,
+    "questionStatement": "What do the hikers hope to find on the tree?"
   },
   {
     "questionId": 10,
-    "storyId": 4,
-    "questionStatement": "Who could hear the forest’s whispers?"
-  },
-  {
-    "questionId": 11,
-    "storyId": 4,
-    "questionStatement": "What did Leo learn about the forest’s magic?"
-  },
-  {
-    "questionId": 12,
-    "storyId": 4,
-    "questionStatement": "Who helped Leo on his quest?"
-  },
-  {
-    "questionId": 13,
     "storyId": 5,
-    "questionStatement": "Where did the story take place?"
-  },
-  {
-    "questionId": 14,
-    "storyId": 5,
-    "questionStatement": "What did Ava begin to question?"
-  },
-  {
-    "questionId": 15,
-    "storyId": 5,
-    "questionStatement": "What did Ava’s journey inspire?"
+    "questionStatement": "How does the oak tree help the hikers?"
   }
 ]

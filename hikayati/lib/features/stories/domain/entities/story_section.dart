@@ -8,6 +8,8 @@ import 'package:hikayati/features/stories/domain/entities/story.dart';
       childColumns: ['storyId'],
       parentColumns: ['storyId'],
       entity: Story,
+      onDelete: ForeignKeyAction.cascade, 
+      onUpdate: ForeignKeyAction.cascade,
     ),
   ],
 )

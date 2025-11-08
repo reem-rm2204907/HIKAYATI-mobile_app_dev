@@ -1,3 +1,6 @@
+import "dart:async";
+
+import "package:audioplayers/audioplayers.dart";
 import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:go_router/go_router.dart";
@@ -17,9 +20,21 @@ class StoryDetails extends ConsumerStatefulWidget {
 }
 
 class _StoryDetailsState extends ConsumerState<StoryDetails> {
+  late AudioPlayer player = AudioPlayer();
+  PlayerState? _playerState;
+  Duration? _audioDuration;
+  Duration? _audioPosition;
+  late AssetSource _audioSrc;
+
   @override
   void initState() {
     super.initState();
+    _audioSrc = AssetSource(widget.story.audioUrl ?? '');
+    // Create the audio player.
+    player = AudioPlayer();
+    player.setVolume(1);
+    _playerState = player.state;
+    player.setReleaseMode(ReleaseMode.stop); // remove?
     // Ensure sections load when the screen opens
     Future(() {
       ref
@@ -116,12 +131,13 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
                     vertical: 4,
                   ),
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         "Keywords: ",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      Text(widget.story.keywords),
+                      Expanded(child: Text(widget.story.keywords)),
                     ],
                   ),
                 ),
@@ -166,6 +182,54 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
                 fontSize: 16,
               ),
               textAlign: TextAlign.left,
+            ),
+            const SizedBox(height: 10),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // play button
+                    IconButton(
+                      onPressed: () async {
+                        if (_playerState != PlayerState.playing) {
+                          await player.play(_audioSrc);
+                          setState(() => _playerState = PlayerState.playing);
+                        }
+                      },
+                      //iconSize: 48.0,
+                      icon: const Icon(Icons.play_arrow),
+                      color: Colors.blue,
+                    ),
+                    // pause button
+                    IconButton(
+                      onPressed: () async {
+                        if (_playerState == PlayerState.playing) {
+                          await player.pause();
+                          setState(() => _playerState = PlayerState.paused);
+                        }
+                      },
+                      //iconSize: 48.0,
+                      icon: const Icon(Icons.pause),
+                      color: Colors.blue,
+                    ),
+                    // stop button
+                    IconButton(
+                      onPressed: () async {
+                        if (_playerState == PlayerState.playing ||
+                            _playerState == PlayerState.paused) {
+                          await player.stop();
+                          setState(() => _playerState = PlayerState.stopped);
+                        }
+                      },
+                      //iconSize: 48.0,
+                      icon: const Icon(Icons.stop),
+                      color: Colors.blue,
+                    ),
+                  ],
+                ),
+              ],
             ),
             const SizedBox(height: 10),
             sectionsAsync.when(

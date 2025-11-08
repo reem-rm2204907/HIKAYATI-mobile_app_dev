@@ -25,6 +25,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
   final _pagesController = TextEditingController();
   final _yearController = TextEditingController();
   final _imageController = TextEditingController();
+  final _audioController = TextEditingController();
   bool? _isPublished;
   late final teacher;
   late bool isEdit;
@@ -44,6 +45,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
       _pagesController.text = widget.story!.numberOfPages.toString();
       _yearController.text = widget.story!.publishedYear.toString();
       _imageController.text = widget.story!.imageUrl ?? '';
+      _audioController.text = widget.story!.audioUrl ?? '';
       _isPublished = widget.story!.isPublished;
       _storyId = widget.story!.storyId;
     }
@@ -197,6 +199,31 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                       if (data?.text != null) {
                         setState(
                           () => _imageController.text = data!.text!.trim(),
+                        );
+                      }
+                    },
+                  ),
+                ),
+              ),
+              TextFormField(
+                controller: _imageController,
+                decoration: InputDecoration(
+                  labelText: "Audio URL",
+                  hintText: "Provide MP3 File Link",
+                  prefixIcon: Icon(Icons.audio_file, color: Colors.blue),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey, width: 3),
+                  ),
+                  suffixIcon: IconButton(
+                    icon: Icon(Icons.paste, color: Colors.blue),
+                    onPressed: () async {
+                      final data = await Clipboard.getData(
+                        Clipboard.kTextPlain,
+                      );
+                      if (data?.text != null) {
+                        setState(
+                          () => _audioController.text = data!.text!.trim(),
                         );
                       }
                     },
@@ -394,6 +421,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
     final keywords = _keywordController.text.trim();
     final teacherId = teacher?.teacherId ?? 0;
     final imageUrl = _imageController.text.trim();
+    final audioUrl = _audioController.text.trim();
     if (pages <= 0 ||
         year < 1000 ||
         year > DateTime.now().year ||
@@ -418,6 +446,7 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
             keywords: keywords,
             teacherId: teacherId,
             imageUrl: imageUrl,
+            audioUrl: audioUrl,
           )
         : Story(
             isPublished: _isPublished!,
