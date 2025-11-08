@@ -1,209 +1,189 @@
-// import 'package:flutter/material.dart';
-// import 'package:flutter_riverpod/flutter_riverpod.dart';
-// import 'package:hikayati/features/quiz/domain/entities/answer.dart';
-// import 'package:hikayati/features/quiz/domain/entities/question.dart';
-// import 'package:hikayati/features/quiz/domain/entities/story_quiz.dart';
-// import 'package:hikayati/features/quiz/presentation/providers/answer_provider.dart';
-// import 'package:hikayati/features/quiz/presentation/providers/question_provider.dart';
-// import 'package:hikayati/features/stories/domain/entities/story.dart';
-// import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart';
+import 'package:hikayati/features/stories/domain/entities/story.dart';
 
-// class StudentsQuizPage extends ConsumerStatefulWidget {
-//   final StoryQuiz? quiz;
-//   const StudentsQuizPage({super.key, required this.quiz});
+class StudentsQuizPage extends ConsumerStatefulWidget {
+  final int storyId;
+  final String storyTitle;
+  final Story story;
 
-//   @override
-//   ConsumerState<StudentsQuizPage> createState() => _StudentsQuizPageState();
-// }
+  const StudentsQuizPage({
+    super.key,
+    required this.storyId,
+    required this.storyTitle,
+    required this.story,
+  });
 
-// class _StudentsQuizPageState extends ConsumerState<StudentsQuizPage> {
-//   Story? _story;
-//   List<Question> _questions = [];
-//   StoryQuiz? _quiz;
-//   bool _isLoading = true;
-//   final Map<Question, List<Answer>> _answersMap = {};
-//   String? selectedAns;
-//   bool _isCorrect = false;
-//   bool _submitted = false;
-//   Future<void> _getData() async {
-//     if (widget.quiz != null) {
-//       final story = await ref
-//           .read(storyNotifierProvider.notifier)
-//           .getStoryById(widget.quiz!.storyId);
-//       final questions = await ref
-//           .read(questionNotifierProvider.notifier)
-//           .getQuestionsForStory(widget.quiz!.quizId!);
-//       questions.forEach((question) async {
-//         _answersMap[question] = await ref
-//             .read(answerNotifierProvider.notifier)
-//             .getAnswersList(question.questionId!);
-//       });
-//       if (!mounted) return;
-//       setState(() {
-//         _story = story;
-//         _questions = questions;
-//         _quiz = widget.quiz;
-//         _isLoading = false;
-//       });
-//     }
-//   }
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _StudentQuizPageDetailsState();
+}
 
-//   @override
-//   void initState() {
-//     super.initState();
-//     WidgetsBinding.instance.addPostFrameCallback((_) {
-//       _getData();
-//     });
-//   }
+class _StudentQuizPageDetailsState extends ConsumerState<StudentsQuizPage> {
 
-//   @override
-//   Widget build(BuildContext context) {
-//     if (_isLoading) {
-//       return Scaffold(body: Center(child: CircularProgressIndicator()));
-//     }
-//     if (_story == null) {
-//       return Scaffold(
-//         appBar: AppBar(),
-//         body: Center(child: Text("unable to fetch story")),
-//       );
-//     }
-//     if (_questions.isEmpty) {
-//       return Scaffold(
-//         appBar: AppBar(),
-//         body: Center(child: Text("unable to fetch questions")),
-//       );
-//     }
+  final Map<dynamic, dynamic> _selectedAnswer = {};
 
-//     if (_quiz == null) {
-//       return Scaffold(
-//         appBar: AppBar(),
-//         body: Center(child: Text("No Quiz Found")),
-//       );
-//     }
-//     return Scaffold(
-//       appBar: AppBar(title: Text("${_story!.title} Quiz"), centerTitle: true),
-//       body: ListView.builder(
-//         itemCount: _questions.length,
-//         itemBuilder: (context, index) {
-//           final question = _questions[index];
-//           final answers = _answersMap[question] ?? [];
+  @override
+  void initState() {
+    super.initState();
+    Future(() {
+      ref.read(quizNotifierProvider.notifier).allQuestion();
+    });
+  }
 
-//           return Column(
-//             crossAxisAlignment: CrossAxisAlignment.center,
-//             spacing: 3,
-//             children: [
-//               SizedBox(
-//                 width: double.infinity,
-//                 child: Card(
-//                   margin: EdgeInsets.all(8.0),
-//                   color: Colors.white,
-//                   elevation: 15.0,
-//                   child: Padding(
-//                     padding: const EdgeInsets.all(16.0),
-//                     child: Column(
-//                       crossAxisAlignment: CrossAxisAlignment.start,
-//                       children: [
-//                         Text(
-//                           "Q${index + 1}: ${question.questionStatement}",
-//                           style: TextStyle(
-//                             fontSize: 25,
-//                             fontWeight: FontWeight.bold,
-//                           ),
-//                         ),
-//                         SizedBox(height: 20),
-//                         ...answers.map(
-//                           (answer) => InkWell(
-//                             onTap: () {
-//                               setState(() {
-//                                 selectedAns = answer.answerText;
-//                               });
-//                             },
-//                             child: SizedBox(
-//                               width: double.infinity,
-//                               child: Card(
-//                                 margin: EdgeInsets.all(8.0),
-//                                 color: (selectedAns == answer.answerText)
-//                                     ? Colors.blue
-//                                     : Colors.white,
-//                                 child: Padding(
-//                                   padding: const EdgeInsets.all(16.0),
-//                                   child: Text(
-//                                     answer.answerText,
-//                                     style: TextStyle(
-//                                       color: (selectedAns == answer.answerText)
-//                                           ? Colors.white
-//                                           : Colors.black,
-//                                       fontWeight: FontWeight.bold,
-//                                       fontSize: 25,
-//                                     ),
-//                                   ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ),
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                 ),
-//               ),
+  @override
+  Widget build(BuildContext context) {
+    final questionsAsync = ref.watch(quizNotifierProvider);
 
-//               Padding(
-//                 padding: const EdgeInsets.all(8.0),
-//                 child: SizedBox(
-//                   width: double.infinity,
-//                   height: 50,
-//                   child: ElevatedButton(
-//                     onPressed: () {
-//                       if (selectedAns == null) {
-//                         ScaffoldMessenger.of(context).showSnackBar(
-//                           SnackBar(
-//                             content: Text("please select an answer"),
-//                             backgroundColor: Colors.red,
-//                             duration: Durations.long1,
-//                           ),
-//                         );
-//                       } else {
-//                         _submitted = true;
-//                         _isCorrect =
-//                             answers
-//                                 .firstWhere((answer) => answer.isCorrectOption)
-//                                 .answerText ==
-//                             selectedAns;
-//                         setState(() {});
-//                       }
-//                     },
-//                     style: ElevatedButton.styleFrom(
-//                       backgroundColor: Colors.blue,
-//                       shape: RoundedRectangleBorder(
-//                         borderRadius: BorderRadius.circular(8),
-//                       ),
-//                     ),
-//                     child: Text(
-//                       "Submit Answer",
-//                       style: TextStyle(
-//                         fontSize: 25,
-//                         fontWeight: FontWeight.bold,
-//                         color: Colors.white,
-//                       ),
-//                     ),
-//                   ),
-//                 ),
-//               ),
-//               if (_isCorrect && _submitted)
-//                 Text(
-//                   "your answer is correct",
-//                   style: TextStyle(color: Colors.green, fontSize: 18),
-//                 ),
-//               if (!_isCorrect && _submitted)
-//                 Text(
-//                   "your answer is incorrect",
-//                   style: TextStyle(color: Colors.red, fontSize: 18),
-//                 ),
-//             ],
-//           );
-//         },
-//       ),
-//     );
-//   }
-// }
+    return Scaffold(
+      appBar: AppBar(
+        title: Center(child: Text(widget.storyTitle)),
+        backgroundColor: Colors.blue,
+      ),
+      body: questionsAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stack) => Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.error_outline, size: 48, color: Colors.red),
+              const SizedBox(height: 16),
+              Text('Error loading quiz',
+                  style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 8),
+              Text(error.toString(),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.red)),
+              const SizedBox(height: 16),
+              ElevatedButton.icon(
+                onPressed: () => ref.invalidate(quizNotifierProvider),
+                icon: const Icon(Icons.refresh),
+                label: const Text('Retry'),
+              ),
+            ],
+          ),
+        ),
+        data: (data) {
+          final questions =
+              data.where((q) => q.question.storyId == widget.storyId).toList();
+
+          if (questions.isEmpty) {
+            return const Center(
+              child: Text('No Questions yet.\n teacher will add them soon...'),
+            );
+          }
+
+          void checkCorrectAnswer() {
+            int correct = 0;
+            int total = questions.length;
+
+            for (final q in questions) {
+              final qId = q.question.questionId;
+
+              final selectedId = _selectedAnswer[qId];
+
+              final correctList = q.answers.where((a) => a.isCorrectOption).toList();
+
+              final correctId = correctList.first.answerId;
+
+              if (selectedId == correctId) {
+                correct += 1;
+              }
+            }
+
+            showDialog(
+              context: context,
+              builder: (c) => AlertDialog(
+                title: const Text('Your Score'),
+                content: Text('You scored $correct out of $total'),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(c).pop(),
+                    child: const Text('OK'),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          return Column(
+            children: [
+              Expanded(
+                child: ListView.builder(
+                  itemCount: questions.length,
+                  itemBuilder: (context, index) {
+                    final q = questions[index];
+                    final qId = q.question.questionId!;
+                    final groupValue = _selectedAnswer[qId];
+
+                    return Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Column(
+                          children: [
+                            Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 18,
+                                  child: Text("${index + 1}"),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    q.question.questionStatement,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: q.answers.map((a) {
+                                return RadioListTile<int>(
+                                  value: a.answerId!,
+                                  groupValue: groupValue,
+                                  onChanged: (v) {
+                                    setState(() {
+                                      _selectedAnswer[qId] = v!;
+                                    });
+                                  },
+                                  title: Text(a.answerText),
+                                );
+                              }).toList(),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+
+              const SizedBox(height: 22),
+
+              ElevatedButton(
+                onPressed: () {
+                  checkCorrectAnswer(); 
+                },
+                style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
+                child: const Text(
+                  "Submit Quiz",
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
+
+              const SizedBox(height: 16),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

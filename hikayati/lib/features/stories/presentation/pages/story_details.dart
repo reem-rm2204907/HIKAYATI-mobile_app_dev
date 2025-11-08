@@ -281,7 +281,15 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
     );
   }
 
-  _takeQuiz(BuildContext context, WidgetRef ref) async {}
+  _takeQuiz(BuildContext context, WidgetRef ref) async {
+    context.push("/studentsQuizPage",
+      extra: {
+        'storyId': widget.story.storyId,
+        'title': widget.story.title,
+        'story': widget.story,
+      },
+    );
+  }
 
   _editQuiz(BuildContext context, WidgetRef ref) async {
     context.pushNamed(
@@ -290,6 +298,7 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
         'storyId': widget.story.storyId,
         'title': widget.story.title,
         'story': widget.story,
+        'role'   : widget.role,
       },
     );
   }
