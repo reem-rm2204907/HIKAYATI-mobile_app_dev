@@ -44,11 +44,11 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     ];
 
     _selectedStoryId = widget.story?.storyId ?? widget.storyId;
-  
+    _selectedQuestionId = widget.q?.questionId;
 
     //DEBUG STATEMENTS
     print("STORY ID RECEIVED: $_selectedStoryId");
-   
+    print("QUESTION ID RECEIVED: $_selectedQuestionId");
   }
 
   bool get _isEditing => widget.q != null;
@@ -75,16 +75,13 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         questionStatement: _question.text.trim(),
       );
 
-      _selectedQuestionId=question.questionId;
       final answers = _choices.map((choice) {
         return Answer(
-          questionId: _selectedQuestionId!,
+          questionId: 0,
           answerText: choice.text.trim(),
           isCorrectOption: choice.text.trim() == _correctAns.text.trim(),
         );
       }).toList();
-
-       print("QUESTION ID RECEIVED: $_selectedQuestionId");
 
       await quizNotifier.addQuestionWithAnswers(
         question: question,
