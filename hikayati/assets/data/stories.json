@@ -11,7 +11,7 @@
     "isPublished": true,
     "teacherId": 1,
     "imageUrl": "https://media.thefablecottage.com/stories/images/beebear02.jpg",
-    "audioUrl": ""
+    "audioUrl": "audio/The Bear and the Bee.mp3"
   },
   {
     "storyId": 2,
@@ -25,7 +25,7 @@
     "isPublished": true,
     "teacherId": 2,
     "imageUrl": "https://media.thefablecottage.com/stories/images/redhen07.jpg",
-    "audioUrl": ""
+    "audioUrl": "audio/The Little Red Hen.mp3"
   },
   {
     "storyId": 3,
@@ -39,7 +39,7 @@
     "isPublished": true,
     "teacherId": 3,
     "imageUrl": "https://media.thefablecottage.com/stories/images/foxcrow-3.jpg",
-    "audioUrl": ""
+    "audioUrl": "audio/The Fox and the Crow.mp3"
   },
   {
     "storyId": 4,
@@ -53,7 +53,7 @@
     "isPublished": true,
     "teacherId": 4,
     "imageUrl": "https://media.thefablecottage.com/stories/images/icecream9.jpg",
-    "audioUrl": ""
+    "audioUrl": "audio/The Girl and the Ice Cream Truck.mp3"
   },
   {
     "storyId": 5,
@@ -67,6 +67,6 @@
     "isPublished": true,
     "teacherId": 1,
     "imageUrl": "https://media.thefablecottage.com/stories/images/oak9.jpg",
-    "audioUrl": ""
+    "audioUrl": "audio/The Oak Tree.mp3"
   }
 ]
