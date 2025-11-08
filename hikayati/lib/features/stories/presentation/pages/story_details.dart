@@ -282,7 +282,8 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
   }
 
   _takeQuiz(BuildContext context, WidgetRef ref) async {
-    context.push("/studentsQuizPage",
+    context.push(
+      "/studentsQuizPage",
       extra: {
         'storyId': widget.story.storyId,
         'title': widget.story.title,
@@ -298,7 +299,7 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
         'storyId': widget.story.storyId,
         'title': widget.story.title,
         'story': widget.story,
-        'role'   : widget.role,
+        'role': widget.role,
       },
     );
   }

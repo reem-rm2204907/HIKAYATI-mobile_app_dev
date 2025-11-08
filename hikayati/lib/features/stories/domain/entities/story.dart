@@ -80,4 +80,34 @@ class Story {
       'imageUrl': imageUrl,
     };
   }
+
+  Story copyWith({
+    int? storyId,
+    int? questionId,
+    int? teacherId,
+    String? title,
+    String? author,
+    String? language,
+    String? level,
+    String? keywords,
+    int? numberOfPages,
+    int? publishedYear,
+    bool? isPublished,
+    String? imageUrl,
+  }) {
+    return Story(
+      storyId: storyId ?? this.storyId,
+      questionId: questionId ?? this.questionId,
+      teacherId: teacherId ?? this.teacherId,
+      title: title ?? this.title,
+      author: author ?? this.author,
+      language: language ?? this.language,
+      level: level ?? this.level,
+      keywords: keywords ?? this.keywords,
+      numberOfPages: numberOfPages ?? this.numberOfPages,
+      publishedYear: publishedYear ?? this.publishedYear,
+      isPublished: isPublished ?? this.isPublished,
+      imageUrl: imageUrl ?? this.imageUrl,
+    );
+  }
 }
