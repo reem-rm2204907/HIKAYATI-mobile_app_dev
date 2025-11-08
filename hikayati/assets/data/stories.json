@@ -10,7 +10,8 @@
     "publishedYear": 2023,
     "isPublished": true,
     "teacherId": 1,
-    "imageUrl": "https://tuxpaint.org/gallery/images/a/an-imaginary-planet-by-shrestha.png"
+    "imageUrl": "https://tuxpaint.org/gallery/images/a/an-imaginary-planet-by-shrestha.png",
+    "audioUrl": ""
   },
   {
     "storyId": 2,
@@ -23,7 +24,8 @@
     "publishedYear": 2024,
     "isPublished": true,
     "teacherId": 2,
-    "imageUrl": "https://img.freepik.com/free-photo/pixel-art-style-floral-garden-illustration_23-2151503924.jpg?semt=ais_hybrid&w=740&q=80"
+    "imageUrl": "https://img.freepik.com/free-photo/pixel-art-style-floral-garden-illustration_23-2151503924.jpg?semt=ais_hybrid&w=740&q=80",
+    "audioUrl": ""
   },
   {
     "storyId": 3,
@@ -36,7 +38,8 @@
     "publishedYear": 2022,
     "isPublished": true,
     "teacherId": 3,
-    "imageUrl": "https://b2-backblaze-stackpath.b-cdn.net/1773603/md_7w2zim_d2e91b5402650ecf21a710f0b8581b007870c163.jpg"
+    "imageUrl": "https://b2-backblaze-stackpath.b-cdn.net/1773603/md_7w2zim_d2e91b5402650ecf21a710f0b8581b007870c163.jpg",
+    "audioUrl": ""
   },
   {
     "storyId": 4,
@@ -49,7 +52,8 @@
     "publishedYear": 2023,
     "isPublished": false,
     "teacherId": 4,
-    "imageUrl": "https://cdn.displate.com/artwork/380x270/2024-01-04/6478ad234252c1d83b8effebe180db47_ae823dbb9b8c6e86faadf2a04d09cb78.jpg"
+    "imageUrl": "https://cdn.displate.com/artwork/380x270/2024-01-04/6478ad234252c1d83b8effebe180db47_ae823dbb9b8c6e86faadf2a04d09cb78.jpg",
+    "audioUrl": ""
   },
   {
     "storyId": 5,
@@ -62,6 +66,7 @@
     "publishedYear": 2025,
     "isPublished": true,
     "teacherId": 1,
-    "imageUrl": "https://i.pinimg.com/1200x/7f/de/ca/7fdeca223988fa07d852be6439275694.jpg"
+    "imageUrl": "https://i.pinimg.com/1200x/7f/de/ca/7fdeca223988fa07d852be6439275694.jpg",
+    "audioUrl": ""
   }
 ]

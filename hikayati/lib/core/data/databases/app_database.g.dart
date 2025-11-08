@@ -106,7 +106,7 @@ class _$AppDatabase extends AppDatabase {
       },
       onCreate: (database, version) async {
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `teacherId` INTEGER NOT NULL, `imageUrl` TEXT, FOREIGN KEY (`teacherId`) REFERENCES `teachers` (`teacherId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `teacherId` INTEGER NOT NULL, `imageUrl` TEXT, `audioUrl` TEXT, FOREIGN KEY (`teacherId`) REFERENCES `teachers` (`teacherId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `storyId` INTEGER NOT NULL, `numberOfQuestions` INTEGER NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
@@ -281,7 +281,8 @@ class _$StoryDao extends StoryDao {
                   'publishedYear': item.publishedYear,
                   'isPublished': item.isPublished ? 1 : 0,
                   'teacherId': item.teacherId,
-                  'imageUrl': item.imageUrl
+                  'imageUrl': item.imageUrl,
+                  'audioUrl': item.audioUrl
                 }),
         _storyUpdateAdapter = UpdateAdapter(
             database,
@@ -298,7 +299,8 @@ class _$StoryDao extends StoryDao {
                   'publishedYear': item.publishedYear,
                   'isPublished': item.isPublished ? 1 : 0,
                   'teacherId': item.teacherId,
-                  'imageUrl': item.imageUrl
+                  'imageUrl': item.imageUrl,
+                  'audioUrl': item.audioUrl
                 }),
         _storyDeletionAdapter = DeletionAdapter(
             database,
@@ -315,7 +317,8 @@ class _$StoryDao extends StoryDao {
                   'publishedYear': item.publishedYear,
                   'isPublished': item.isPublished ? 1 : 0,
                   'teacherId': item.teacherId,
-                  'imageUrl': item.imageUrl
+                  'imageUrl': item.imageUrl,
+                  'audioUrl': item.audioUrl
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -344,7 +347,8 @@ class _$StoryDao extends StoryDao {
             author: row['author'] as String,
             language: row['language'] as String,
             level: row['level'] as String,
-            keywords: row['keywords'] as String));
+            keywords: row['keywords'] as String,
+            audioUrl: row['audioUrl'] as String?));
   }
 
   @override
@@ -361,7 +365,8 @@ class _$StoryDao extends StoryDao {
             author: row['author'] as String,
             language: row['language'] as String,
             level: row['level'] as String,
-            keywords: row['keywords'] as String),
+            keywords: row['keywords'] as String,
+            audioUrl: row['audioUrl'] as String?),
         arguments: [id]);
   }
 
@@ -379,7 +384,8 @@ class _$StoryDao extends StoryDao {
             author: row['author'] as String,
             language: row['language'] as String,
             level: row['level'] as String,
-            keywords: row['keywords'] as String),
+            keywords: row['keywords'] as String,
+            audioUrl: row['audioUrl'] as String?),
         arguments: [level]);
   }
 
@@ -397,7 +403,8 @@ class _$StoryDao extends StoryDao {
             author: row['author'] as String,
             language: row['language'] as String,
             level: row['level'] as String,
-            keywords: row['keywords'] as String));
+            keywords: row['keywords'] as String,
+            audioUrl: row['audioUrl'] as String?));
   }
 
   @override
@@ -414,7 +421,8 @@ class _$StoryDao extends StoryDao {
             author: row['author'] as String,
             language: row['language'] as String,
             level: row['level'] as String,
-            keywords: row['keywords'] as String),
+            keywords: row['keywords'] as String,
+            audioUrl: row['audioUrl'] as String?),
         arguments: [language]);
   }
 
@@ -432,7 +440,8 @@ class _$StoryDao extends StoryDao {
             author: row['author'] as String,
             language: row['language'] as String,
             level: row['level'] as String,
-            keywords: row['keywords'] as String),
+            keywords: row['keywords'] as String,
+            audioUrl: row['audioUrl'] as String?),
         arguments: [title]);
   }
 

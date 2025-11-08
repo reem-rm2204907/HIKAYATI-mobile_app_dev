@@ -26,6 +26,7 @@ class Story {
   final bool isPublished;
   final int teacherId;
   String? imageUrl;
+  String? audioUrl;
 
   Story({
     this.storyId,
@@ -39,6 +40,7 @@ class Story {
     required this.language,
     required this.level,
     required this.keywords,
+    required this.audioUrl,
   });
 
   factory Story.fromJson(Map<String, dynamic> json) {
@@ -54,6 +56,7 @@ class Story {
       publishedYear: json['publishedYear'] as int,
       isPublished: json['isPublished'] as bool,
       imageUrl: json['imageUrl'] as String?,
+      audioUrl: json['audioUrl'] as String?,
     );
   }
 
@@ -70,6 +73,7 @@ class Story {
       'publishedYear': publishedYear,
       'isPublished': isPublished,
       'imageUrl': imageUrl,
+      'audioUrl' : audioUrl,
     };
     }
     
