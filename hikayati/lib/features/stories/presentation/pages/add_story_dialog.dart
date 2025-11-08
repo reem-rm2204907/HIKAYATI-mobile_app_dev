@@ -297,7 +297,9 @@ class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
                     onPressed: () {
                       final storyObj = _buildStoryFromInputs();
                       final extraMap = {
-                        'storyId': storyObj.storyId!,
+                        'storyId':
+                            storyObj.storyId ??
+                            DateTime.now().millisecondsSinceEpoch,
                         'title': storyObj.title,
                         'story': storyObj,
                         'role': UserRole.teacher, // or whichever role

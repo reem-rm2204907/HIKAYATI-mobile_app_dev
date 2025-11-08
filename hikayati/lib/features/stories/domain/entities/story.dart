@@ -82,7 +82,7 @@ class Story {
   }
 
   Story copyWith({
-    int? storyId,
+    required int storyId,
     int? questionId,
     int? teacherId,
     String? title,
@@ -96,7 +96,7 @@ class Story {
     String? imageUrl,
   }) {
     return Story(
-      storyId: storyId ?? this.storyId,
+      storyId: storyId,
       questionId: questionId ?? this.questionId,
       teacherId: teacherId ?? this.teacherId,
       title: title ?? this.title,
