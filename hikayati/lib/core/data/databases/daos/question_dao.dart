@@ -8,8 +8,8 @@ abstract class QuestionDao {
 @Query("SELECT * FROM questions")
 Future<List<Question>> getQuestions();
 
-@insert
-Future<void> addQuestion(Question question);
+@ Insert()
+Future<int> addQuestion(Question question);
 
 @update
 Future<void>editQuestion(Question question);
@@ -20,6 +20,7 @@ Future<void> deleteQuestion(Question question);
 @Query("SELECT * FROM questions WHERE questionId=:questionId")
 Future<Question?> getQuestionById(int questionId);
 
-@Query("SELECT * FROM questions WHERE quizId=:quizId")
-Future<List<Question>> getQuestionsForQuiz(int quizId);
+@Query("SELECT * FROM questions WHERE storyId=:storyId")
+Future<List<Question>> getQuestionsForStory(int storyId);
+
 }

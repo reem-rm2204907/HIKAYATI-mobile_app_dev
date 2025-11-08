@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:hikayati/core/data/databases/app_database.dart';
 import 'package:hikayati/features/quiz/domain/entities/answer.dart';
 import 'package:hikayati/features/quiz/domain/entities/question.dart';
-import 'package:hikayati/features/quiz/domain/entities/story_quiz.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/domain/entities/story_section.dart';
 import 'package:hikayati/features/teacher/domain/entities/teacher.dart';
@@ -17,7 +16,6 @@ class DatabaseSeeder {
     }
     await _initializeTeachers(database);
     await _initializeStories(database);
-    //await _initializeQuizzes(database);
     await _initializeQuestions(database);
     await _initializeAnswers(database);
     await _initializeSections(database);
@@ -39,14 +37,6 @@ class DatabaseSeeder {
     }
   }
 
-  // static _initializeQuizzes(AppDatabase database) async {
-  //   final jsonRaw = await rootBundle.loadString('assets/data/quizzes.json');
-  //   final List<dynamic> jsonList = json.decode(jsonRaw);
-  //   final quizzes = jsonList.map((j) => StoryQuiz.fromJson(j)).toList();
-  //   for (StoryQuiz quiz in quizzes) {
-  //     await database.quizDao.uploadQuiz(quiz);
-  //   }
-  // }
 
   static _initializeQuestions(AppDatabase database) async {
     final jsonRaw = await rootBundle.loadString('assets/data/questions.json');

@@ -104,13 +104,11 @@ class _$AppDatabase extends AppDatabase {
       },
       onCreate: (database, version) async {
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `teacherId` INTEGER NOT NULL, `imageUrl` TEXT, FOREIGN KEY (`teacherId`) REFERENCES `teachers` (`teacherId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
-        await database.execute(
-            'CREATE TABLE IF NOT EXISTS `StoryQuiz` (`quizId` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `storyId` INTEGER NOT NULL, `numberOfQuestions` INTEGER NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+            'CREATE TABLE IF NOT EXISTS `stories` (`storyId` INTEGER PRIMARY KEY AUTOINCREMENT, `questionId` INTEGER, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `language` TEXT NOT NULL, `level` TEXT NOT NULL, `keywords` TEXT NOT NULL, `numberOfPages` INTEGER NOT NULL, `publishedYear` INTEGER NOT NULL, `isPublished` INTEGER NOT NULL, `teacherId` INTEGER NOT NULL, `imageUrl` TEXT, FOREIGN KEY (`teacherId`) REFERENCES `teachers` (`teacherId`) ON UPDATE NO ACTION ON DELETE NO ACTION, FOREIGN KEY (`questionId`) REFERENCES `questions` (`questionId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `teachers` (`teacherId` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL, `email` TEXT NOT NULL, `department` TEXT NOT NULL, `password` TEXT NOT NULL)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `questions` (`questionId` INTEGER PRIMARY KEY AUTOINCREMENT, `quizId` INTEGER NOT NULL, `questionStatement` TEXT NOT NULL, FOREIGN KEY (`quizId`) REFERENCES `StoryQuiz` (`quizId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
+            'CREATE TABLE IF NOT EXISTS `questions` (`questionId` INTEGER PRIMARY KEY AUTOINCREMENT, `storyId` INTEGER NOT NULL, `questionStatement` TEXT NOT NULL, FOREIGN KEY (`storyId`) REFERENCES `stories` (`storyId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `Answers` (`answerId` INTEGER PRIMARY KEY AUTOINCREMENT, `questionId` INTEGER NOT NULL, `answerText` TEXT NOT NULL, `isCorrectOption` INTEGER NOT NULL, FOREIGN KEY (`questionId`) REFERENCES `questions` (`questionId`) ON UPDATE NO ACTION ON DELETE NO ACTION)');
         await database.execute(
@@ -265,6 +263,7 @@ class _$StoryDao extends StoryDao {
             'stories',
             (Story item) => <String, Object?>{
                   'storyId': item.storyId,
+                  'questionId': item.questionId,
                   'title': item.title,
                   'author': item.author,
                   'language': item.language,
@@ -282,6 +281,7 @@ class _$StoryDao extends StoryDao {
             ['storyId'],
             (Story item) => <String, Object?>{
                   'storyId': item.storyId,
+                  'questionId': item.questionId,
                   'title': item.title,
                   'author': item.author,
                   'language': item.language,
@@ -299,6 +299,7 @@ class _$StoryDao extends StoryDao {
             ['storyId'],
             (Story item) => <String, Object?>{
                   'storyId': item.storyId,
+                  'questionId': item.questionId,
                   'title': item.title,
                   'author': item.author,
                   'language': item.language,
@@ -328,6 +329,7 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.queryList('SELECT * FROM stories',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
+            questionId: row['questionId'] as int?,
             teacherId: row['teacherId'] as int,
             imageUrl: row['imageUrl'] as String?,
             isPublished: (row['isPublished'] as int) != 0,
@@ -345,6 +347,7 @@ class _$StoryDao extends StoryDao {
     return _queryAdapter.query('SELECT * FROM stories WHERE storyId =?1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
+            questionId: row['questionId'] as int?,
             teacherId: row['teacherId'] as int,
             imageUrl: row['imageUrl'] as String?,
             isPublished: (row['isPublished'] as int) != 0,
@@ -359,28 +362,11 @@ class _$StoryDao extends StoryDao {
   }
 
   @override
-  Future<List<Story>> getStoriesByLevel(String level) async {
-    return _queryAdapter.queryList('SELECT * FROM stories WHERE level=?1',
-        mapper: (Map<String, Object?> row) => Story(
-            storyId: row['storyId'] as int?,
-            teacherId: row['teacherId'] as int,
-            imageUrl: row['imageUrl'] as String?,
-            isPublished: (row['isPublished'] as int) != 0,
-            numberOfPages: row['numberOfPages'] as int,
-            publishedYear: row['publishedYear'] as int,
-            title: row['title'] as String,
-            author: row['author'] as String,
-            language: row['language'] as String,
-            level: row['level'] as String,
-            keywords: row['keywords'] as String),
-        arguments: [level]);
-  }
-
-  @override
   Future<List<Story>> getPublishedStories() async {
     return _queryAdapter.queryList('SELECT * FROM stories WHERE isPublished=1',
         mapper: (Map<String, Object?> row) => Story(
             storyId: row['storyId'] as int?,
+            questionId: row['questionId'] as int?,
             teacherId: row['teacherId'] as int,
             imageUrl: row['imageUrl'] as String?,
             isPublished: (row['isPublished'] as int) != 0,
@@ -391,42 +377,6 @@ class _$StoryDao extends StoryDao {
             language: row['language'] as String,
             level: row['level'] as String,
             keywords: row['keywords'] as String));
-  }
-
-  @override
-  Future<List<Story>> getStoriesByLanguage(String language) async {
-    return _queryAdapter.queryList('SELECT * FROM stories WHERE language=?1',
-        mapper: (Map<String, Object?> row) => Story(
-            storyId: row['storyId'] as int?,
-            teacherId: row['teacherId'] as int,
-            imageUrl: row['imageUrl'] as String?,
-            isPublished: (row['isPublished'] as int) != 0,
-            numberOfPages: row['numberOfPages'] as int,
-            publishedYear: row['publishedYear'] as int,
-            title: row['title'] as String,
-            author: row['author'] as String,
-            language: row['language'] as String,
-            level: row['level'] as String,
-            keywords: row['keywords'] as String),
-        arguments: [language]);
-  }
-
-  @override
-  Future<List<Story>> getStoriesByTitle(String title) async {
-    return _queryAdapter.queryList('SELECT * FROM stories WHERE title=?1',
-        mapper: (Map<String, Object?> row) => Story(
-            storyId: row['storyId'] as int?,
-            teacherId: row['teacherId'] as int,
-            imageUrl: row['imageUrl'] as String?,
-            isPublished: (row['isPublished'] as int) != 0,
-            numberOfPages: row['numberOfPages'] as int,
-            publishedYear: row['publishedYear'] as int,
-            title: row['title'] as String,
-            author: row['author'] as String,
-            language: row['language'] as String,
-            level: row['level'] as String,
-            keywords: row['keywords'] as String),
-        arguments: [title]);
   }
 
   @override
@@ -462,7 +412,7 @@ class _$QuestionDao extends QuestionDao {
             'questions',
             (Question item) => <String, Object?>{
                   'questionId': item.questionId,
-                  'quizId': item.quizId,
+                  'storyId': item.storyId,
                   'questionStatement': item.questionStatement
                 }),
         _questionUpdateAdapter = UpdateAdapter(
@@ -471,7 +421,7 @@ class _$QuestionDao extends QuestionDao {
             ['questionId'],
             (Question item) => <String, Object?>{
                   'questionId': item.questionId,
-                  'quizId': item.quizId,
+                  'storyId': item.storyId,
                   'questionStatement': item.questionStatement
                 }),
         _questionDeletionAdapter = DeletionAdapter(
@@ -480,7 +430,7 @@ class _$QuestionDao extends QuestionDao {
             ['questionId'],
             (Question item) => <String, Object?>{
                   'questionId': item.questionId,
-                  'quizId': item.quizId,
+                  'storyId': item.storyId,
                   'questionStatement': item.questionStatement
                 });
 
@@ -501,7 +451,7 @@ class _$QuestionDao extends QuestionDao {
     return _queryAdapter.queryList('SELECT * FROM questions',
         mapper: (Map<String, Object?> row) => Question(
             questionId: row['questionId'] as int?,
-            quizId: row['quizId'] as int,
+            storyId: row['storyId'] as int,
             questionStatement: row['questionStatement'] as String));
   }
 
@@ -510,24 +460,25 @@ class _$QuestionDao extends QuestionDao {
     return _queryAdapter.query('SELECT * FROM questions WHERE questionId=?1',
         mapper: (Map<String, Object?> row) => Question(
             questionId: row['questionId'] as int?,
-            quizId: row['quizId'] as int,
+            storyId: row['storyId'] as int,
             questionStatement: row['questionStatement'] as String),
         arguments: [questionId]);
   }
 
   @override
-  Future<List<Question>> getQuestionsForQuiz(int quizId) async {
-    return _queryAdapter.queryList('SELECT * FROM questions WHERE quizId=?1',
+  Future<List<Question>> getQuestionsForStory(int storyId) async {
+    return _queryAdapter.queryList('SELECT * FROM questions WHERE storyId=?1',
         mapper: (Map<String, Object?> row) => Question(
             questionId: row['questionId'] as int?,
-            quizId: row['quizId'] as int,
+            storyId: row['storyId'] as int,
             questionStatement: row['questionStatement'] as String),
-        arguments: [quizId]);
+        arguments: [storyId]);
   }
 
   @override
-  Future<void> addQuestion(Question question) async {
-    await _questionInsertionAdapter.insert(question, OnConflictStrategy.abort);
+  Future<int> addQuestion(Question question) {
+    return _questionInsertionAdapter.insertAndReturnId(
+        question, OnConflictStrategy.abort);
   }
 
   @override
