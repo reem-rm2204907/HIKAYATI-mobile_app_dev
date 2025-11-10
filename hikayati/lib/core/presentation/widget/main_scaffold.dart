@@ -18,6 +18,7 @@ class MainScaffold extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final teacherstate = ref.watch(currentLoggedTeacherProvider);
+    final isWide = MediaQuery.of(context).size.width > 600;
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -54,11 +55,19 @@ class MainScaffold extends ConsumerWidget {
                         style: TextButton.styleFrom(
                           foregroundColor: Colors.white,
                           backgroundColor: Colors.red,
-                          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
                         onPressed: () {
-                          ref.read(currentLoggedTeacherProvider.notifier).state=null;
+                          ref
+                                  .read(currentLoggedTeacherProvider.notifier)
+                                  .state =
+                              null;
                           Navigator.of(context).pop();
                           context.go(AppRouter.storiesPage.path);
                         },
@@ -71,97 +80,137 @@ class MainScaffold extends ConsumerWidget {
             ),
         ],
       ),
-      drawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            const DrawerHeader(
-              decoration: BoxDecoration(color: Colors.blue),
-              child: Center(
-                child: Text(
-                  'Hikayati Menu',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
+      drawer: isWide
+          ? null
+          : Drawer(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  const DrawerHeader(
+                    decoration: BoxDecoration(color: Colors.blue),
+                    child: Center(
+                      child: Text(
+                        'Hikayati Menu',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 25,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ),
-            ListTile(
-              leading: Icon(Icons.home, color: Colors.blue),
-              title: const Text(
-                'Home',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              onTap: () {
-                context.pop();
-                context.go(AppRouter.storiesPage.path);
-              },
-            ),
-            if (teacherstate == null)
-              ListTile(
-                leading: Icon(Icons.lock, color: Colors.blue),
-                title: const Text(
-                  'Teacher Login',
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                onTap: () {
-                  context.pop();
-                  context.push(AppRouter.teacherLogin.path);
-                },
-              ),
-            ListTile(
-              leading: Icon(Icons.language, color: Colors.blue),
-              title: const Text(
-                'Change Language',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Language changed successfully'),
-                    duration: Duration(seconds: 2),
+                  ListTile(
+                    leading: Icon(Icons.home, color: Colors.blue),
+                    title: const Text(
+                      'Home',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    onTap: () {
+                      context.pop();
+                      context.go(AppRouter.storiesPage.path);
+                    },
                   ),
-                );
-                context.pop();
-              },
-            ),
-            ListTile(
-              leading: Icon(Icons.person, color: Colors.blue),
-              title: const Text(
-                'Profile',
-                style: TextStyle(fontWeight: FontWeight.bold),
+                  if (teacherstate == null)
+                    ListTile(
+                      leading: Icon(Icons.lock, color: Colors.blue),
+                      title: const Text(
+                        'Teacher Login',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      onTap: () {
+                        context.pop();
+                        context.push(AppRouter.teacherLogin.path);
+                      },
+                    ),
+                  ListTile(
+                    leading: Icon(Icons.language, color: Colors.blue),
+                    title: const Text(
+                      'Change Language',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Language changed successfully'),
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                      context.pop();
+                    },
+                  ),
+                  ListTile(
+                    leading: Icon(Icons.person, color: Colors.blue),
+                    title: const Text(
+                      'Profile',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    onTap: () {
+                      context.pop();
+                      context.push("/profileScreenPage");
+                    },
+                  ),
+                ],
               ),
-              onTap: () {
-                context.pop();
-                context.push("/profileScreenPage");
-              },
             ),
-          ],
-        ),
-      ),
-      body: child,
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: currentIndex,
-        onTap: (index) {
-          if (index == 0) {
-            //logged teacher
-            final teacher = ref.read(currentLoggedTeacherProvider);
-            if (teacher != null) {
-              context.go(AppRouter.teacherStoriesPage.path);
-            } else {
-              context.go(AppRouter.storiesPage.path);
-            }
-          } else {
-            context.go("/profileScreenPage");
-          }
-        },
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+      body: Row(
+        children: [
+          if (isWide)
+            NavigationRail(
+              selectedIndex: currentIndex,
+              onDestinationSelected: (index) {
+                if (index == 0) {
+                  final teacher = ref.read(currentLoggedTeacherProvider);
+                  if (teacher != null) {
+                    context.go(AppRouter.teacherStoriesPage.path);
+                  } else {
+                    context.go(AppRouter.storiesPage.path);
+                  }
+                } else {
+                  context.go("/profileScreenPage");
+                }
+              },
+              labelType: NavigationRailLabelType.all,
+              destinations: const [
+                NavigationRailDestination(
+                  icon: Icon(Icons.home),
+                  label: Text("Home"),
+                ),
+                NavigationRailDestination(
+                  icon: Icon(Icons.person),
+                  label: Text("Profile"),
+                ),
+              ],
+            ),
+
+          Expanded(child: child),
         ],
       ),
+
+      bottomNavigationBar: isWide
+          ? null
+          : BottomNavigationBar(
+              currentIndex: currentIndex,
+              onTap: (index) {
+                if (index == 0) {
+                  //logged teacher
+                  final teacher = ref.read(currentLoggedTeacherProvider);
+                  if (teacher != null) {
+                    context.go(AppRouter.teacherStoriesPage.path);
+                  } else {
+                    context.go(AppRouter.storiesPage.path);
+                  }
+                } else {
+                  context.go("/profileScreenPage");
+                }
+              },
+              items: [
+                BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.person),
+                  label: "Profile",
+                ),
+              ],
+            ),
     );
   }
 }
