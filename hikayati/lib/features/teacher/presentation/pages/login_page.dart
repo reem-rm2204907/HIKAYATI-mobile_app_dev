@@ -17,11 +17,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
+  InputDecoration fieldDecoration(String hint, IconData icon) {
+    return InputDecoration(
+      hintText: hint,
+      border: const UnderlineInputBorder(),
+      prefixIcon: Icon(icon, color: Colors.blue),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           "Hikayati App",
           style: TextStyle(
             fontSize: 28,
@@ -39,7 +47,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
+              const Text(
                 "Interactive Story Reading for Kids",
                 style: TextStyle(
                   fontSize: 20,
@@ -60,11 +68,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               // Email
               TextFormField(
                 controller: _emailController,
-                decoration: const InputDecoration(
-                  hintText: "Email",
-                  border: UnderlineInputBorder(),
-                  prefixIcon: Icon(Icons.person_outline, color: Colors.blue),
-                ),
+                decoration: fieldDecoration("Email", Icons.person_outline),
               ),
               const SizedBox(height: 20),
 
@@ -72,43 +76,39 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               TextFormField(
                 obscureText: _obscureText,
                 controller: _passwordController,
-                decoration: InputDecoration(
-                  hintText: "Password",
-                  border: const UnderlineInputBorder(),
-                  prefixIcon: const Icon(
-                    Icons.lock_outline,
-                    color: Colors.blue,
-                  ),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscureText
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      color: Colors.grey,
+                decoration: fieldDecoration("Password", Icons.lock_outline)
+                    .copyWith(
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _obscureText
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                          color: Colors.grey,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            _obscureText = !_obscureText;
+                          });
+                        },
+                      ),
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _obscureText = !_obscureText;
-                      });
-                    },
-                  ),
-                ),
               ),
               const SizedBox(height: 30),
 
-              // Login button
+              // Login Button
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
                   onPressed: () async {
-                    FocusScope.of(context).unfocus(); //to avoid double tap for login button, close keyboard 
                     final email = _emailController.text.trim();
                     final password = _passwordController.text.trim();
+                    FocusScope.of(context).unfocus();
 
                     final teacherUser = await ref
                         .read(teacherNotifierProvider.notifier)
                         .handleLogin(email, password);
+
                     if (teacherUser != null) {
                       ref.read(currentLoggedTeacherProvider.notifier).state =
                           teacherUser;
@@ -148,7 +148,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
               const SizedBox(height: 40),
 
-              // Doesn't have an account
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

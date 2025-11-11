@@ -20,6 +20,15 @@ class _EditTeacherProfileScreenState
   late TextEditingController _emailController;
   late TextEditingController _departmentController;
 
+  InputDecoration fieldDecoration(String label) {
+    return InputDecoration(
+      labelText: label,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -55,34 +64,22 @@ class _EditTeacherProfileScreenState
           children: [
             TextField(
               controller: _nameController,
-              decoration: InputDecoration(
-                labelText: "Name",
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
+              decoration: fieldDecoration("Name"),
             ),
             const SizedBox(height: 16),
+
             TextField(
               controller: _emailController,
-              decoration: InputDecoration(
-                labelText: "Email",
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
+              decoration: fieldDecoration("Email"),
             ),
             const SizedBox(height: 16),
+
             TextField(
               controller: _departmentController,
-              decoration: InputDecoration(
-                labelText: "Department",
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
+              decoration: fieldDecoration("Department"),
             ),
             const SizedBox(height: 32),
+
             ElevatedButton(
               onPressed: () async {
                 final name = _nameController.text.trim();
@@ -97,6 +94,7 @@ class _EditTeacherProfileScreenState
                   );
                   return;
                 }
+
                 if (email != widget.teacher.email) {
                   final existing = await ref
                       .read(teacherNotifierProvider.notifier)
@@ -109,11 +107,13 @@ class _EditTeacherProfileScreenState
                     return;
                   }
                 }
+
                 final updatedTeacher = widget.teacher.copyWith(
                   name: name,
                   email: email,
                   department: department,
                 );
+
                 await ref
                     .read(teacherNotifierProvider.notifier)
                     .updateTeacher(updatedTeacher);
@@ -121,6 +121,7 @@ class _EditTeacherProfileScreenState
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text("Updated successfully!")),
                 );
+
                 ref.read(currentLoggedTeacherProvider.notifier).state =
                     updatedTeacher;
 
