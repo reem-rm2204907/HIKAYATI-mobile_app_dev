@@ -149,9 +149,9 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
                   TextFormField(
                     controller: _question,
                     decoration:  InputDecoration(
-                      labelText: _isEditing? 'Add your question' : 'Edit your question',
+                      labelText: _isEditing? 'Edit your question' : 'Add your question',
                       border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.book),
+                      prefixIcon: Icon(Icons.quiz_outlined),
                     ),
                     validator: (value) =>
                         value!.trim().isEmpty ? "Required" : null,
@@ -167,7 +167,7 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
                           decoration: InputDecoration(
                             labelText: 'Choice ${index + 1}',
                             border: const OutlineInputBorder(),
-                            prefixIcon: const Icon(Icons.circle),
+                            prefixIcon: const Icon(Icons.circle_outlined),
                           ),
                           validator: (value) =>
                               value!.trim().isEmpty ? "Required" : null,
@@ -181,7 +181,7 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
                     controller: _correctAns,
                     decoration: InputDecoration(
                       labelText: _isEditing?
-                          'Add a correct answer for the question' : 'Edit correct answer for the question'  ,
+                          'Edit a correct answer for the question' : 'Add correct answer for the question'  ,
                       border: OutlineInputBorder(),
                       prefixIcon: Icon(Icons.check),
                     ),
@@ -235,7 +235,7 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
                       backgroundColor: Colors.blue,
                     ),
                     child: Text( _isEditing?
-                      "Add Question" : 'Update Question',
+                      'Update Question' : 'Add Question',
                       style: TextStyle(color: Colors.white),
                     ),
                   ),
