@@ -51,11 +51,6 @@ class AppRouter {
   static final editStory = (path: '/editStory', name: '/editStoryDialog');
 
   static final editSection = (path: '/editSection', name: 'editSectionPage');
-  // static final editSection = (
-  //   path: '/editSection',
-  //   name: 'editStorySection',
-  //   screen: const EditSection(),
-  // );
 
   static final router = GoRouter(
     initialLocation: storiesPage.path,
@@ -97,19 +92,6 @@ class AppRouter {
         ],
       ),
 
-      // GoRoute(
-      //   path: studentQuiz.path,
-      //   name: studentQuiz.name,
-      //   builder: (context, state) {
-      //     final quiz = state.extra as StoryQuiz;
-      //     return StudentsQuizPage(quiz: quiz);
-      //   },
-      // ),
-      // GoRoute(
-      //   path: teacherQuiz.path,
-      //   name: teacherQuiz.name,
-      //   builder: (context, state) => teacherQuiz.screen,
-      // ),
       GoRoute(
         path: teacherLogin.path,
         name: teacherLogin.name,
@@ -212,17 +194,6 @@ class AppRouter {
         },
       ),
 
-      // GoRoute(
-      //   path: editSection.path,
-      //   name: editSection.name,
-
-      //   builder: (context, state) {
-      //     final extra = state.extra as Map<String, dynamic>;
-      //     final story = extra['story'] as Story;
-      // final role = extra['role'] as UserRole;
-      //     return EditSection(story: story, role: role);
-      //   },
-      // ),
       GoRoute(
         path: editSection.path,
         builder: (context, state) {
