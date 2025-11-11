@@ -7,20 +7,25 @@ import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
 
-class QuizPage extends ConsumerStatefulWidget {
+class AddorEditQuiz extends ConsumerStatefulWidget {
   final Question? q;
   final Answer? ans;
   final Story? story;
   final int? storyId;
- 
 
-  const QuizPage({super.key, this.story, this.storyId, this.q, this.ans});
+  const AddorEditQuiz({
+    super.key,
+    this.story,
+    this.storyId,
+    this.q,
+    this.ans,
+  });
 
   @override
-  ConsumerState<QuizPage> createState() => _QuizPageState();
+  ConsumerState<AddorEditQuiz> createState() => _AddorEditQuizState();
 }
 
-class _QuizPageState extends ConsumerState<QuizPage> {
+class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _question;
   late List<TextEditingController> _choices;
@@ -45,7 +50,6 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     _selectedStoryId = widget.story?.storyId ?? widget.storyId;
     _selectedQuestionId = widget.q?.questionId;
 
-    //DEBUG STATEMENTS
     print("STORY ID RECEIVED: $_selectedStoryId");
     print("QUESTION ID RECEIVED: $_selectedQuestionId");
   }
@@ -78,27 +82,50 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         return Answer(
           questionId: 0,
           answerText: choice.text.trim(),
-          isCorrectOption: choice.text.trim() == _correctAns.text.trim(),
+          isCorrectOption:
+              choice.text.trim() == _correctAns.text.trim(),
         );
       }).toList();
 
-      await quizNotifier.addQuestionWithAnswers(
-        question: question,
-        answers: answers,
-      );
+      if (_isEditing) {
+        await quizNotifier.updateboth(question, answers);
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Question added successfully"),
-          backgroundColor: Colors.green,
-        ),
-      );
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Question updated successfully'),
+              backgroundColor: Colors.green,
+            ),
+          );
+        }
+      } else {
+        await quizNotifier.addQuestionWithAnswers(
+          question: question,
+          answers: answers,
+        );
 
-      context.pop();
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Question added successfully'),
+              backgroundColor: Colors.green,
+            ),
+          );
+        }
+      }
+
+      if (mounted) {
+        context.pop();
+      }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Error: $e"), backgroundColor: Colors.red),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: ${e.toString()}'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     }
   }
 
@@ -108,7 +135,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_isEditing ? 'Edit Quiz' : 'Add New Quiz'),
+        title: Center(child: Text(_isEditing ? 'Edit Quiz' : 'Add New Quiz')),
         backgroundColor: Colors.blue,
       ),
       body: storiesAsync.when(
@@ -121,8 +148,8 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                 children: [
                   TextFormField(
                     controller: _question,
-                    decoration: const InputDecoration(
-                      labelText: 'add your question',
+                    decoration:  InputDecoration(
+                      labelText: _isEditing? 'Add your question' : 'Edit your question',
                       border: OutlineInputBorder(),
                       prefixIcon: Icon(Icons.book),
                     ),
@@ -152,8 +179,9 @@ class _QuizPageState extends ConsumerState<QuizPage> {
 
                   TextFormField(
                     controller: _correctAns,
-                    decoration: const InputDecoration(
-                      labelText: 'add a correct answer for the question',
+                    decoration: InputDecoration(
+                      labelText: _isEditing?
+                          'Add a correct answer for the question' : 'Edit correct answer for the question'  ,
                       border: OutlineInputBorder(),
                       prefixIcon: Icon(Icons.check),
                     ),
@@ -167,7 +195,6 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       return null;
                     },
                   ),
-
                   const SizedBox(height: 20),
 
                   Container(
@@ -184,7 +211,6 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       ),
                     ),
                   ),
-
                   const SizedBox(height: 12),
 
                   Container(
@@ -201,15 +227,15 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       ),
                     ),
                   ),
-
                   const SizedBox(height: 32),
+
                   ElevatedButton(
                     onPressed: saveQuestion,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue,
                     ),
-                    child: const Text(
-                      "Add Question",
+                    child: Text( _isEditing?
+                      "Add Question" : 'Update Question',
                       style: TextStyle(color: Colors.white),
                     ),
                   ),
@@ -218,8 +244,10 @@ class _QuizPageState extends ConsumerState<QuizPage> {
             ),
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text("Error loading stories")),
+        loading: () =>
+            const Center(child: CircularProgressIndicator()),
+        error: (_, __) =>
+            const Center(child: Text("Error loading stories")),
       ),
     );
   }

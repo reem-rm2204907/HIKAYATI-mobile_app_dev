@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/features/quiz/domain/entities/question.dart';
 import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart';
-import 'package:hikayati/features/quiz/presentation/pages/edit_Question.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 
 class Quizesbyteacher extends ConsumerStatefulWidget {
@@ -22,7 +21,8 @@ class Quizesbyteacher extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _QuizesbyteacherState();
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _QuizesbyteacherState();
 }
 
 class _QuizesbyteacherState extends ConsumerState<Quizesbyteacher> {
@@ -43,7 +43,9 @@ class _QuizesbyteacherState extends ConsumerState<Quizesbyteacher> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Delete Question'),
-        content: Text('Are you sure you want to delete "${question.questionStatement}"?'),
+        content: Text(
+          'Are you sure you want to delete "${question.questionStatement}"?',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -62,6 +64,7 @@ class _QuizesbyteacherState extends ConsumerState<Quizesbyteacher> {
       try {
         await ref.read(quizNotifierProvider.notifier).deleteQuestion(question);
         ref.invalidate(quizNotifierProvider);
+
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
@@ -100,9 +103,16 @@ class _QuizesbyteacherState extends ConsumerState<Quizesbyteacher> {
             children: [
               const Icon(Icons.error_outline, size: 48, color: Colors.red),
               const SizedBox(height: 16),
-              Text('Error loading quiz', style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                'Error loading quiz',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               const SizedBox(height: 8),
-              Text(error.toString(), textAlign: TextAlign.center, style: const TextStyle(color: Colors.red)),
+              Text(
+                error.toString(),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.red),
+              ),
               const SizedBox(height: 16),
               ElevatedButton.icon(
                 onPressed: () => ref.invalidate(quizNotifierProvider),
@@ -113,17 +123,22 @@ class _QuizesbyteacherState extends ConsumerState<Quizesbyteacher> {
           ),
         ),
         data: (data) {
-          final questions = data.where((q) => q.question.storyId == widget.storyId).toList();
+          final questions = data
+              .where((q) => q.question.storyId == widget.storyId)
+              .toList();
 
           if (questions.isEmpty) {
-            return const Center(child: Text('No Questions yet.\nTap + to add one.'));
+            return const Center(
+              child: Text('No Questions yet.\nTap + to add one.'),
+            );
           }
 
           return ListView.builder(
             itemCount: questions.length,
             itemBuilder: (context, index) {
               final q = questions[index];
-              final correctAns = q.answers.firstWhere((a) => a.isCorrectOption);
+              final correctAns =
+                  q.answers.firstWhere((a) => a.isCorrectOption);
               final correctId = correctAns.answerId!;
 
               return Card(
@@ -149,30 +164,34 @@ class _QuizesbyteacherState extends ConsumerState<Quizesbyteacher> {
                               ),
                             ),
                           ),
+
                           InkWell(
                             onTap: () {
-                              final correctAns = q.answers.firstWhere((a) => a.isCorrectOption);
-                              showDialog(
-                                context: context,
-                                builder: (_) => EditQuestion(
-                                  story: widget.story,
-                                  storyId: widget.story.storyId,
-                                  q: q.question,
-                                  ans: correctAns,
-                                ),
-                              );
-                            },
+                            final correctAns = q.answers.firstWhere((a) => a.isCorrectOption);
+                            context.pushNamed(
+                              'AddorEditQuiz',
+                              extra: {
+                                'story': widget.story,
+                                'storyId': widget.story.storyId,
+                                'q': q.question,
+                                'ans': correctAns,
+                              },
+                            );
+                          },
                             child: const Icon(Icons.edit, color: Colors.blue),
                           ),
-                          
+
                           const SizedBox(width: 6),
+
                           InkWell(
-                            onTap: () => _deleteQuestion(context, ref, q.question),
+                            onTap: () =>
+                                _deleteQuestion(context, ref, q.question),
                             child: const Icon(Icons.delete, color: Colors.red),
                           ),
                         ],
                       ),
                       const SizedBox(height: 8),
+
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -203,16 +222,26 @@ class _QuizesbyteacherState extends ConsumerState<Quizesbyteacher> {
         },
       ),
       floatingActionButton: widget.role == UserRole.student
-          ? null
-          : FloatingActionButton.extended(
-              onPressed: () async {
-                await context.pushNamed('QuizPage', extra: {'story': widget.story});
-                ref.invalidate(quizNotifierProvider);
-              },
-              icon: const Icon(Icons.add, color: Colors.white),
-              label: const Text("Add Questions", style: TextStyle(color: Colors.white)),
-              backgroundColor: Colors.blue,
-            ),
+    ? null
+    : FloatingActionButton.extended(
+        onPressed: () async {
+          await context.pushNamed(
+            'AddorEditQuiz',
+            extra: {
+              'story': widget.story,
+              'storyId': widget.story.storyId,
+            },
+          );
+          ref.invalidate(quizNotifierProvider);
+        },
+        icon: const Icon(Icons.add, color: Colors.white),
+        label: const Text(
+          "Add Questions",
+          style: TextStyle(color: Colors.white),
+        ),
+        backgroundColor: Colors.blue,
+      ),
+
     );
   }
 }
