@@ -27,6 +27,7 @@ class MainScaffold extends ConsumerWidget {
         ),
         backgroundColor: Colors.blue,
         centerTitle: true,
+        iconTheme: const IconThemeData(color: Colors.white),
         actions: [
           if (teacherstate != null)
             IconButton(
