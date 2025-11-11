@@ -143,6 +143,19 @@ class QuizNotifier extends AsyncNotifier<List<QuizStateData>> {
       return [];
     }
   }
+
+ Future<void> updateboth(
+    Question q,
+    List<Answer> answers,
+  ) async {
+    state = const AsyncLoading();
+    try {
+      await quizRepo.updateQuestionWithAnswers(q, answers);
+      state = AsyncData(await _loadAll());
+    } catch (err, st) {
+      state = AsyncError(err, st);
+    }
+  }
 }
 
 final quizNotifierProvider =

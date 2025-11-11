@@ -13,4 +13,5 @@ abstract class QuizRepository {
   Future<void> updateAnswer(Answer answer);
   Future<List<Answer>> getAnswersForQuestion(int questionId);
   Future<Answer?> getCorrectAnswer(int questionId);
+  Future<void> updateQuestionWithAnswers(Question question, List<Answer> newAnswers);
 }

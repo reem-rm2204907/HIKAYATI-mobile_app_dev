@@ -3,6 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/core/presentation/pages/profile_screen.dart';
 import 'package:hikayati/core/presentation/widget/main_scaffold.dart';
+import 'package:hikayati/features/quiz/domain/entities/answer.dart';
+import 'package:hikayati/features/quiz/domain/entities/question.dart';
+import 'package:hikayati/features/quiz/presentation/pages/edit_Question.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quiz_page.dart';
 import 'package:hikayati/features/quiz/presentation/pages/quizesByTeacher.dart';
 import 'package:hikayati/features/quiz/presentation/pages/students_quiz_page.dart';
@@ -104,29 +107,33 @@ class AppRouter {
       ),
 
       GoRoute(
-        path: '/QuizPage',
-        name: 'QuizPage',
-        builder: (context, state) {
-          final extra = state.extra as Map<String, dynamic>? ?? {};
+      path: '/QuizPage',
+      name: 'QuizPage',
+      builder: (context, state) {
+      final extra = state.extra as Map<String, dynamic>? ?? {};
 
-          final story = extra['story'] as Story?;
+      final story = extra['story'] as Story?;
+    
+      final storyId = story?.storyId;
 
-          // storyId comes from story
-          final storyId = story?.storyId;
+        return QuizPage(
+          story: story,
+          storyId: storyId,
+        
+        );
+      },
+    ),
 
-          return QuizPage(story: story, storyId: storyId);
-        },
-      ),
 
       GoRoute(
         path: '/quizesByTeacher',
         name: 'quizesByTeacher',
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>? ?? const {};
-
+      
           final storyId = extra['storyId'] as int;
           final title = extra['title'] as String;
-          final story = extra['story'] as Story;
+          final story=extra['story'] as Story;
           final role = extra['role'] as UserRole;
 
           return Quizesbyteacher(
@@ -137,6 +144,26 @@ class AppRouter {
           );
         },
       ),
+
+      GoRoute(
+      path: '/EditQuestion',
+      name: 'EditQuestion',
+      builder: (context, state) {
+      final extra = state.extra as Map<String, dynamic>? ?? {};
+
+      final story   = extra['story'] as Story?;
+      final storyId = extra['storyId'] as int?;
+      final q = extra['q'] as Question?;
+      final ans= extra['ans'] as Answer?;
+
+        return EditQuestion(
+          story: story,
+          storyId: storyId,
+          q: q,
+          ans: ans,
+        );
+      },
+    ),
 
       GoRoute(
         path: '/studentsQuizPage',

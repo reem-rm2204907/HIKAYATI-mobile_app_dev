@@ -59,4 +59,24 @@ class QuizRepoLocalDb implements QuizRepository {
   Future<List<Question>> getQuestions() async {
     return await questionDao.getQuestions();
   }
+
+  @override
+  Future<void> updateQuestionWithAnswers(
+    Question question,
+    List<Answer> newAnswers,
+  ) async {
+    await questionDao.editQuestion(question);
+    final existingAnswers =
+        await answerDao.getAnswersForQuestion(question.questionId!);
+
+    for (int i = 0; i < existingAnswers.length && i < newAnswers.length; i++) {
+      final updated = Answer(
+        answerId: existingAnswers[i].answerId,
+        questionId: question.questionId!,
+        answerText: newAnswers[i].answerText.trim(),
+        isCorrectOption: newAnswers[i].isCorrectOption,
+      );
+      await answerDao.updateAnswer(updated);
+    }
+  }
 }
