@@ -50,8 +50,7 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
     _selectedStoryId = widget.story?.storyId ?? widget.storyId;
     _selectedQuestionId = widget.q?.questionId;
 
-    print("STORY ID RECEIVED: $_selectedStoryId");
-    print("QUESTION ID RECEIVED: $_selectedQuestionId");
+
   }
 
   bool get _isEditing => widget.q != null;
@@ -197,37 +196,7 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
                   ),
                   const SizedBox(height: 20),
 
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.blue.shade50,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      "Story ID: $_selectedStoryId",
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.green.shade50,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      "Question ID: $_selectedQuestionId",
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 32),
+                 
 
                   ElevatedButton(
                     onPressed: saveQuestion,

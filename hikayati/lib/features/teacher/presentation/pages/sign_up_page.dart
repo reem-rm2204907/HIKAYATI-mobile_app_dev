@@ -16,11 +16,27 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   final emailController = TextEditingController();
   final deptartmentController = TextEditingController();
   final passwordController = TextEditingController();
+
+  InputDecoration fieldDecoration(String label, IconData icon) {
+    return InputDecoration(
+      labelText: label,
+      prefixIcon: Icon(icon, color: Colors.blue),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Colors.grey, width: 3),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Colors.blue, width: 2),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           "Teacher sign up",
           style: TextStyle(
             color: Colors.white,
@@ -33,9 +49,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       ),
       body: Column(
         children: [
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
 
-          Text(
+          const Text(
             "Sign Up Now ",
             style: TextStyle(
               fontSize: 20,
@@ -43,7 +59,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: 30),
+
+          const SizedBox(height: 30),
+
           SizedBox(
             height: 200,
             child: Image.asset(
@@ -51,160 +69,109 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               fit: BoxFit.contain,
             ),
           ),
-          Row(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 20, top: 16),
-                child: Text(
-                  "Fill in all the required fields below",
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                  ),
+
+          const Padding(
+            padding: EdgeInsets.only(left: 20, top: 16),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                "Fill in all the required fields below",
+                style: TextStyle(
+                  fontSize: 15,
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-            ],
+            ),
           ),
+
           Padding(
             padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                TextFormField(
+                  controller: nameController,
+                  decoration: fieldDecoration("Name", Icons.person),
+                ),
+                const SizedBox(height: 10),
 
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  TextFormField(
-                    controller: nameController,
-                    decoration: InputDecoration(
-                      labelText: "Name",
-                      prefixIcon: Icon(Icons.person, color: Colors.blue),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.grey, width: 3),
+                TextFormField(
+                  controller: emailController,
+                  decoration: fieldDecoration("Email", Icons.email),
+                ),
+                const SizedBox(height: 10),
+
+                TextFormField(
+                  controller: passwordController,
+                  obscureText: _obscureText,
+                  decoration: fieldDecoration("Password", Icons.lock).copyWith(
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _obscureText
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: Colors.grey,
                       ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.blue, width: 2),
-                      ),
+                      onPressed: () {
+                        setState(() {
+                          _obscureText = !_obscureText;
+                        });
+                      },
                     ),
                   ),
-                  SizedBox(height: 10),
+                ),
+                const SizedBox(height: 10),
 
-                  TextFormField(
-                    controller: emailController,
-                    decoration: InputDecoration(
-                      labelText: "Email",
-                      prefixIcon: Icon(Icons.email, color: Colors.blue),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.grey, width: 3),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.blue, width: 2),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  TextFormField(
-                    obscureText: _obscureText,
-                    controller: passwordController,
-                    decoration: InputDecoration(
-                      labelText: "Password",
-                      prefixIcon: Icon(Icons.lock, color: Colors.blue),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.grey, width: 3),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.blue, width: 2),
-                      ),
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          _obscureText
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                          color: Colors.grey,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            _obscureText = !_obscureText;
-                          });
-                        },
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  TextFormField(
-                    controller: deptartmentController,
-                    decoration: InputDecoration(
-                      labelText: "Department",
-                      prefixIcon: Icon(Icons.person, color: Colors.blue),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.grey, width: 3),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.blue, width: 2),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () async {
-                      final String name = nameController.text.trim();
-                      final String email = emailController.text.trim();
-                      final String password = passwordController.text.trim();
-                      final String deptartment = deptartmentController.text
-                          .trim();
+                TextFormField(
+                  controller: deptartmentController,
+                  decoration: fieldDecoration("Department", Icons.person),
+                ),
 
-                      if (name.isEmpty ||
-                          email.isEmpty ||
-                          password.length < 8) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              "Invalid input for one of the fields || some fields empty",
-                            ),
-                          ),
-                        );
-                        return;
-                      }
+                const SizedBox(height: 20),
 
-                      // if account already exists to avoid duplicates
-                      final existing = await ref
-                          .read(teacherNotifierProvider.notifier)
-                          .getTeacherByEmail(email);
-                      if (existing != null) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text("Email already registered"),
-                          ),
-                        );
-                        return;
-                      }
+                ElevatedButton(
+                  onPressed: () async {
+                    final String name = nameController.text.trim();
+                    final String email = emailController.text.trim();
+                    final String password = passwordController.text.trim();
+                    final String deptartment = deptartmentController.text.trim();
 
-                      final newteacher = Teacher(
-                        name: name,
-                        email: email,
-                        department: deptartment,
-                        password: password,
-                      );
-
-                      await ref
-                          .read(teacherNotifierProvider.notifier)
-                          .addTeacher(newteacher);
-
+                    if (name.isEmpty || email.isEmpty || password.length < 8) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text("Teacher $name added!")),
+                        const SnackBar(
+                          content: Text("Invalid input for one of the fields || some fields empty"),
+                        ),
                       );
-                    },
-                    child: Text("Create Account"),
-                  ),
-                ],
-              ),
+                      return;
+                    }
+
+                    final existing = await ref
+                        .read(teacherNotifierProvider.notifier)
+                        .getTeacherByEmail(email);
+                    if (existing != null) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("Email already registered")),
+                      );
+                      return;
+                    }
+
+                    final newteacher = Teacher(
+                      name: name,
+                      email: email,
+                      department: deptartment,
+                      password: password,
+                    );
+
+                    await ref.read(teacherNotifierProvider.notifier).addTeacher(newteacher);
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Teacher $name added!")),
+                    );
+                  },
+                  child: const Text("Create Account"),
+                ),
+              ],
             ),
           ),
         ],

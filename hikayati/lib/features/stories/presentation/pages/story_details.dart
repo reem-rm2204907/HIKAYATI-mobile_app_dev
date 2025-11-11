@@ -75,7 +75,7 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Story Details: ${widget.story.title}",
+          widget.story.title,
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: Colors.blue,
