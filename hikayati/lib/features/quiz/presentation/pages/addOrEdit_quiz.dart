@@ -216,7 +216,7 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
         loading: () =>
             const Center(child: CircularProgressIndicator()),
         error: (_, __) =>
-            const Center(child: Text("Error loading stories")),
+            const Center(child: Text("Error loading question")),
       ),
     );
   }

@@ -6,8 +6,7 @@ import 'package:hikayati/core/presentation/widget/main_scaffold.dart';
 import 'package:hikayati/features/quiz/domain/entities/answer.dart';
 import 'package:hikayati/features/quiz/domain/entities/question.dart';
 import 'package:hikayati/features/quiz/presentation/pages/addOrEdit_quiz.dart';
-import 'package:hikayati/features/quiz/presentation/pages/quizesByTeacher.dart';
-import 'package:hikayati/features/quiz/presentation/pages/students_quiz_page.dart';
+import 'package:hikayati/features/quiz/presentation/pages/quizes_page.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/presentation/pages/add_story_dialog.dart';
 import 'package:hikayati/features/stories/presentation/pages/edit_section.dart';
@@ -116,37 +115,51 @@ class AppRouter {
       final q = extra['q'] as Question?;
       final ans= extra['ans'] as Answer?;
 
-
-        return AddorEditQuiz(
-          story: story,
-          storyId: storyId,
-          q: q,
-          ans: ans,
+      return AddorEditQuiz(
+        story: story,
+        storyId: storyId,
+        q: q,
+        ans: ans,
         
+          );
+        },
+      ),
+
+    GoRoute(
+    path: '/QuizesPage',
+    name: 'QuizesPage',
+    builder: (context, state) {
+    final extra = state.extra as Map<String, dynamic>? ?? {};
+
+    return QuizesPage(
+      story: extra['story'] as Story,
+      storyId: extra['storyId'] as int,
+      storyTitle: extra['title'] as String,
+      role: extra['role'] as UserRole,
         );
       },
     ),
 
 
-      GoRoute(
-        path: '/quizesByTeacher',
-        name: 'quizesByTeacher',
-        builder: (context, state) {
-          final extra = state.extra as Map<String, dynamic>? ?? const {};
+      // GoRoute(
+      //   path: '/quizesByTeacher',
+      //   name: 'quizesByTeacher',
+      //   builder: (context, state) {
+      //     final extra = state.extra as Map<String, dynamic>? ?? const {};
       
-          final storyId = extra['storyId'] as int;
-          final title = extra['title'] as String;
-          final story=extra['story'] as Story;
-          final role = extra['role'] as UserRole;
+      //     final storyId = extra['storyId'] as int;
+      //     final title = extra['title'] as String;
+      //     final story=extra['story'] as Story;
+      //     final role = extra['role'] as UserRole;
 
-          return Quizesbyteacher(
-            role: role,
-            storyId: storyId,
-            storyTitle: title,
-            story: story,
-          );
-        },
-      ),
+      //     return Quizesbyteacher(
+      //       role: role,
+      //       storyId: storyId,
+      //       storyTitle: title,
+      //       story: story,
+      //     );
+      //   },
+      // ),
 
     //   GoRoute(
     //   path: '/EditQuestion',
@@ -168,23 +181,24 @@ class AppRouter {
     //   },
     // ),
 
-      GoRoute(
-        path: '/studentsQuizPage',
-        name: 'studentsQuizPage',
-        builder: (context, state) {
-          final extra = state.extra as Map<String, dynamic>? ?? const {};
+      // GoRoute(
+      //   path: '/studentsQuizPage',
+      //   name: 'studentsQuizPage',
+      //   builder: (context, state) {
+      //     final extra = state.extra as Map<String, dynamic>? ?? const {};
 
-          final storyId = extra['storyId'] as int;
-          final title = extra['title'] as String;
-          final story = extra['story'] as Story;
+      //     final storyId = extra['storyId'] as int;
+      //     final title = extra['title'] as String;
+      //     final story = extra['story'] as Story;
 
-          return StudentsQuizPage(
-            storyId: storyId,
-            storyTitle: title,
-            story: story,
-          );
-        },
-      ),
+      //     return StudentsQuizPage(
+      //       storyId: storyId,
+      //       storyTitle: title,
+      //       story: story,
+      //     );
+      //   },
+      // ),
+
       GoRoute(
         name: addStory.name,
         path: addStory.path,
@@ -192,6 +206,7 @@ class AppRouter {
           return MaterialPage(fullscreenDialog: true, child: addStory.screen);
         },
       ),
+      
       GoRoute(
         name: editStory.name,
         path: editStory.path,
