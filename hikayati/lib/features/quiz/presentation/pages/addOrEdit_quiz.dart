@@ -13,13 +13,7 @@ class AddorEditQuiz extends ConsumerStatefulWidget {
   final Story? story;
   final int? storyId;
 
-  const AddorEditQuiz({
-    super.key,
-    this.story,
-    this.storyId,
-    this.q,
-    this.ans,
-  });
+  const AddorEditQuiz({super.key, this.story, this.storyId, this.q, this.ans});
 
   @override
   ConsumerState<AddorEditQuiz> createState() => _AddorEditQuizState();
@@ -32,7 +26,6 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
   late TextEditingController _correctAns;
 
   int? _selectedStoryId;
-  int? _selectedQuestionId;
 
   @override
   void initState() {
@@ -48,9 +41,6 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
     ];
 
     _selectedStoryId = widget.story?.storyId ?? widget.storyId;
-    _selectedQuestionId = widget.q?.questionId;
-
-
   }
 
   bool get _isEditing => widget.q != null;
@@ -81,8 +71,7 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
         return Answer(
           questionId: 0,
           answerText: choice.text.trim(),
-          isCorrectOption:
-              choice.text.trim() == _correctAns.text.trim(),
+          isCorrectOption: choice.text.trim() == _correctAns.text.trim(),
         );
       }).toList();
 
@@ -134,8 +123,8 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Center(child: Text(_isEditing ? 'Edit Quiz' : 'Add New Quiz')),
-        backgroundColor: Colors.blue,
+        title: Center(child: Text(_isEditing ? 'Edit Quiz' : 'Add New Quiz', style: TextStyle(color: Colors.white),)),
+        backgroundColor: Colors.brown[200],
       ),
       body: storiesAsync.when(
         data: (_) {
@@ -147,8 +136,10 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
                 children: [
                   TextFormField(
                     controller: _question,
-                    decoration:  InputDecoration(
-                      labelText: _isEditing? 'Edit your question' : 'Add your question',
+                    decoration: InputDecoration(
+                      labelText: _isEditing
+                          ? 'Edit your question'
+                          : 'Add your question',
                       border: OutlineInputBorder(),
                       prefixIcon: Icon(Icons.quiz_outlined),
                     ),
@@ -179,8 +170,9 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
                   TextFormField(
                     controller: _correctAns,
                     decoration: InputDecoration(
-                      labelText: _isEditing?
-                          'Edit a correct answer for the question' : 'Add correct answer for the question'  ,
+                      labelText: _isEditing
+                          ? 'Edit a correct answer for the question'
+                          : 'Add correct answer for the question',
                       border: OutlineInputBorder(),
                       prefixIcon: Icon(Icons.check),
                     ),
@@ -196,15 +188,13 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
                   ),
                   const SizedBox(height: 20),
 
-                 
-
                   ElevatedButton(
                     onPressed: saveQuestion,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
+                      backgroundColor: Colors.brown[200],
                     ),
-                    child: Text( _isEditing?
-                      'Update Question' : 'Add Question',
+                    child: Text(
+                      _isEditing ? 'Update Question' : 'Add Question',
                       style: TextStyle(color: Colors.white),
                     ),
                   ),
@@ -213,10 +203,8 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
             ),
           );
         },
-        loading: () =>
-            const Center(child: CircularProgressIndicator()),
-        error: (_, __) =>
-            const Center(child: Text("Error loading question")),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, __) => const Center(child: Text("Error loading question")),
       ),
     );
   }

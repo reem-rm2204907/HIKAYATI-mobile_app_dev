@@ -102,8 +102,8 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Center(child: Text(widget.storyTitle)),
-        backgroundColor: Colors.blue,
+        title: Center(child: Text(widget.storyTitle,style: TextStyle(color: Colors.white),)),
+        backgroundColor: Colors.brown[200],
       ),
       body: questionsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -125,94 +125,97 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                     final qId = item.question.questionId!;
                     final int? groupValue = selectedMap[qId];
 
-                    return Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Column(
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                CircleAvatar(radius: 18, 
-                                child: Text("${index + 1}"
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    item.question.questionStatement,
-                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
-                                  ),
-                                ),
-                                if (widget.role == UserRole.teacher)
-                                  InkWell(
-                                    onTap: () {
-                                      final correctAns =
-                                          item.answers.firstWhere((Answer a) => a.isCorrectOption);
-                                      context.pushNamed(
-                                        'AddorEditQuiz',
-                                        extra: {
-                                          'story': widget.story,
-                                          'storyId': widget.story.storyId,
-                                          'q': item.question,
-                                          'ans': correctAns,
-                                        },
-                                      );
-                                    },
-                                    child: const Icon(Icons.edit, color: Colors.blue),
-                                  ),
-                                if (widget.role == UserRole.teacher)
-                                  InkWell(
-                                    onTap: () => _deleteQuestion(context, ref, item.question),
-                                    child: const Icon(Icons.delete, color: Colors.red),
-                                  ),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-
-                            if (widget.role == UserRole.student)
-                              Column(
+                    return Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Column(
+                            children: [
+                              Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
-                                children: item.answers.map((Answer a) {
-                                  return RadioListTile<int>(
-                                    value: a.answerId!,
-                                    groupValue: groupValue,
-                                    onChanged: (option) {
-                                      ref.read(selectedAnswersProvider.notifier).update((prevMap) {
-                                        final value = Map<int, int>.from(prevMap);
-                                        value[qId] = option!;
-                                        return value;
-                                      });
-                                    },
-                                    title: Text(a.answerText),
-                                  );
-                                }).toList(),
-                              )
-                            else
-                              Builder(
-                                builder: (_) {
-                                  final correctId = item.answers
-                                      .firstWhere((Answer x) => x.isCorrectOption)
-                                      .answerId!;
-                                  return RadioGroup<int>(
-                                    groupValue: correctId,
-                                    onChanged: (value) {},
-                                    child: Column(
-                                      children: item.answers.map((a) {
-                                        return ListTile(
-                                          leading: Radio<int>(
-                                            value: a.answerId!,
-                                            groupValue: correctId,
-                                            onChanged: null,
-                                          ),
-                                          title: Text(a.answerText),
-                                        );
-                                      }).toList(),
+                                children: [
+                                  CircleAvatar(radius: 18, backgroundColor: Colors.brown[100],
+                                  child: Text("${index + 1}"
                                     ),
-                                  );
-                                },
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      item.question.questionStatement,
+                                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                                    ),
+                                  ),
+                                  if (widget.role == UserRole.teacher)
+                                    InkWell(
+                                      onTap: () {
+                                        final correctAns =
+                                            item.answers.firstWhere((Answer a) => a.isCorrectOption);
+                                        context.pushNamed(
+                                          'AddorEditQuiz',
+                                          extra: {
+                                            'story': widget.story,
+                                            'storyId': widget.story.storyId,
+                                            'q': item.question,
+                                            'ans': correctAns,
+                                          },
+                                        );
+                                      },
+                                      child:  Icon(Icons.edit, color: Colors.blue),
+                                    ),
+                                  if (widget.role == UserRole.teacher)
+                                    InkWell(
+                                      onTap: () => _deleteQuestion(context, ref, item.question),
+                                      child: const Icon(Icons.delete, color: Colors.red),
+                                    ),
+                                ],
                               ),
-                          ],
+                              const SizedBox(height: 8),
+                      
+                              if (widget.role == UserRole.student)
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: item.answers.map((Answer a) {
+                                    return RadioListTile<int>(
+                                      value: a.answerId!,
+                                      groupValue: groupValue,
+                                      onChanged: (option) {
+                                        ref.read(selectedAnswersProvider.notifier).update((prevMap) {
+                                          final value = Map<int, int>.from(prevMap);
+                                          value[qId] = option!;
+                                          return value;
+                                        });
+                                      },
+                                      title: Text(a.answerText),
+                                    );
+                                  }).toList(),
+                                )
+                              else
+                                Builder(
+                                  builder: (_) {
+                                    final correctId = item.answers
+                                        .firstWhere((Answer x) => x.isCorrectOption)
+                                        .answerId!;
+                                    return RadioGroup<int>(
+                                      groupValue: correctId,
+                                      onChanged: (value) {},
+                                      child: Column(
+                                        children: item.answers.map((a) {
+                                          return ListTile(
+                                            leading: Radio<int>(
+                                              value: a.answerId!,
+                                              groupValue: correctId,
+                                              onChanged: null,
+                                            ),
+                                            title: Text(a.answerText),
+                                          );
+                                        }).toList(),
+                                      ),
+                                    );
+                                  },
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     );
@@ -224,7 +227,7 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                 ElevatedButton(
                   onPressed: () => 
                   _submitScore(context, questions),
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
+                  style: ElevatedButton.styleFrom(backgroundColor: Colors.brown[200]),
                   child: const Text("Submit Quiz", style: TextStyle(color: Colors.white)),
                 ),
               const SizedBox(height: 16),
@@ -246,7 +249,7 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
               },
               icon: const Icon(Icons.add, color: Colors.white),
               label: const Text("Add Questions", style: TextStyle(color: Colors.white)),
-              backgroundColor: Colors.blue,
+              backgroundColor: Colors.brown[200],
             )
           : null,
     );
