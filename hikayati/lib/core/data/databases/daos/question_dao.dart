@@ -8,7 +8,7 @@ abstract class QuestionDao {
 @Query("SELECT * FROM questions")
 Future<List<Question>> getQuestions();
 
-@ Insert()
+@Insert()
 Future<int> addQuestion(Question question);
 
 @update

@@ -177,10 +177,7 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                                   if (widget.role == UserRole.teacher)
                                     InkWell(
                                       onTap: () {
-                                        final correctAns = item.answers
-                                            .firstWhere(
-                                              (Answer a) => a.isCorrectOption,
-                                            );
+                                        
                                         context.pushNamed(
                                           'AddorEditQuiz',
                                           extra: {
