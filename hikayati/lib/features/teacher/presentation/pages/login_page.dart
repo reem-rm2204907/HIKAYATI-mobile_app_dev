@@ -12,6 +12,7 @@ class LoginScreen extends ConsumerStatefulWidget {
   ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
+
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _obscureText = true;
   final _emailController = TextEditingController();
@@ -23,6 +24,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       border: const UnderlineInputBorder(),
       prefixIcon: Icon(icon, color: Colors.blue),
     );
+  }
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 
   @override
@@ -69,6 +76,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               TextFormField(
                 controller: _emailController,
                 decoration: fieldDecoration("Email", Icons.person_outline),
+             
               ),
               const SizedBox(height: 20),
 
@@ -105,6 +113,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     final password = _passwordController.text.trim();
                     FocusScope.of(context).unfocus();
 
+                    await ref.read(teacherNotifierProvider);
                     final teacherUser = await ref
                         .read(teacherNotifierProvider.notifier)
                         .handleLogin(email, password);
