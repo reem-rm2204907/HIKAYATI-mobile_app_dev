@@ -106,7 +106,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     final email = _emailController.text.trim();
                     final password = _passwordController.text.trim();
 
-                    await ref.read(teacherNotifierProvider);
+                    await ref.read(teacherNotifierProvider.future);
                     final teacherUser = await ref
                         .read(teacherNotifierProvider.notifier)
                         .handleLogin(email, password);
