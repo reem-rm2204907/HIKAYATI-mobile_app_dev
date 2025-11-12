@@ -103,7 +103,7 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
     return Scaffold(
       appBar: AppBar(
         title: Center(child: Text(widget.storyTitle)),
-        backgroundColor: Colors.blue,
+        backgroundColor: Colors.brown[200],
       ),
       body: questionsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -159,7 +159,7 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                                         },
                                       );
                                     },
-                                    child: const Icon(Icons.edit, color: Colors.blue),
+                                    child:  Icon(Icons.edit, color: Colors.blue),
                                   ),
                                 if (widget.role == UserRole.teacher)
                                   InkWell(
@@ -224,7 +224,7 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                 ElevatedButton(
                   onPressed: () => 
                   _submitScore(context, questions),
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
+                  style: ElevatedButton.styleFrom(backgroundColor: Colors.brown[200]),
                   child: const Text("Submit Quiz", style: TextStyle(color: Colors.white)),
                 ),
               const SizedBox(height: 16),
@@ -246,7 +246,7 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
               },
               icon: const Icon(Icons.add, color: Colors.white),
               label: const Text("Add Questions", style: TextStyle(color: Colors.white)),
-              backgroundColor: Colors.blue,
+              backgroundColor: Colors.brown[200],
             )
           : null,
     );
