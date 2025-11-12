@@ -54,22 +54,21 @@ class _TeacherStoriesPageState extends ConsumerState<TeacherStoriesPage> {
         await ref.read(storyNotifierProvider.notifier).deleteStory(story);
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Story deleted successfully'),
-            backgroundColor: Colors.green,
-          ),
-        );
+            const SnackBar(
+              content: Text('Story deleted successfully'),
+              backgroundColor: Colors.green,
+            ),
+          );
         }
-        
       } catch (e) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error deleting story: ${e.toString()}'),
-            backgroundColor: Colors.red,
-          ),
-        );
-        } 
+            SnackBar(
+              content: Text('Error deleting story: ${e.toString()}'),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
       }
     }
   }
@@ -228,8 +227,9 @@ class _TeacherStoriesPageState extends ConsumerState<TeacherStoriesPage> {
                                     onTap: () {
                                       context.push(
                                         '/storyDetailsPage',
-                                        extra: {'story': story,
-                                        'role': UserRole.teacher,
+                                        extra: {
+                                          'story': story,
+                                          'role': UserRole.teacher,
                                         },
                                       );
                                     },
@@ -278,14 +278,14 @@ class _TeacherStoriesPageState extends ConsumerState<TeacherStoriesPage> {
                                         Icon(
                                           Icons.edit,
                                           size: 16,
-                                          color: Colors.blue,
+                                          color: Colors.brown,
                                         ),
                                         SizedBox(height: 2),
                                         Text(
                                           'Edit',
                                           style: TextStyle(
                                             fontSize: 8,
-                                            color: Colors.blue,
+                                            color: Colors.brown,
                                           ),
                                         ),
                                       ],
@@ -376,7 +376,7 @@ class _TeacherStoriesPageState extends ConsumerState<TeacherStoriesPage> {
           "Add Story",
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        backgroundColor: Colors.blue,
+        backgroundColor: Colors.brown[200],
         foregroundColor: Colors.white,
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
