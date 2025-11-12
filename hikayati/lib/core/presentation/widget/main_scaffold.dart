@@ -25,7 +25,7 @@ class MainScaffold extends ConsumerWidget {
           title,
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
-        backgroundColor: Colors.pink[200],
+        backgroundColor: Colors.brown[200],
         centerTitle: true,
         iconTheme: const IconThemeData(color: Colors.white),
         actions: [
