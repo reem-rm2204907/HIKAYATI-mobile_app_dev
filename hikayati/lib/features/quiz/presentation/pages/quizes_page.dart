@@ -193,7 +193,7 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                                       },
                                       child: Icon(
                                         Icons.edit,
-                                        color: Colors.blue,
+                                        color: Colors.brown,
                                       ),
                                     ),
                                   if (widget.role == UserRole.teacher)

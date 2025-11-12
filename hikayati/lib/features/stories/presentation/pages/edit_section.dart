@@ -6,7 +6,7 @@ import 'package:hikayati/features/stories/presentation/providers/sections_provid
 
 class EditStorySectionsPage extends ConsumerStatefulWidget {
   final Story story;
-  final bool hideAppBar; // 👈 or hide it entirely
+  final bool hideAppBar;
 
   const EditStorySectionsPage({
     super.key,
@@ -233,7 +233,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                                 IconButton(
                                   icon: const Icon(
                                     Icons.edit_outlined,
-                                    color: Colors.blue,
+                                    color: Colors.brown,
                                   ),
                                   onPressed: () =>
                                       _addOrEditSection(section: section),
@@ -257,7 +257,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
               const SizedBox(height: 12),
               ElevatedButton.icon(
                 onPressed: () => _addOrEditSection(),
-                icon: const Icon(Icons.add, color: Colors.brown,),
+                icon: const Icon(Icons.add, color: Colors.brown),
                 label: const Text("Add Section"),
               ),
             ],
