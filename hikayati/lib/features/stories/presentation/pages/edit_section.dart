@@ -187,14 +187,18 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                 children: [
                   const Text(
                     "Empty Story: Add Sections to complete your story!",
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(fontSize: 16, color: Colors.brown),
                   ),
                   const SizedBox(height: 12),
                   ElevatedButton.icon(
                     onPressed: () => _addOrEditSection(),
                     icon: const Icon(Icons.add),
-                    label: const Text("Add Section"),
+                    label: const Text(
+                      "Add Section",
+                      style: TextStyle(color: Colors.brown),
+                    ),
                   ),
+                  SizedBox(height: 10),
                 ],
               ),
             );
@@ -253,7 +257,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
               const SizedBox(height: 12),
               ElevatedButton.icon(
                 onPressed: () => _addOrEditSection(),
-                icon: const Icon(Icons.add),
+                icon: const Icon(Icons.add, color: Colors.brown,),
                 label: const Text("Add Section"),
               ),
             ],

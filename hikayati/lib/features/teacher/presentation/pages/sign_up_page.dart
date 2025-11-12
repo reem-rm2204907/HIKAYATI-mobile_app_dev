@@ -20,14 +20,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   InputDecoration fieldDecoration(String label, IconData icon) {
     return InputDecoration(
       labelText: label,
-      prefixIcon: Icon(icon, color: Colors.blue),
+      prefixIcon: Icon(icon, color: Colors.brown[200]),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: Colors.grey, width: 3),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Colors.blue, width: 2),
+        borderSide: const BorderSide(color: Colors.brown, width: 2),
       ),
     );
   }
@@ -45,7 +45,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           ),
         ),
         centerTitle: true,
-        backgroundColor: Colors.blue,
+        backgroundColor: Colors.brown[200],
       ),
       body: Column(
         children: [
@@ -54,9 +54,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           const Text(
             "Sign Up Now ",
             style: TextStyle(
-              fontSize: 20,
-              color: Colors.black,
-              fontWeight: FontWeight.w500,
+              fontSize: 22,
+              color: Colors.brown,
+              fontWeight: FontWeight.bold,
             ),
           ),
 
@@ -78,7 +78,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 "Fill in all the required fields below",
                 style: TextStyle(
                   fontSize: 15,
-                  color: Colors.black,
+                  color: Colors.brown,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -169,7 +169,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       SnackBar(content: Text("Teacher $name added!")),
                     );
                   },
-                  child: const Text("Create Account"),
+                  child: const Text("Create Account", style: TextStyle(color: Colors.brown)),
                 ),
               ],
             ),
