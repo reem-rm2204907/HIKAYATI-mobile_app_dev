@@ -87,9 +87,9 @@ class MainScaffold extends ConsumerWidget {
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: [
-                  const DrawerHeader(
-                    decoration: BoxDecoration(color: Colors.blue),
-                    child: Center(
+                  DrawerHeader(
+                    decoration: BoxDecoration(color:Colors.brown[200]),
+                    child: const Center(
                       child: Text(
                         'Hikayati Menu',
                         style: TextStyle(
@@ -101,7 +101,7 @@ class MainScaffold extends ConsumerWidget {
                     ),
                   ),
                   ListTile(
-                    leading: Icon(Icons.home, color: Colors.blue),
+                    leading: Icon(Icons.home, color:Colors.brown[200]),
                     title: const Text(
                       'Home',
                       style: TextStyle(fontWeight: FontWeight.bold),
@@ -118,7 +118,7 @@ class MainScaffold extends ConsumerWidget {
                   ),
                   if (teacherstate == null)
                     ListTile(
-                      leading: Icon(Icons.lock, color: Colors.blue),
+                      leading: Icon(Icons.lock, color: Colors.brown[200]),
                       title: const Text(
                         'Teacher Login',
                         style: TextStyle(fontWeight: FontWeight.bold),
@@ -129,7 +129,7 @@ class MainScaffold extends ConsumerWidget {
                       },
                     ),
                   ListTile(
-                    leading: Icon(Icons.language, color: Colors.blue),
+                    leading: Icon(Icons.language, color: Colors.brown[200]),
                     title: const Text(
                       'Change Language',
                       style: TextStyle(fontWeight: FontWeight.bold),
@@ -145,7 +145,7 @@ class MainScaffold extends ConsumerWidget {
                     },
                   ),
                   ListTile(
-                    leading: Icon(Icons.person, color: Colors.blue),
+                    leading: Icon(Icons.person, color: Colors.brown[200]),
                     title: const Text(
                       'Profile',
                       style: TextStyle(fontWeight: FontWeight.bold),
@@ -209,10 +209,12 @@ class MainScaffold extends ConsumerWidget {
                   context.go("/profileScreenPage");
                 }
               },
+              selectedItemColor: Colors.black,
+              unselectedItemColor: Colors.brown[200],
               items: [
-                BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+                BottomNavigationBarItem(icon: Icon(Icons.home, color: Colors.brown[200],), label: "Home"),
                 BottomNavigationBarItem(
-                  icon: Icon(Icons.person),
+                  icon: Icon(Icons.person, color: Colors.brown[200]),
                   label: "Profile",
                 ),
               ],
