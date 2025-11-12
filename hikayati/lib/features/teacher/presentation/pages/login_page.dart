@@ -30,7 +30,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
         ),
         centerTitle: true,
-        backgroundColor: const Color.fromARGB(255, 247, 197, 214),
+        backgroundColor:  Colors.brown[200],
       ),
       backgroundColor: Colors.white,
       body: Center(
@@ -51,7 +51,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               SizedBox(
                 height: 200,
                 child: Image.asset(
-                  "assets/images/image.jpeg",
+                  "assets/images/imgg.png",
                   fit: BoxFit.contain,
                 ),
               ),
@@ -60,10 +60,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               // Email
               TextFormField(
                 controller: _emailController,
-                decoration: const InputDecoration(
+                decoration:  InputDecoration(
                   hintText: "Email",
                   border: UnderlineInputBorder(),
-                  prefixIcon: Icon(Icons.person_outline, color: Color.fromARGB(255, 235, 170, 193)),
+                  prefixIcon: Icon(Icons.person_outline, color: Colors.brown[200]),
                 ),
               ),
               const SizedBox(height: 20),
@@ -75,9 +75,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 decoration: InputDecoration(
                   hintText: "Password",
                   border: const UnderlineInputBorder(),
-                  prefixIcon: const Icon(
+                  prefixIcon:  Icon(
                     Icons.lock_outline,
-                    color: Color.fromARGB(255, 235, 170, 193),
+                    color: Colors.brown[200],
                   ),
                   suffixIcon: IconButton(
                     icon: Icon(
@@ -132,7 +132,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Color.fromARGB(255, 247, 197, 214),
+                    backgroundColor: Colors.brown[200],
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -158,10 +158,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     onTap: () {
                       context.push(AppRouter.teacherSignUp.path);
                     },
-                    child: const Text(
+                    child:  Text(
                       "Register here",
                       style: TextStyle(
-                        color: Color.fromARGB(255, 235, 170, 193),
+                        color: Colors.brown[200],
                         fontWeight: FontWeight.bold,
                         decoration: TextDecoration.underline,
                       ),
