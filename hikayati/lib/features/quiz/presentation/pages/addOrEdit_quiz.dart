@@ -123,7 +123,7 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Center(child: Text(_isEditing ? 'Edit Quiz' : 'Add New Quiz')),
+        title: Center(child: Text(_isEditing ? 'Edit Quiz' : 'Add New Quiz', style: TextStyle(color: Colors.white),)),
         backgroundColor: Colors.brown[200],
       ),
       body: storiesAsync.when(

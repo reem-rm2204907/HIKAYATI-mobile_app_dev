@@ -102,7 +102,7 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Center(child: Text(widget.storyTitle)),
+        title: Center(child: Text(widget.storyTitle,style: TextStyle(color: Colors.white),)),
         backgroundColor: Colors.brown[200],
       ),
       body: questionsAsync.when(
