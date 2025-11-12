@@ -9,7 +9,7 @@ import 'package:hikayati/features/stories/presentation/providers/stories_provide
 
 class AddorEditQuiz extends ConsumerStatefulWidget {
   final Question? q;
-  final Answer? ans;
+  final List<Answer>? ans;
   final Story? story;
   final int? storyId;
 
@@ -31,14 +31,32 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
   void initState() {
     super.initState();
 
-    _correctAns = TextEditingController(text: widget.ans?.answerText ?? '');
     _question = TextEditingController(text: widget.q?.questionStatement ?? '');
 
-    _choices = [
-      TextEditingController(),
-      TextEditingController(),
-      TextEditingController(),
-    ];
+    _choices = (widget.ans != null && widget.ans!.isNotEmpty)
+        ? widget.ans!
+              .map((a) => TextEditingController(text: a.answerText))
+              .toList()
+        : [
+            TextEditingController(),
+            TextEditingController(),
+            TextEditingController(),
+          ];
+
+    _correctAns = TextEditingController(
+      text:
+          widget.ans
+              ?.firstWhere(
+                (a) => a.isCorrectOption,
+                orElse: () => Answer(
+                  questionId: 0,
+                  answerText: '',
+                  isCorrectOption: false,
+                ),
+              )
+              .answerText ??
+          '',
+    );
 
     _selectedStoryId = widget.story?.storyId ?? widget.storyId;
   }
@@ -123,7 +141,12 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Center(child: Text(_isEditing ? 'Edit Quiz' : 'Add New Quiz', style: TextStyle(color: Colors.white),)),
+        title: Center(
+          child: Text(
+            _isEditing ? 'Edit Quiz' : 'Add New Quiz',
+            style: TextStyle(color: Colors.white),
+          ),
+        ),
         backgroundColor: Colors.brown[200],
       ),
       body: storiesAsync.when(

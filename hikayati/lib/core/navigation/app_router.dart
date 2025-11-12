@@ -105,99 +105,42 @@ class AppRouter {
       ),
 
       GoRoute(
-      path: '/AddorEditQuiz',
-      name: 'AddorEditQuiz',
-      builder: (context, state) {
-      final extra = state.extra as Map<String, dynamic>? ?? {};
+        path: '/AddorEditQuiz',
+        name: 'AddorEditQuiz',
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
 
-      final story   = extra['story'] as Story?;
-      final storyId = extra['storyId'] as int?;
-      final q = extra['q'] as Question?;
-      final ans= extra['ans'] as Answer?;
+          final story = extra['story'] as Story?;
+          final storyId = extra['storyId'] as int?;
+          final q = extra['q'] as Question?;
+          final ansExtra = extra['ans'];
+          final List<Answer>? ans = ansExtra is Answer
+              ? [ansExtra]
+              : ansExtra as List<Answer>?;
 
-      return AddorEditQuiz(
-        story: story,
-        storyId: storyId,
-        q: q,
-        ans: ans,
-        
+          return AddorEditQuiz(
+            story: story,
+            storyId: storyId,
+            q: q,
+            ans: ans ?? [],
           );
         },
       ),
 
-    GoRoute(
-    path: '/QuizesPage',
-    name: 'QuizesPage',
-    builder: (context, state) {
-    final extra = state.extra as Map<String, dynamic>? ?? {};
+      GoRoute(
+        path: '/QuizesPage',
+        name: 'QuizesPage',
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
 
-    return QuizesPage(
-      story: extra['story'] as Story,
-      storyId: extra['storyId'] as int,
-      storyTitle: extra['title'] as String,
-      role: extra['role'] as UserRole,
-        );
-      },
-    ),
-
-
-      // GoRoute(
-      //   path: '/quizesByTeacher',
-      //   name: 'quizesByTeacher',
-      //   builder: (context, state) {
-      //     final extra = state.extra as Map<String, dynamic>? ?? const {};
-      
-      //     final storyId = extra['storyId'] as int;
-      //     final title = extra['title'] as String;
-      //     final story=extra['story'] as Story;
-      //     final role = extra['role'] as UserRole;
-
-      //     return Quizesbyteacher(
-      //       role: role,
-      //       storyId: storyId,
-      //       storyTitle: title,
-      //       story: story,
-      //     );
-      //   },
-      // ),
-
-    //   GoRoute(
-    //   path: '/EditQuestion',
-    //   name: 'EditQuestion',
-    //   builder: (context, state) {
-    //   final extra = state.extra as Map<String, dynamic>? ?? {};
-
-    //   final story   = extra['story'] as Story?;
-    //   final storyId = extra['storyId'] as int?;
-    //   final q = extra['q'] as Question?;
-    //   final ans= extra['ans'] as Answer?;
-
-    //     return EditQuestion(
-    //       story: story,
-    //       storyId: storyId,
-    //       q: q,
-    //       ans: ans,
-    //     );
-    //   },
-    // ),
-
-      // GoRoute(
-      //   path: '/studentsQuizPage',
-      //   name: 'studentsQuizPage',
-      //   builder: (context, state) {
-      //     final extra = state.extra as Map<String, dynamic>? ?? const {};
-
-      //     final storyId = extra['storyId'] as int;
-      //     final title = extra['title'] as String;
-      //     final story = extra['story'] as Story;
-
-      //     return StudentsQuizPage(
-      //       storyId: storyId,
-      //       storyTitle: title,
-      //       story: story,
-      //     );
-      //   },
-      // ),
+          return QuizesPage(
+            story: extra['story'] as Story,
+            storyId: extra['storyId'] as int,
+            storyTitle: extra['title'] as String,
+            role: extra['role'] as UserRole,
+          );
+        },
+      ),
 
       GoRoute(
         name: addStory.name,
@@ -206,7 +149,7 @@ class AppRouter {
           return MaterialPage(fullscreenDialog: true, child: addStory.screen);
         },
       ),
-      
+
       GoRoute(
         name: editStory.name,
         path: editStory.path,

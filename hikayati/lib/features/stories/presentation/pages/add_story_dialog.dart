@@ -296,8 +296,7 @@ class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
         _level == null ||
         _isPublished == null ||
         pages <= 0 ||
-        year < 1000 ||
-        year > DateTime.now().year) {
+        year==0) {
       return null;
     }
 

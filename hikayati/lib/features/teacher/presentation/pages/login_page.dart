@@ -43,7 +43,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 "Interactive Story Reading for Kids",
                 style: TextStyle(
                   fontSize: 20,
-                  color: Colors.black,
+                  color: Colors.brown,
                   fontWeight: FontWeight.w500,
                 ),
               ),

@@ -187,7 +187,7 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                                             'story': widget.story,
                                             'storyId': widget.story.storyId,
                                             'q': item.question,
-                                            'ans': correctAns,
+                                            'ans': item.answers,
                                           },
                                         );
                                       },
