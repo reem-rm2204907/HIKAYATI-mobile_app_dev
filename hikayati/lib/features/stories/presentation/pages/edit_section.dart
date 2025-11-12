@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 import 'package:hikayati/features/stories/domain/entities/story_section.dart';
 import 'package:hikayati/features/stories/presentation/providers/sections_provider.dart';
@@ -35,6 +34,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
         title: Text(isEdit ? "Edit Section" : "Add Section"),
         content: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: _imageController,
@@ -159,8 +159,12 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("Edit Sections: ${widget.story.title}"),
+        title: Text(
+          widget.story.title,
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         centerTitle: true,
+        backgroundColor: Colors.brown[200],
       ),
       body: sectionsAsync.when(
         data: (sections) {

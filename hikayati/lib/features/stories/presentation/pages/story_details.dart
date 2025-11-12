@@ -78,7 +78,7 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
           widget.story.title,
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
-        backgroundColor: Colors.blue,
+        backgroundColor: Colors.brown[200],
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -226,7 +226,7 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
                   icon: (_playerState == PlayerState.playing)
                       ? const Icon(Icons.pause)
                       : const Icon(Icons.play_arrow),
-                  color: Colors.blue,
+                  color: Colors.brown[200],
                 ),
                 Slider(
                   onChanged: (value) {
@@ -319,7 +319,7 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
                     ? _takeQuiz(context, ref)
                     : _editQuiz(context, ref),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
+                  backgroundColor: Colors.brown[200],
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -347,7 +347,7 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
+                    backgroundColor: Colors.brown[200],
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
