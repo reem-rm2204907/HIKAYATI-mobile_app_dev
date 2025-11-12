@@ -325,7 +325,9 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
                   ),
                 ),
                 child: Text(
-                  (widget.role == UserRole.student) ? "Take Quiz" : "Edit Quiz",
+                  (widget.role == UserRole.student)
+                      ? "Take Quiz"
+                      : "Create/Edit Quiz",
                   style: TextStyle(
                     fontSize: 25,
                     fontWeight: FontWeight.bold,
