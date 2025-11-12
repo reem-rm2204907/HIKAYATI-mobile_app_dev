@@ -98,7 +98,7 @@ class _StoryDetailsState extends ConsumerState<StoryDetails> {
                   child: Row(
                     children: [
                       Text(
-                        "Title:",
+                        "Title: ",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                       Text(widget.story.title),
