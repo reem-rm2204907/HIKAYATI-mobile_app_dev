@@ -206,7 +206,7 @@ class AppRouter {
           return MaterialPage(fullscreenDialog: true, child: addStory.screen);
         },
       ),
-      
+
       GoRoute(
         name: editStory.name,
         path: editStory.path,
