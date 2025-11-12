@@ -20,12 +20,11 @@ class _EditTeacherProfileScreenState
   late TextEditingController _emailController;
   late TextEditingController _departmentController;
 
-  InputDecoration fieldDecoration(String label) {
+  InputDecoration fieldDecoration(String label, Icon icon) {
     return InputDecoration(
       labelText: label,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-      ),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+      prefixIcon: icon,
     );
   }
 
@@ -56,7 +55,7 @@ class _EditTeacherProfileScreenState
           style: TextStyle(color: Colors.white),
         ),
         centerTitle: true,
-        backgroundColor: Colors.blue,
+        backgroundColor: Colors.brown[200],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -64,19 +63,19 @@ class _EditTeacherProfileScreenState
           children: [
             TextField(
               controller: _nameController,
-              decoration: fieldDecoration("Name"),
+              decoration: fieldDecoration("Name", Icon(Icons.person_outline)),
             ),
             const SizedBox(height: 16),
 
             TextField(
               controller: _emailController,
-              decoration: fieldDecoration("Email"),
+              decoration: fieldDecoration("Email", Icon(Icons.email_outlined)),
             ),
             const SizedBox(height: 16),
 
             TextField(
               controller: _departmentController,
-              decoration: fieldDecoration("Department"),
+              decoration: fieldDecoration("Department", Icon(Icons.school_outlined)),
             ),
             const SizedBox(height: 32),
 
