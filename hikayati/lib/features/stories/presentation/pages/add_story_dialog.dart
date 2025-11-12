@@ -49,7 +49,11 @@ class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
     isEdit = widget.story != null;
 
     _questionController = TextEditingController();
-    _choicesControllers = List.generate(3, () => TextEditingController());
+    _choicesControllers = [
+      TextEditingController(),
+      TextEditingController(),
+      TextEditingController(),
+    ];
     _correctAnswerController = TextEditingController();
 
     if (isEdit) {
