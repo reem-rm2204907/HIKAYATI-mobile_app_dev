@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hikayati/core/domain/enums/language.dart';
 import 'package:hikayati/core/domain/enums/level.dart';
@@ -194,11 +195,34 @@ class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
           ),
           TextFormField(
             controller: _imageController,
-            decoration: const InputDecoration(labelText: "Cover Image URL"),
+            decoration: InputDecoration(
+              labelText: "Cover Image URL",
+              suffixIcon: IconButton(
+                icon: const Icon(Icons.paste, color: Colors.brown),
+                onPressed: () async {
+                  final data = await Clipboard.getData(Clipboard.kTextPlain);
+                  if (data?.text != null) {
+                    setState(() => _imageController.text = data!.text!.trim());
+                  }
+                },
+              ),
+            ),
           ),
+
           TextFormField(
             controller: _audioController,
-            decoration: const InputDecoration(labelText: "Audio URL"),
+            decoration: InputDecoration(
+              labelText: "Audio URL",
+              suffixIcon: IconButton(
+                icon: const Icon(Icons.paste, color: Colors.brown),
+                onPressed: () async {
+                  final data = await Clipboard.getData(Clipboard.kTextPlain);
+                  if (data?.text != null) {
+                    setState(() => _imageController.text = data!.text!.trim());
+                  }
+                },
+              ),
+            ),
           ),
           const SizedBox(height: 10),
           const Text(
