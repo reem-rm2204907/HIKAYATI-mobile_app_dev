@@ -49,11 +49,7 @@ class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
     isEdit = widget.story != null;
 
     _questionController = TextEditingController();
-    _choicesControllers = [
-      TextEditingController(),
-      TextEditingController(),
-      TextEditingController(),
-    ];
+    _choicesControllers = List.generate(3, (_) => TextEditingController());
     _correctAnswerController = TextEditingController();
 
     if (isEdit) {
@@ -107,20 +103,20 @@ class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
                       ),
               ],
             ),
-            ExpansionTile(
-              title: const Text("Story Quiz"),
-              children: [
-                _currentStory?.storyId == null
-                    ? const Padding(
-                        padding: EdgeInsets.all(16.0),
-                        child: Text(
-                          "Save the story first to edit quizzes.",
-                          style: TextStyle(fontSize: 15, color: Colors.grey),
-                        ),
-                      )
-                    : _buildQuizForm(),
-              ],
-            ),
+            // ExpansionTile(
+            //   title: const Text("Story Quiz"),
+            //   children: [
+            //     _currentStory?.storyId == null
+            //         ? const Padding(
+            //             padding: EdgeInsets.all(16.0),
+            //             child: Text(
+            //               "Save the story first to edit quizzes.",
+            //               style: TextStyle(fontSize: 15, color: Colors.grey),
+            //             ),
+            //           )
+            //         : _buildQuizForm(),
+            //   ],
+            // ),
           ],
         ),
       ),

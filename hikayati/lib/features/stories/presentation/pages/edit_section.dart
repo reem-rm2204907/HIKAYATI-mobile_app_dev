@@ -231,14 +231,6 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
         error: (e, _) => Center(child: Text("Error: $e")),
         loading: () => const Center(child: CircularProgressIndicator()),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: ElevatedButton.icon(
-          onPressed: () => _addOrEditSection(),
-          icon: const Icon(Icons.add),
-          label: const Text("Add New Section"),
-        ),
-      ),
     );
   }
 }
