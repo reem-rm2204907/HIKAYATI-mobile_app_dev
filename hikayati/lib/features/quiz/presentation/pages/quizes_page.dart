@@ -133,7 +133,7 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                CircleAvatar(radius: 18, 
+                                CircleAvatar(radius: 18, backgroundColor: Colors.brown[100],
                                 child: Text("${index + 1}"
                                   ),
                                 ),

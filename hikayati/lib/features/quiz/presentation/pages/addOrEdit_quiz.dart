@@ -124,7 +124,7 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
     return Scaffold(
       appBar: AppBar(
         title: Center(child: Text(_isEditing ? 'Edit Quiz' : 'Add New Quiz')),
-        backgroundColor: Colors.blue,
+        backgroundColor: Colors.brown[200],
       ),
       body: storiesAsync.when(
         data: (_) {
@@ -191,7 +191,7 @@ class _AddorEditQuizState extends ConsumerState<AddorEditQuiz> {
                   ElevatedButton(
                     onPressed: saveQuestion,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
+                      backgroundColor: Colors.brown[200],
                     ),
                     child: Text(
                       _isEditing ? 'Update Question' : 'Add Question',
