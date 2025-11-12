@@ -8,7 +8,9 @@ import 'package:hikayati/features/quiz/domain/entities/question.dart';
 import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
 
-final selectedAnswersProvider = StateProvider.autoDispose<Map<int, int>>((ref) => {});
+final selectedAnswersProvider = StateProvider.autoDispose<Map<int, int>>(
+  (ref) => {},
+);
 
 class QuizesPage extends ConsumerStatefulWidget {
   final int storyId;
@@ -37,8 +39,6 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
     });
   }
 
-  
-
   Future<void> _deleteQuestion(
     BuildContext context,
     WidgetRef ref,
@@ -48,20 +48,30 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
       context: context,
       builder: (_) => AlertDialog(
         title: const Text('Delete Question'),
-        content: Text('Are you sure you want to delete "${question.questionStatement}"?'),
+        content: Text(
+          'Are you sure you want to delete "${question.questionStatement}"?',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Delete')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete'),
+          ),
         ],
       ),
     );
-      await ref.read(quizNotifierProvider.notifier).deleteQuestion(question);
-      ref.invalidate(quizNotifierProvider);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Question deleted'), backgroundColor: Colors.green),
-        );
-      
+    await ref.read(quizNotifierProvider.notifier).deleteQuestion(question);
+    ref.invalidate(quizNotifierProvider);
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Question deleted'),
+          backgroundColor: Colors.green,
+        ),
+      );
     }
   }
 
@@ -73,7 +83,9 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
     for (final item in questions) {
       final qId = item.question.questionId!;
       final selectedId = sel[qId];
-      final correctId = item.answers.firstWhere((Answer a) => a.isCorrectOption).answerId;
+      final correctId = item.answers
+          .firstWhere((Answer a) => a.isCorrectOption)
+          .answerId;
       if (selectedId == correctId) correct++;
     }
 
@@ -102,14 +114,26 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Center(child: Text(widget.storyTitle,style: TextStyle(color: Colors.white),)),
+        title: Center(
+          child: Text(
+            widget.storyTitle,
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 22,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
         backgroundColor: Colors.brown[200],
       ),
       body: questionsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text(e.toString())),
         data: (List<QuizStateData> data) {
-          final questions = data.where((q) => q.question.storyId == widget.storyId).toList();
+          final questions = data
+              .where((q) => q.question.storyId == widget.storyId)
+              .toList();
 
           if (questions.isEmpty) {
             return const Center(child: Text('No Questions yet.'));
@@ -135,22 +159,28 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  CircleAvatar(radius: 18, backgroundColor: Colors.brown[100],
-                                  child: Text("${index + 1}"
-                                    ),
+                                  CircleAvatar(
+                                    radius: 18,
+                                    backgroundColor: Colors.brown[100],
+                                    child: Text("${index + 1}"),
                                   ),
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
                                       item.question.questionStatement,
-                                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 15,
+                                      ),
                                     ),
                                   ),
                                   if (widget.role == UserRole.teacher)
                                     InkWell(
                                       onTap: () {
-                                        final correctAns =
-                                            item.answers.firstWhere((Answer a) => a.isCorrectOption);
+                                        final correctAns = item.answers
+                                            .firstWhere(
+                                              (Answer a) => a.isCorrectOption,
+                                            );
                                         context.pushNamed(
                                           'AddorEditQuiz',
                                           extra: {
@@ -161,17 +191,27 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                                           },
                                         );
                                       },
-                                      child:  Icon(Icons.edit, color: Colors.blue),
+                                      child: Icon(
+                                        Icons.edit,
+                                        color: Colors.blue,
+                                      ),
                                     ),
                                   if (widget.role == UserRole.teacher)
                                     InkWell(
-                                      onTap: () => _deleteQuestion(context, ref, item.question),
-                                      child: const Icon(Icons.delete, color: Colors.red),
+                                      onTap: () => _deleteQuestion(
+                                        context,
+                                        ref,
+                                        item.question,
+                                      ),
+                                      child: const Icon(
+                                        Icons.delete,
+                                        color: Colors.red,
+                                      ),
                                     ),
                                 ],
                               ),
                               const SizedBox(height: 8),
-                      
+
                               if (widget.role == UserRole.student)
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,11 +220,17 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                                       value: a.answerId!,
                                       groupValue: groupValue,
                                       onChanged: (option) {
-                                        ref.read(selectedAnswersProvider.notifier).update((prevMap) {
-                                          final value = Map<int, int>.from(prevMap);
-                                          value[qId] = option!;
-                                          return value;
-                                        });
+                                        ref
+                                            .read(
+                                              selectedAnswersProvider.notifier,
+                                            )
+                                            .update((prevMap) {
+                                              final value = Map<int, int>.from(
+                                                prevMap,
+                                              );
+                                              value[qId] = option!;
+                                              return value;
+                                            });
                                       },
                                       title: Text(a.answerText),
                                     );
@@ -194,7 +240,9 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                                 Builder(
                                   builder: (_) {
                                     final correctId = item.answers
-                                        .firstWhere((Answer x) => x.isCorrectOption)
+                                        .firstWhere(
+                                          (Answer x) => x.isCorrectOption,
+                                        )
                                         .answerId!;
                                     return RadioGroup<int>(
                                       groupValue: correctId,
@@ -225,10 +273,14 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
               const SizedBox(height: 22),
               if (widget.role == UserRole.student)
                 ElevatedButton(
-                  onPressed: () => 
-                  _submitScore(context, questions),
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.brown[200]),
-                  child: const Text("Submit Quiz", style: TextStyle(color: Colors.white)),
+                  onPressed: () => _submitScore(context, questions),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.brown[200],
+                  ),
+                  child: const Text(
+                    "Submit Quiz",
+                    style: TextStyle(color: Colors.white),
+                  ),
                 ),
               const SizedBox(height: 16),
             ],
@@ -248,7 +300,10 @@ class _QuizesPageState extends ConsumerState<QuizesPage> {
                 ref.invalidate(quizNotifierProvider);
               },
               icon: const Icon(Icons.add, color: Colors.white),
-              label: const Text("Add Questions", style: TextStyle(color: Colors.white)),
+              label: const Text(
+                "Add Questions",
+                style: TextStyle(color: Colors.white),
+              ),
               backgroundColor: Colors.brown[200],
             )
           : null,

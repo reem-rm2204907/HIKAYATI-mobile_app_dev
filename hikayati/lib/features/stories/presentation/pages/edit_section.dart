@@ -6,9 +6,13 @@ import 'package:hikayati/features/stories/presentation/providers/sections_provid
 
 class EditStorySectionsPage extends ConsumerStatefulWidget {
   final Story story;
+  final bool hideAppBar; // 👈 or hide it entirely
 
-  const EditStorySectionsPage({super.key, required this.story});
-
+  const EditStorySectionsPage({
+    super.key,
+    required this.story,
+    this.hideAppBar = false,
+  });
   @override
   ConsumerState<EditStorySectionsPage> createState() =>
       _EditStorySectionsPageState();
@@ -158,14 +162,19 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
     final sectionsAsync = ref.watch(sectionsNotifierProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          widget.story.title,
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.brown[200],
-      ),
+      appBar: widget.hideAppBar
+          ? null
+          : AppBar(
+              title: Text(
+                widget.story.title,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              centerTitle: true,
+              backgroundColor: Colors.brown[200],
+            ),
       body: sectionsAsync.when(
         data: (sections) {
           final sectionsForCurrentStory = sections
@@ -177,7 +186,7 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text(
-                    "Empty: Add Sections to complete your story!",
+                    "Empty Story: Add Sections to complete your story!",
                     style: TextStyle(fontSize: 16),
                   ),
                   const SizedBox(height: 12),
@@ -190,46 +199,64 @@ class _EditStorySectionsPageState extends ConsumerState<EditStorySectionsPage> {
               ),
             );
           }
-          return ListView(
-            padding: const EdgeInsets.all(12),
-            children: sectionsForCurrentStory.map((section) {
-              return Card(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                elevation: 2,
-                child: ListTile(
-                  leading:
-                      section.imageUrl != null && section.imageUrl!.isNotEmpty
-                      ? Image.network(
-                          section.imageUrl!,
-                          width: 50,
-                          fit: BoxFit.cover,
-                        )
-                      : const Icon(Icons.image_not_supported),
-                  title: Text(section.text),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        icon: const Icon(
-                          Icons.edit_outlined,
-                          color: Colors.blue,
+          return Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.all(12),
+                  children: sectionsForCurrentStory.map((section) {
+                    return Column(
+                      children: [
+                        Card(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          elevation: 2,
+                          child: ListTile(
+                            leading:
+                                section.imageUrl != null &&
+                                    section.imageUrl!.isNotEmpty
+                                ? Image.network(
+                                    section.imageUrl!,
+                                    width: 50,
+                                    fit: BoxFit.cover,
+                                  )
+                                : const Icon(Icons.image_not_supported),
+                            title: Text(section.text),
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  icon: const Icon(
+                                    Icons.edit_outlined,
+                                    color: Colors.blue,
+                                  ),
+                                  onPressed: () =>
+                                      _addOrEditSection(section: section),
+                                ),
+                                IconButton(
+                                  icon: const Icon(
+                                    Icons.delete_outlined,
+                                    color: Colors.red,
+                                  ),
+                                  onPressed: () => _deleteSection(section),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
-                        onPressed: () => _addOrEditSection(section: section),
-                      ),
-                      IconButton(
-                        icon: const Icon(
-                          Icons.delete_outlined,
-                          color: Colors.red,
-                        ),
-                        onPressed: () => _deleteSection(section),
-                      ),
-                    ],
-                  ),
+                      ],
+                    );
+                  }).toList(),
                 ),
-              );
-            }).toList(),
+              ),
+              const SizedBox(height: 12),
+              ElevatedButton.icon(
+                onPressed: () => _addOrEditSection(),
+                icon: const Icon(Icons.add),
+                label: const Text("Add Section"),
+              ),
+            ],
           );
         },
         error: (e, _) => Center(child: Text("Error: $e")),

@@ -74,20 +74,42 @@ class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEdit ? "Edit Story" : "Add Story"),
+        title: Text(
+          isEdit ? "Edit Story" : "Add Story",
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+            fontSize: 22,
+          ),
+        ),
         centerTitle: true,
+        backgroundColor: Colors.brown[200],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: [
             ExpansionTile(
-              title: const Text("Story Metadata"),
+              title: const Text(
+                "Story Metadata",
+                style: TextStyle(
+                  color: Colors.brown,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 20,
+                ),
+              ),
               initiallyExpanded: true,
               children: [_buildStoryMetaData()],
             ),
             ExpansionTile(
-              title: const Text("Story Sections"),
+              title: const Text(
+                "Story Sections",
+                style: TextStyle(
+                  color: Colors.brown,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 20,
+                ),
+              ),
               children: [
                 _currentStory?.storyId == null
                     ? const Padding(
@@ -99,7 +121,10 @@ class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
                       )
                     : SizedBox(
                         height: 400,
-                        child: EditStorySectionsPage(story: _currentStory!),
+                        child: EditStorySectionsPage(
+                          story: _currentStory!,
+                          hideAppBar: true,
+                        ),
                       ),
               ],
             ),
@@ -127,6 +152,7 @@ class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
     return Padding(
       padding: const EdgeInsets.all(8),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           TextFormField(
             controller: _titleController,
@@ -175,7 +201,15 @@ class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
             decoration: const InputDecoration(labelText: "Audio URL"),
           ),
           const SizedBox(height: 10),
-          const Text("Publish Story:", style: TextStyle(fontSize: 16)),
+          const Text(
+            "Publish Story:",
+            style: TextStyle(
+              color: Colors.brown,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+            textAlign: TextAlign.left,
+          ),
           Row(
             children: [
               Expanded(
@@ -200,7 +234,7 @@ class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
           ElevatedButton(
             onPressed: _addOrUpdateStory,
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
+              backgroundColor: Colors.brown[200],
               minimumSize: const Size(double.infinity, 50),
             ),
             child: Text(
@@ -208,6 +242,7 @@ class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
+                fontSize: 18,
               ),
             ),
           ),
