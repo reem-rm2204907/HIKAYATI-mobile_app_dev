@@ -1,493 +1,402 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hikayati/core/domain/enums/language.dart';
 import 'package:hikayati/core/domain/enums/level.dart';
-import 'package:hikayati/core/domain/enums/user_role.dart';
 import 'package:hikayati/features/stories/domain/entities/story.dart';
-import 'package:hikayati/features/teacher/presentation/providers/current_logged_in_teacher_provider.dart';
+import 'package:hikayati/features/stories/presentation/pages/edit_section.dart';
 import 'package:hikayati/features/stories/presentation/providers/stories_provider.dart';
+import 'package:hikayati/features/quiz/domain/entities/question.dart';
+import 'package:hikayati/features/quiz/domain/entities/answer.dart';
+import 'package:hikayati/features/quiz/presentation/providers/quiz_provider.dart';
+import 'package:hikayati/features/teacher/presentation/providers/current_logged_in_teacher_provider.dart';
 
 class AddStoryDialog extends ConsumerStatefulWidget {
   final Story? story;
   const AddStoryDialog({super.key, this.story});
+
   @override
-  ConsumerState<AddStoryDialog> createState() => _AddStoryDialog();
+  ConsumerState<AddStoryDialog> createState() => _AddStoryDialogState();
 }
 
-class _AddStoryDialog extends ConsumerState<AddStoryDialog> {
+class _AddStoryDialogState extends ConsumerState<AddStoryDialog> {
   final _titleController = TextEditingController();
   final _authorController = TextEditingController();
-  Language? _language;
-  Level? _level;
   final _keywordController = TextEditingController();
   final _pagesController = TextEditingController();
   final _yearController = TextEditingController();
   final _imageController = TextEditingController();
   final _audioController = TextEditingController();
+
+  Language? _language;
+  Level? _level;
   bool? _isPublished;
-  late final teacher;
-  late bool isEdit;
   int? _storyId;
+  bool isEdit = false;
+  Story? _currentStory;
+  late final teacher;
+
+  // Quiz controllers
+  final _quizFormKey = GlobalKey<FormState>();
+  late TextEditingController _questionController;
+  late List<TextEditingController> _choicesControllers;
+  late TextEditingController _correctAnswerController;
+  int? _selectedQuestionId;
 
   @override
   void initState() {
     super.initState();
     teacher = ref.read(currentLoggedTeacherProvider);
     isEdit = widget.story != null;
+
+    _questionController = TextEditingController();
+    _choicesControllers = List.generate(3, () => TextEditingController());
+    _correctAnswerController = TextEditingController();
+
     if (isEdit) {
-      _titleController.text = widget.story!.title;
-      _authorController.text = widget.story!.author;
-      _language = Language.fromString(widget.story!.language);
-      _level = Level.fromString(widget.story!.level);
-      _keywordController.text = widget.story!.keywords;
-      _pagesController.text = widget.story!.numberOfPages.toString();
-      _yearController.text = widget.story!.publishedYear.toString();
-      _imageController.text = widget.story!.imageUrl ?? '';
-      _audioController.text = widget.story!.audioUrl ?? '';
-      _isPublished = widget.story!.isPublished;
-      _storyId = widget.story!.storyId;
+      _currentStory = widget.story!;
+      _titleController.text = _currentStory!.title;
+      _authorController.text = _currentStory!.author;
+      _language = Language.fromString(_currentStory!.language);
+      _level = Level.fromString(_currentStory!.level);
+      _keywordController.text = _currentStory!.keywords;
+      _pagesController.text = _currentStory!.numberOfPages.toString();
+      _yearController.text = _currentStory!.publishedYear.toString();
+      _imageController.text = _currentStory!.imageUrl ?? '';
+      _audioController.text = _currentStory!.audioUrl ?? '';
+      _isPublished = _currentStory!.isPublished;
+      _storyId = _currentStory!.storyId;
     }
   }
+
+  bool get _isEditingQuiz => _selectedQuestionId != null;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: isEdit ? Text("Edit Story") : Text("Add New Story"),
+        title: Text(isEdit ? "Edit Story" : "Add Story"),
         centerTitle: true,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(6),
-        child: SingleChildScrollView(
-          child: Column(
-            spacing: 8.0,
-            children: [
-              TextFormField(
-                controller: _titleController,
-                decoration: InputDecoration(
-                  prefixIcon: Icon(Icons.title, color: Colors.blue),
-                  labelText: "Title",
-                  hintText: "Enter story title",
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey, width: 3),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.blue, width: 2),
-                  ),
-                ),
-              ),
-              TextFormField(
-                controller: _authorController,
-                decoration: InputDecoration(
-                  prefixIcon: Icon(Icons.person, color: Colors.blue),
-                  labelText: "Author",
-                  hintText: "Enter story author",
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey, width: 3),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.blue, width: 2),
-                  ),
-                ),
-              ),
-              DropdownButtonFormField<Language>(
-                initialValue: _language,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey, width: 3),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.blue, width: 2),
-                  ),
-                  labelText: "Language",
-                  prefixIcon: Icon(Icons.language, color: Colors.blue),
-                ),
-                items: Language.values
-                    .map(
-                      (language) => DropdownMenuItem<Language>(
-                        value: language,
-                        child: Text(language.value),
-                      ),
-                    )
-                    .toList(),
-                onChanged: (value) => setState(() {
-                  _language = value;
-                }),
-              ),
-              DropdownButtonFormField<Level>(
-                initialValue: _level,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey, width: 3),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.blue, width: 2),
-                  ),
-                  labelText: "Level",
-                  prefixIcon: Icon(Icons.school, color: Colors.blue),
-                ),
-                items: Level.values
-                    .map(
-                      (level) => DropdownMenuItem<Level>(
-                        value: level,
-                        child: Text(level.value),
-                      ),
-                    )
-                    .toList(),
-                onChanged: (value) => setState(() {
-                  _level = value;
-                }),
-              ),
-              TextFormField(
-                controller: _keywordController,
-                decoration: InputDecoration(
-                  labelText: "keywords",
-                  hintText: "Enter story keywords (e.g: cat,hat)",
-                  prefixIcon: Icon(Icons.tag, color: Colors.blue),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey, width: 3),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.blue, width: 2),
-                  ),
-                ),
-              ),
-              TextFormField(
-                controller: _pagesController,
-                decoration: InputDecoration(
-                  labelText: "Pages",
-                  hintText: "Enter number of pages",
-                  prefixIcon: Icon(Icons.menu_book, color: Colors.blue),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey, width: 3),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.blue, width: 2),
-                  ),
-                ),
-              ),
-              TextFormField(
-                controller: _imageController,
-                decoration: InputDecoration(
-                  labelText: "Cover Image",
-                  hintText: "Provide Cover Image",
-                  prefixIcon: Icon(Icons.image, color: Colors.blue),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey, width: 3),
-                  ),
-                  suffixIcon: IconButton(
-                    icon: Icon(Icons.paste, color: Colors.blue),
-                    onPressed: () async {
-                      final data = await Clipboard.getData(
-                        Clipboard.kTextPlain,
-                      );
-                      if (data?.text != null) {
-                        setState(
-                          () => _imageController.text = data!.text!.trim(),
-                        );
-                      }
-                    },
-                  ),
-                ),
-              ),
-              TextFormField(
-                controller: _imageController,
-                decoration: InputDecoration(
-                  labelText: "Audio URL",
-                  hintText: "Provide MP3 File Link",
-                  prefixIcon: Icon(Icons.audio_file, color: Colors.blue),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey, width: 3),
-                  ),
-                  suffixIcon: IconButton(
-                    icon: Icon(Icons.paste, color: Colors.blue),
-                    onPressed: () async {
-                      final data = await Clipboard.getData(
-                        Clipboard.kTextPlain,
-                      );
-                      if (data?.text != null) {
-                        setState(
-                          () => _audioController.text = data!.text!.trim(),
-                        );
-                      }
-                    },
-                  ),
-                ),
-              ),
-              TextFormField(
-                controller: _yearController,
-                decoration: InputDecoration(
-                  labelText: "Year",
-                  hintText: "Enter publication year",
-                  prefixIcon: Icon(Icons.calendar_month, color: Colors.blue),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey, width: 3),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.blue, width: 2),
-                  ),
-                ),
-              ),
-              TextFormField(
-                initialValue: teacher?.teacherId.toString() ?? "",
-                readOnly: true,
-                decoration: InputDecoration(
-                  labelText: "TeacherId",
-                  prefixIcon: Icon(Icons.badge, color: Colors.blue),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey, width: 3),
-                  ),
-                ),
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 1,
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(
-                        "Do you want to publish the story?",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          children: [
+            ExpansionTile(
+              title: const Text("Story Metadata"),
+              initiallyExpanded: true,
+              children: [_buildStoryMetaData()],
+            ),
+            ExpansionTile(
+              title: const Text("Story Sections"),
+              children: [
+                _currentStory?.storyId == null
+                    ? const Padding(
+                        padding: EdgeInsets.all(16.0),
+                        child: Text(
+                          "Save the story first to edit sections.",
+                          style: TextStyle(fontSize: 15, color: Colors.grey),
                         ),
+                      )
+                    : SizedBox(
+                        height: 400,
+                        child: EditStorySectionsPage(story: _currentStory!),
                       ),
-                    ),
-                  ),
-                ],
-              ),
-              RadioGroup<bool>(
-                groupValue: _isPublished,
-                onChanged: (value) => setState(() {
-                  _isPublished = value;
-                }),
-                child: Column(
-                  children: [
-                    ListTile(
-                      leading: Radio<bool>(value: true),
-                      title: Text("Publish"),
-                    ),
-                    ListTile(
-                      leading: Radio<bool>(value: false),
-                      title: Text("Do not publish"),
-                    ),
-                  ],
-                ),
-              ),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      final story = _buildStoryFromInputs();
-                      context.push('/editSection', extra: story);
-                    },
-                    icon: const Icon(
-                      Icons.menu_book_sharp,
-                      color: Colors.white,
-                    ),
-                    label: const Text(
-                      "Edit Sections",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
-                      minimumSize: const Size(150, 45),
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      final storyObj = _buildStoryFromInputs();
-                      final extraMap = {
-                        'storyId':
-                            storyObj.storyId ??
-                            DateTime.now().millisecondsSinceEpoch,
-                        'title': storyObj.title,
-                        'story': storyObj,
-                        'role': UserRole.teacher, // or whichever role
-                      };
-                      context.push('/quizesByTeacher', extra: extraMap);
-                    },
-                    icon: const Icon(
-                      Icons.question_mark_sharp,
-                      color: Colors.white,
-                    ),
-                    label: const Text(
-                      "Edit Quiz",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
-                      minimumSize: const Size(150, 45),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: () => _addStory(),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  child: Text(
-                    isEdit ? "Save Changes" : "Add Story",
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+              ],
+            ),
+            ExpansionTile(
+              title: const Text("Story Quiz"),
+              children: [
+                _currentStory?.storyId == null
+                    ? const Padding(
+                        padding: EdgeInsets.all(16.0),
+                        child: Text(
+                          "Save the story first to edit quizzes.",
+                          style: TextStyle(fontSize: 15, color: Colors.grey),
+                        ),
+                      )
+                    : _buildQuizForm(),
+              ],
+            ),
+          ],
         ),
       ),
     );
   }
 
-  void _addStory() async {
-    final story = _validateInputs();
-    if (story != null) {
-      if (isEdit) {
-        await ref.read(storyNotifierProvider.notifier).editStory(story);
-      } else {
-        await ref.read(storyNotifierProvider.notifier).addStory(story);
-      }
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            isEdit ? "Story Updated Successfully" : "Story Added to Database",
+  Widget _buildStoryMetaData() {
+    return Padding(
+      padding: const EdgeInsets.all(8),
+      child: Column(
+        children: [
+          TextFormField(
+            controller: _titleController,
+            decoration: const InputDecoration(labelText: "Title"),
           ),
-          backgroundColor: Colors.green,
-          duration: Duration(seconds: 2),
-        ),
-      );
+          TextFormField(
+            controller: _authorController,
+            decoration: const InputDecoration(labelText: "Author"),
+          ),
+          DropdownButtonFormField<Language>(
+            value: _language,
+            decoration: const InputDecoration(labelText: "Language"),
+            items: Language.values
+                .map((e) => DropdownMenuItem(value: e, child: Text(e.value)))
+                .toList(),
+            onChanged: (val) => setState(() => _language = val),
+          ),
+          DropdownButtonFormField<Level>(
+            value: _level,
+            decoration: const InputDecoration(labelText: "Level"),
+            items: Level.values
+                .map((e) => DropdownMenuItem(value: e, child: Text(e.value)))
+                .toList(),
+            onChanged: (val) => setState(() => _level = val),
+          ),
+          TextFormField(
+            controller: _keywordController,
+            decoration: const InputDecoration(labelText: "Keywords"),
+          ),
+          TextFormField(
+            controller: _pagesController,
+            decoration: const InputDecoration(labelText: "Pages"),
+            keyboardType: TextInputType.number,
+          ),
+          TextFormField(
+            controller: _yearController,
+            decoration: const InputDecoration(labelText: "Year"),
+            keyboardType: TextInputType.number,
+          ),
+          TextFormField(
+            controller: _imageController,
+            decoration: const InputDecoration(labelText: "Cover Image URL"),
+          ),
+          TextFormField(
+            controller: _audioController,
+            decoration: const InputDecoration(labelText: "Audio URL"),
+          ),
+          const SizedBox(height: 10),
+          const Text("Publish Story:", style: TextStyle(fontSize: 16)),
+          Row(
+            children: [
+              Expanded(
+                child: RadioListTile<bool>(
+                  title: const Text("Yes"),
+                  value: true,
+                  groupValue: _isPublished,
+                  onChanged: (val) => setState(() => _isPublished = val),
+                ),
+              ),
+              Expanded(
+                child: RadioListTile<bool>(
+                  title: const Text("No"),
+                  value: false,
+                  groupValue: _isPublished,
+                  onChanged: (val) => setState(() => _isPublished = val),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ElevatedButton(
+            onPressed: _addOrUpdateStory,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blue,
+              minimumSize: const Size(double.infinity, 50),
+            ),
+            child: Text(
+              isEdit ? "Save Changes" : "Add Story",
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
-      context.push(
-        '/storyDetailsPage',
-        extra: {'story': story, 'role': UserRole.teacher},
+  Widget _buildQuizForm() {
+    return Form(
+      key: _quizFormKey,
+      child: Column(
+        children: [
+          TextFormField(
+            controller: _questionController,
+            decoration: InputDecoration(
+              labelText: _isEditingQuiz
+                  ? "Edit your question"
+                  : "Add your question",
+              border: const OutlineInputBorder(),
+            ),
+            validator: (value) => value!.trim().isEmpty ? "Required" : null,
+          ),
+          const SizedBox(height: 16),
+          Column(
+            children: List.generate(_choicesControllers.length, (index) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: TextFormField(
+                  controller: _choicesControllers[index],
+                  decoration: InputDecoration(
+                    labelText: 'Choice ${index + 1}',
+                    border: const OutlineInputBorder(),
+                  ),
+                  validator: (value) =>
+                      value!.trim().isEmpty ? "Required" : null,
+                ),
+              );
+            }),
+          ),
+          const SizedBox(height: 16),
+          TextFormField(
+            controller: _correctAnswerController,
+            decoration: InputDecoration(
+              labelText: _isEditingQuiz
+                  ? "Edit the correct answer"
+                  : "Add correct answer",
+              border: const OutlineInputBorder(),
+            ),
+            validator: (value) {
+              final choices = _choicesControllers
+                  .map((c) => c.text.trim())
+                  .toList();
+              if (!choices.contains(value!.trim())) {
+                return "Correct answer must match one of the choices";
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: _saveQuiz,
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
+            child: Text(
+              _isEditingQuiz ? "Update Question" : "Add Question",
+              style: const TextStyle(color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _saveQuiz() async {
+    if (!_quizFormKey.currentState!.validate()) return;
+
+    final quizNotifier = ref.read(quizNotifierProvider.notifier);
+    final question = Question(
+      questionId: _selectedQuestionId,
+      storyId: _currentStory!.storyId as int,
+      questionStatement: _questionController.text.trim(),
+    );
+    final answers = _choicesControllers.map((c) {
+      return Answer(
+        questionId: _selectedQuestionId ?? 0,
+        answerText: c.text.trim(),
+        isCorrectOption: c.text.trim() == _correctAnswerController.text.trim(),
       );
-    } else {
+    }).toList();
+
+    if (_isEditingQuiz) {
+      await quizNotifier.updateboth(question, answers);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text("Invalid Inputs. Please try again"),
-          backgroundColor: Colors.red,
-          duration: Duration(seconds: 2),
+          content: Text("Question updated successfully"),
+          backgroundColor: Colors.green,
+        ),
+      );
+    } else {
+      await quizNotifier.addQuestionWithAnswers(
+        question: question,
+        answers: answers,
+      );
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Question added successfully"),
+          backgroundColor: Colors.green,
         ),
       );
     }
+
+    // Clear after adding/updating
+    setState(() {
+      _selectedQuestionId = null;
+      _questionController.clear();
+      _correctAnswerController.clear();
+      for (var c in _choicesControllers) c.clear();
+    });
   }
 
-  Story? _validateInputs() {
-    final pages = int.tryParse(_pagesController.text.trim()) ?? 0;
-    final year = int.tryParse(_yearController.text.trim()) ?? 0;
+  Future<void> _addOrUpdateStory() async {
+    final story = _validateStory();
+    if (story == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Invalid Inputs"),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    _storyId ??= DateTime.now().millisecondsSinceEpoch;
+
+    final storyToSave = story.copyWith(storyId: _storyId!);
+
+    if (isEdit) {
+      await ref.read(storyNotifierProvider.notifier).editStory(storyToSave);
+    } else {
+      await ref.read(storyNotifierProvider.notifier).addStory(storyToSave);
+    }
+
+    setState(() => _currentStory = storyToSave);
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          isEdit ? "Story Updated Successfully" : "Story Added to Database",
+        ),
+        backgroundColor: Colors.green,
+      ),
+    );
+  }
+
+  Story? _validateStory() {
+    final pages = int.tryParse(_pagesController.text) ?? 0;
+    final year = int.tryParse(_yearController.text) ?? 0;
     final title = _titleController.text.trim();
     final author = _authorController.text.trim();
     final keywords = _keywordController.text.trim();
     final teacherId = teacher?.teacherId ?? 0;
     final imageUrl = _imageController.text.trim();
     final audioUrl = _audioController.text.trim();
-    if (pages <= 0 ||
-        year < 1000 ||
-        year > DateTime.now().year ||
-        _isPublished == null ||
-        title.isEmpty ||
+
+    if (title.isEmpty ||
         author.isEmpty ||
+        keywords.isEmpty ||
         _language == null ||
         _level == null ||
-        keywords.isEmpty) {
+        _isPublished == null ||
+        pages <= 0 ||
+        year < 1000 ||
+        year > DateTime.now().year) {
       return null;
     }
-    return isEdit
-        ? Story(
-            storyId: _storyId!,
-            isPublished: _isPublished!,
-            numberOfPages: pages,
-            publishedYear: year,
-            title: title,
-            author: author,
-            language: _language!.value,
-            level: _level!.value,
-            keywords: keywords,
-            teacherId: teacherId,
-            imageUrl: imageUrl,
-            audioUrl: audioUrl,
-          )
-        : Story(
-            isPublished: _isPublished!,
-            numberOfPages: pages,
-            publishedYear: year,
-            title: title,
-            author: author,
-            language: _language!.value,
-            level: _level!.value,
-            keywords: keywords,
-            teacherId: teacherId,
-            imageUrl: imageUrl,
-          );
-  }
 
-  Story _buildStoryFromInputs() {
     return Story(
-      storyId: _storyId,
-      title: _titleController.text.trim(),
-      author: _authorController.text.trim(),
-      language: _language?.value ?? "",
-      level: _level?.value ?? "",
-      keywords: _keywordController.text.trim(),
-      numberOfPages: int.tryParse(_pagesController.text.trim()) ?? 0,
-      publishedYear: int.tryParse(_yearController.text.trim()) ?? 0,
-      isPublished: _isPublished ?? false,
-      teacherId: teacher?.teacherId ?? 0,
-      imageUrl: _imageController.text.trim(),
+      storyId: _storyId ?? DateTime.now().millisecondsSinceEpoch,
+      title: title,
+      author: author,
+      language: _language!.value,
+      level: _level!.value,
+      keywords: keywords,
+      numberOfPages: pages,
+      publishedYear: year,
+      isPublished: _isPublished!,
+      teacherId: teacherId,
+      imageUrl: imageUrl,
+      audioUrl: audioUrl,
     );
-  }
-
-  void _refresh() {
-    setState(() {
-      _titleController.clear();
-      _authorController.clear();
-      _keywordController.clear();
-      _isPublished = null;
-      _yearController.clear();
-      _pagesController.clear();
-      _language = null;
-      _level = null;
-    });
   }
 }
