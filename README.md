@@ -1,4 +1,3 @@
-# Project Repository
 # My contributions:
 Developed the story creation and editing workflow in a Flutter-based storytelling application.
 Integrated Supabase database operations with story and quiz management pages.
